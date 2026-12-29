@@ -1,0 +1,483 @@
+/* ============================================================
+   PackZone MC — Design System v3
+   One stylesheet to polish the whole site (fa RTL / en LTR).
+   Loaded LAST on every page, so it refines existing styles.
+   Sections:
+     1. Universal polish (safe everywhere)
+     2. Pack collection pages (cards restored to classic DNA)
+     3. Site-wide components (hero, auth, stats, forms, footer)
+   ============================================================ */
+
+/* ---------- 1. Universal polish ---------- */
+:root {
+  --pz-sky: #38bdf8;
+  --pz-sky2: #7dd3fc;
+  --pz-cyan: #22d3ee;
+  --pz-gold: #fbbf24;
+  --pz-ink: #06121f;
+  --pz-muted: #8b98b4;
+  --pz-line: rgba(255, 255, 255, .07);
+  --pz-card: rgba(255, 255, 255, .045);
+  --pz-radius: 22px;
+  --pz-fast: .22s cubic-bezier(.4, 0, .2, 1);
+  --pz-soft: .45s cubic-bezier(.2, .7, .25, 1);
+}
+
+::selection {
+  background: rgba(56, 189, 248, .32);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(56, 189, 248, .65);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgba(255, 255, 255, .03); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(56, 189, 248, .5), rgba(34, 211, 238, .4));
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #38bdf8, #22d3ee); background-clip: padding-box; }
+
+input, textarea, select, button { font-family: inherit; }
+button:not(.pzx-chip):hover { cursor: pointer; }
+input, textarea { accent-color: var(--pz-sky); }
+img { user-select: none; }
+
+/* gentle lift for the site's generic feature/stat cards */
+.card {
+  transition: transform var(--pz-soft), border-color var(--pz-soft), box-shadow var(--pz-soft);
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, .28);
+  box-shadow: 0 18px 44px rgba(3, 10, 26, .55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- 2. Pack collection pages ---------- */
+
+/* 2a. Hero — calmer ambience, cleaner hierarchy */
+.pzx-hero {
+  padding: 46px 24px 38px !important;
+  border-radius: 28px !important;
+  background:
+    radial-gradient(520px 200px at 50% -60px, rgba(56, 189, 248, .14), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015)) !important;
+}
+.pzx-hero::before,
+.pzx-hero::after {
+  width: 340px !important;
+  height: 340px !important;
+  filter: blur(110px) !important;
+  opacity: .16 !important;
+}
+.pzx-hero::before { top: -140px !important; inset-inline-start: -80px !important; background: #22d3ee !important; }
+.pzx-hero::after { bottom: -170px !important; inset-inline-end: -90px !important; background: #fbbf24 !important; }
+.pzx-badge {
+  border: 1px solid rgba(56, 189, 248, .3) !important;
+  background: rgba(9, 15, 32, .6) !important;
+  padding: 7px 18px !important;
+  font-size: .84rem !important;
+  letter-spacing: .2px;
+}
+.pzx-title {
+  font-size: 2.15rem !important;
+  letter-spacing: 1px !important;
+  background: linear-gradient(120deg, #7dd3fc, #38bdf8 45%, #22d3ee 80%, #fbbf24) !important;
+  background-size: 200% auto !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: pzSHEEN 7s linear infinite !important;
+}
+@keyframes pzSHEEN { to { background-position: 200% center; } }
+.pzx-sub { font-size: 1.22rem !important; margin-top: 6px !important; }
+.pzx-desc { color: var(--pz-muted) !important; margin-top: 8px !important; max-width: 640px; margin-inline: auto; }
+.pzx-stats { margin-top: 16px !important; gap: 10px !important; }
+.pzx-stat {
+  padding: 9px 18px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .05) !important;
+  border: 1px solid var(--pz-line) !important;
+  font-size: .88rem !important;
+  transition: var(--pz-fast);
+}
+.pzx-stat:hover { border-color: rgba(56, 189, 248, .4); transform: translateY(-2px); }
+.pzx-stat b { color: #fff !important; }
+.pzx-home {
+  margin-top: 18px !important;
+  padding: 10px 26px !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+
+/* 2b. Toolbar — fixed sticky bug on mobile */
+.pzx-toolbar {
+  border-radius: 18px !important;
+  padding: 12px 16px !important;
+  background: rgba(9, 15, 32, .78) !important;
+  border: 1px solid rgba(56, 189, 248, .18) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+@media (min-width: 721px) {
+  .pzx-toolbar { position: sticky !important; top: 84px !important; z-index: 700 !important; }
+}
+@media (max-width: 720px) {
+  /* the fix: no floating toolbar on phones */
+  .pzx-toolbar { position: static !important; margin-top: 2px !important; }
+  .pzx-search { flex: 1 1 100% !important; min-width: 0 !important; }
+  .pzx-chips { width: 100% !important; flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+  .pzx-chips::-webkit-scrollbar { display: none; }
+  .pzx-chip { flex: 0 0 auto !important; }
+  .pzx-count { margin-inline-start: auto !important; }
+}
+.pzx-search input {
+  border-radius: 14px !important;
+  padding-block: 12px !important;
+  background: rgba(255, 255, 255, .05) !important;
+  border: 1px solid rgba(255, 255, 255, .1) !important;
+}
+.pzx-search input:focus {
+  border-color: rgba(34, 211, 238, .55) !important;
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, .14) !important;
+  background: rgba(34, 211, 238, .05) !important;
+}
+.pzx-chip {
+  padding: 8px 18px !important;
+  border-radius: 999px !important;
+  font-size: .82rem !important;
+  transition: var(--pz-fast) !important;
+}
+.pzx-chip:hover { transform: translateY(-1px); }
+.pzx-chip.is-on {
+  background: linear-gradient(135deg, #22d3ee, #38bdf8) !important;
+  color: var(--pz-ink) !important;
+  box-shadow: 0 8px 22px rgba(34, 211, 238, .35) !important;
+}
+.pzx-count { font-size: .82rem !important; color: var(--pz-gold) !important; font-weight: 700; }
+
+/* 2c. Grid — classic airy card layout */
+.packs-grid {
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)) !important;
+  gap: 24px !important;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+@media (max-width: 720px) {
+  .packs-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; gap: 16px !important; }
+}
+
+/* 2d. Card — classic DNA: inset art, centered text, pill button */
+.pzx-card {
+  border-radius: var(--pz-radius) !important;
+  padding: 16px 16px 18px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .02)) !important;
+  border: 1px solid var(--pz-line) !important;
+  opacity: 1;
+  transform: none;
+}
+.pzx-js .pzx-card {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.pzx-js .pzx-card.in {
+  animation: pzIN .6s cubic-bezier(.2, .7, .25, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes pzIN {
+  to { opacity: 1; transform: translateY(0); }
+}
+.pzx-card:hover {
+  transform: translateY(-6px) !important;
+  border-color: rgba(56, 189, 248, .45) !important;
+  box-shadow:
+    0 24px 56px rgba(3, 10, 26, .65),
+    0 0 0 1px rgba(56, 189, 248, .16),
+    0 12px 40px rgba(56, 189, 248, .12) !important;
+}
+
+/* inset cover art (classic look) */
+.pzx-cover {
+  border-radius: 15px !important;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, .08);
+  background: #0b1226;
+  transition: border-color var(--pz-soft), box-shadow var(--pz-soft);
+}
+.pzx-card:hover .pzx-cover {
+  border-color: rgba(56, 189, 248, .55);
+  box-shadow: 0 10px 30px rgba(3, 10, 26, .6);
+}
+.pzx-cover img {
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1), filter .5s !important;
+}
+.pzx-card:hover .pzx-cover img {
+  transform: scale(1.055) !important;
+  filter: saturate(1.06);
+}
+.pzx-cover::after {
+  background: linear-gradient(180deg, transparent 62%, rgba(6, 11, 23, .55)) !important;
+}
+.pzx-cover-ph {
+  background: linear-gradient(135deg, #12203c, #0b1226 55%, #14304d) !important;
+}
+.pzx-res {
+  top: 10px !important;
+  inset-inline-start: 10px !important;
+  z-index: 3;
+  padding: 4px 11px !important;
+  border-radius: 999px !important;
+  font-size: .72rem !important;
+  font-weight: 800 !important;
+  color: var(--pz-ink) !important;
+  background: linear-gradient(135deg, #7dd3fc, #38bdf8) !important;
+  box-shadow: 0 4px 14px rgba(3, 10, 26, .5);
+  letter-spacing: .3px;
+}
+.pzx-ext {
+  top: 10px !important;
+  inset-inline-end: 10px !important;
+  z-index: 3;
+  padding: 4px 11px !important;
+  border-radius: 999px !important;
+  font-size: .68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .3px;
+  color: #ffd57a !important;
+  background: rgba(10, 16, 32, .82) !important;
+  border: 1px solid rgba(251, 191, 36, .4) !important;
+  backdrop-filter: blur(6px);
+}
+/* NEW pack highlight (e.g. freshly added packs) */
+.pzx-new {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  z-index: 4;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .4px;
+  color: #1a1200;
+  background: linear-gradient(135deg, #fbbf24, #fde68a);
+  box-shadow: 0 4px 16px rgba(251, 191, 36, .45);
+  animation: pzNEW 2.6s ease-in-out infinite;
+}
+.pzx-new ~ .pzx-ext { top: 44px !important; }
+@keyframes pzNEW {
+  0%, 100% { transform: scale(1); box-shadow: 0 4px 16px rgba(251, 191, 36, .45); }
+  50% { transform: scale(1.06); box-shadow: 0 6px 22px rgba(251, 191, 36, .65); }
+}
+
+/* centered card body — the classic rhythm */
+.pzx-body {
+  padding: 15px 6px 0 !important;
+  gap: 10px !important;
+  text-align: center;
+  align-items: center;
+}
+.pzx-body h3 {
+  font-size: 1.08rem !important;
+  font-weight: 800 !important;
+  width: 100%;
+  background: linear-gradient(135deg, #f0f9ff, #7dd3fc) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 2px 8px rgba(56, 189, 248, .12));
+}
+.pzx-meta {
+  width: 100%;
+  gap: 5px !important;
+}
+.pzx-meta li {
+  justify-content: center !important;
+  gap: 7px !important;
+  padding: 2px 0 !important;
+  border-bottom: none !important;
+  font-size: .78rem !important;
+  color: var(--pz-muted) !important;
+}
+.pzx-meta li::after {
+  content: none;
+}
+.pzx-meta li span {
+  opacity: .95;
+  white-space: nowrap;
+}
+.pzx-meta li span::after {
+  content: ":";
+  margin-inline-start: 4px;
+  opacity: .6;
+}
+.pzx-meta b {
+  color: #bae6fd !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
+.pzx-meta li:last-child b, .pzx-meta li:last-child {
+  direction: inherit;
+}
+
+/* pill download button (classic shape, premium finish) */
+.pzx-dl {
+  width: auto !important;
+  min-width: 72%;
+  align-self: center !important;
+  margin-top: 4px !important;
+  padding: 11px 30px !important;
+  border-radius: 999px !important;
+  font-size: .95rem !important;
+  font-weight: 800 !important;
+  color: var(--pz-ink) !important;
+  background: linear-gradient(135deg, #7dd3fc, #38bdf8 55%, #22d3ee) !important;
+  box-shadow: 0 10px 26px rgba(56, 189, 248, .3) !important;
+  transition: var(--pz-fast) !important;
+  position: relative;
+  overflow: hidden;
+}
+.pzx-dl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, .5) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+.pzx-dl:hover::before { transform: translateX(120%); }
+.pzx-dl:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 14px 34px rgba(56, 189, 248, .45) !important;
+  filter: brightness(1.05);
+}
+.pzx-dl small {
+  font-size: .72rem !important;
+  padding: 2px 9px !important;
+  border-radius: 999px !important;
+  background: rgba(6, 18, 31, .18) !important;
+  opacity: 1 !important;
+  font-weight: 800;
+}
+
+/* action buttons row — tidy pills under the button */
+.pzx-card .card-actions {
+  width: 100%;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin-top: 8px !important;
+}
+.pzx-card .card-actions button {
+  padding: 7px 14px !important;
+  border-radius: 999px !important;
+  font-size: .74rem !important;
+  transition: var(--pz-fast) !important;
+}
+.pzx-card .card-actions button:hover { transform: translateY(-2px) !important; }
+.pzx-card .card-actions .save-btn.is-saved {
+  color: var(--pz-gold) !important;
+  border-color: rgba(251, 191, 36, .5) !important;
+  background: rgba(251, 191, 36, .12) !important;
+}
+
+/* empty search state */
+#pzxEmpty { text-align: center; }
+
+/* footer + back-to-top */
+.pzx-footer {
+  margin-top: 34px !important;
+  padding: 26px 14px 14px !important;
+  border-top: 1px solid var(--pz-line);
+  color: var(--pz-muted) !important;
+  font-size: .84rem !important;
+}
+.pzx-top {
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #38bdf8, #22d3ee) !important;
+  color: var(--pz-ink) !important;
+  box-shadow: 0 10px 26px rgba(56, 189, 248, .35) !important;
+}
+.pzx-top.show { opacity: 1; pointer-events: auto; }
+
+/* comment modal polish */
+.comment-modal {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ---------- 3. Site-wide components ---------- */
+
+/* index / dashboard hero */
+.hero {
+  position: relative;
+}
+.hero-kicker {
+  border: 1px solid rgba(56, 189, 248, .3) !important;
+  background: rgba(9, 15, 32, .6) !important;
+}
+.hstat, .stat-card, .card-ico {
+  transition: var(--pz-soft);
+}
+.hstat:hover, .stat-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, .3);
+}
+
+/* auth pages */
+.auth-card {
+  box-shadow: 0 30px 80px rgba(3, 10, 26, .6), 0 0 0 1px rgba(56, 189, 248, .08);
+}
+.input-wrap input, .captcha-input, input[type="text"], input[type="password"], input[type="email"] {
+  transition: var(--pz-fast);
+}
+.input-wrap input:focus, .captcha-input:focus {
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, .13);
+}
+
+/* buttons */
+.btn-primary, .btn-hero-blue, .btn-login, .btn-secondary, .btn-gold, .btn-success, .btn-danger, .btn-hero {
+  transition: transform var(--pz-fast), box-shadow var(--pz-fast), filter var(--pz-fast);
+}
+.btn-primary:hover, .btn-hero-blue:hover, .btn-login:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+/* tool pages (manifest / mcmeta / sky) panels keep focus rings */
+input:focus, textarea:focus {
+  outline: none;
+  border-color: rgba(56, 189, 248, .55);
+}
+
+/* balanced text wrapping for headings/descriptions */
+.pzx-desc, .pzx-sub, .hero p, .section-head p, .pzx-meta, .hero-kicker {
+  text-wrap: balance;
+}
+.pzx-desc { text-wrap: pretty; }
