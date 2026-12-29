@@ -265,6 +265,7 @@
             .header h1 { font-size: 1.25rem; }
         }
     </style>
+<link rel="stylesheet" href="/pzmc-v3.css?v=3">
 </head>
 
 <body>
@@ -523,7 +524,7 @@
                 r.onload = function () {
                     try {
                         var db = JSON.parse(r.result);
-                        if (!confirm('بازیابی این بکاپ؟ دیتای فعلی جایگزین میشه!')) return;
+                        if (!confirm('بازیابی این بکاپ؟ دیتای فعلی جایگزین می‌شه!')) return;
                         fetch('https://textdb.dev/api/data/pzmc-db-7f3k9x2v8q', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(db) })
                             .then(function () { refresh(); showToast('📂 بازیابی شد', 'success'); });
                     } catch (e) { showToast('❌ فایل نامعتبره', 'error'); }
