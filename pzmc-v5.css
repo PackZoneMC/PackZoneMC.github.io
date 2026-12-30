@@ -1,16 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap');
-/* ============================================================
-   PackZone MC — Design System v5 "No-Emoji / Itemized"
-   1. .pzico icon system (SVG sprite, replaces every emoji)
-   2. Colored dots (.pz-dot) for manifest/mcmeta color helpers
-   3. Search upgrade: clear (x) button + COLOR FILTER chips
-   4. Item/block preview strips on pack cards (hexpack-style)
-   5. 3D skybox viewer (sky converter) + hero floating island
-   6. Pixel display font accents + card hover polish
-   RTL (fa) + LTR (en) aware
-============================================================ */
 
-/* ---------- 1) icon system ---------- */
+/* 1) icon system */
 .pzico{display:inline-block;width:1em;height:1em;vertical-align:-0.14em;
   fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
   opacity:.95;flex:none}
@@ -26,12 +16,12 @@
 .pz-social .pzico{width:19px;height:19px}
 .pzico--fill{fill:currentColor;stroke:none}
 
-/* ---------- 2) colored dots ---------- */
+/* 2) colored dots */
 .pz-dot{display:inline-block;width:12px;height:12px;border-radius:3.5px;flex:none;
   background:var(--c,#8b98b4);box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 0 6px var(--g,rgba(34,211,238,.15));
   vertical-align:-1px}
 
-/* ---------- 3) search upgrade ---------- */
+/* 3) search upgrade */
 .pzx-search .pzx-clear{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);
   width:26px;height:26px;border-radius:8px;display:grid;place-items:center;cursor:pointer;
   color:#8b98b4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
@@ -52,7 +42,7 @@
 .pzx-cchip.is-on{border-color:#22d3ee;background:rgba(34,211,238,.14);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
 .pzx-cchip.is-on i{outline:2px solid rgba(255,255,255,.85);outline-offset:1px}
 
-/* ---------- 4) item preview strips ---------- */
+/* 4) item preview strips */
 .pzx-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:7px;
   margin:2px 0 12px;padding:9px;border-radius:14px;
   background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);
@@ -69,7 +59,7 @@
   color:#8b98b4;margin-bottom:4px;grid-column:1/-1}
 .pzx-items-label .pzico{width:13px;height:13px;color:#22d3ee}
 
-/* ---------- 5) 3D sky viewer (sky converter) ---------- */
+/* 5) 3D sky viewer (sky converter) */
 .sky3d-sec{margin:34px 0 10px;padding:26px 24px 30px;border-radius:24px;position:relative;overflow:hidden;
   background:linear-gradient(160deg,rgba(13,22,44,.85),rgba(8,13,28,.9));
   border:1px solid rgba(56,189,248,.18);box-shadow:0 24px 70px rgba(2,6,18,.55)}
@@ -138,7 +128,7 @@
 .pzx-isle3d .pz-cloud{width:110px;height:36px;opacity:.75}
 @media (max-width:900px){.pzx-isle3d{display:none}}
 
-/* ---------- 6) typography + card polish ---------- */
+/* 6) typography + card polish */
 .pzx-title,.pz-brand-text,.pz-f-logo,.hero-title b{font-family:'Pixelify Sans','Vazirmatn',sans-serif;
   letter-spacing:.5px}
 .pzx-sub .pzico{width:18px;height:18px;color:#22d3ee}
@@ -188,3 +178,7 @@ a .pzico, .btn .pzico, .pz-cta .pzico, h4 .pzico, .q-ico .pzico, .ch-ico .pzico,
 /* v8 overflow clip */
 html,body{overflow-x:clip}
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
+
+.pzx-tlink{color:inherit;text-decoration:none;background-image:linear-gradient(90deg,rgba(34,211,238,.0),rgba(34,211,238,.35));
+  background-repeat:no-repeat;background-size:0% 2px;background-position:0 100%;transition:.25s}
+.pzx-tlink:hover{color:#7dd3fc;background-size:100% 2px}

@@ -6,12 +6,12 @@
 (function () {
     'use strict';
 
-    /* ================= CONFIG ================= */
+    /* CONFIG */
     var DB_URL = 'https://textdb.dev/api/data/pzmc-db-7f3k9x2v8q';
     var CACHE_KEY = 'pzmc_cloud_cache';
     var EMPTY_DB = { users: [], comments: [], favorites: [], tickets: [], events: [], meta: { v: 1 } };
 
-    /* ================= HELPERS ================= */
+    /* HELPERS */
     function PZLang() {
         return (document.documentElement.lang || 'fa').toLowerCase().indexOf('en') === 0 ? 'en' : 'fa';
     }
@@ -22,7 +22,7 @@
     }
     function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
-    /* ================= CLOUD DB ================= */
+    /* CLOUD DB */
     var _lock = Promise.resolve();
     var _memDb = null;
 
@@ -95,7 +95,7 @@
         return run;
     }
 
-    /* ============ OP TABLE (serializable mutations) ============ */
+    /* OP TABLE (serializable mutations) */
     function applyOp(db, op) {
         var p = op.payload || {};
         switch (op.type) {
@@ -141,7 +141,7 @@
         }
     }
 
-    /* ============ OFFLINE SYNC QUEUE ============ */
+    /* OFFLINE SYNC QUEUE */
     var QUEUE_KEY = 'pzmc_sync_queue';
     var _flushing = false;
     var _flushTimer = null;
@@ -181,7 +181,7 @@
         if (db.events.length > 400) db.events.length = 400;
     }
 
-    /* ================= PUBLIC API ================= */
+    /* PUBLIC API */
     function PZDBSignup(name, email, pass) {
         return dbRead().then(function (db) {
             var exists = db.users.some(function (u) { return (u.email || '').toLowerCase() === email.toLowerCase(); });
@@ -215,7 +215,7 @@
         return mutate({ type: 'deleteComment', payload: { id: id } }).then(function () { return true; });
     }
 
-    /* ================= SUPPORT TICKETS (v4) ================= */
+    /* SUPPORT TICKETS (v4) */
     function PZDBAddTicket(name, contact, subject, text) {
         var payload = {
             id: uid(),
@@ -229,7 +229,7 @@
         return mutate({ type: 'ticket', payload: payload }).then(function () { return payload; });
     }
 
-    /* ================= UI: TOAST ================= */
+    /* UI: TOAST */
     function ensureToastCss() {
         if (document.getElementById('pzApiToastCss')) return;
         var st = document.createElement('style');
@@ -255,7 +255,7 @@
         }, 3000);
     }
 
-    /* ================= UI: COMMENT MODAL ================= */
+    /* UI: COMMENT MODAL */
     function ensureModal() {
         if (document.getElementById('commentModal')) return;
 
@@ -371,7 +371,7 @@
         });
     }
 
-    /* ================= SAVE / FAVORITE ================= */
+    /* SAVE / FAVORITE */
     function checkUser() {
         try { return JSON.parse(localStorage.getItem('pzmc_current_user')) !== null; } catch (e) { return false; }
     }
@@ -425,7 +425,7 @@
         });
     }
 
-    /* ================= COPY LINK ================= */
+    /* COPY LINK */
     function showFeedback(btn, success) {
         var feedback = btn && btn.querySelector ? btn.querySelector('.copy-feedback') : null;
         if (feedback) {
@@ -457,7 +457,7 @@
     window.fallbackCopy = fallbackCopy;
     window.showFeedback = showFeedback;
 
-    /* ================= BUTTON CSS (for pages without card-actions styles) ================= */
+    /* BUTTON CSS (for pages without card-actions styles) */
     function ensureButtonsCss() {
         if (document.getElementById('pzApiBtnCss')) return;
         var st = document.createElement('style');
@@ -478,7 +478,7 @@
         document.head.appendChild(st);
     }
 
-    /* ================= EXPORT GLOBALS ================= */
+    /* EXPORT GLOBALS */
     window.PZDB = {
         read: dbRead,
         mutate: mutate,

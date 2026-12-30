@@ -411,7 +411,7 @@
         function switchTab(tab) {
             _tab = tab;
             document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === tab); });
-            var titles = { events: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bell"></use></svg> اعلان‌های زنده', comments: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> همه نظرات', users: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg> کاربران ثبتنام‌شده', favorites: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> پک‌های ذخیره‌شده' };
+            var titles = { events: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bell"></use></svg> اعلان‌های زنده', comments: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> همه نظرات', users: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg> کاربران ثبت‌نام‌شده', favorites: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> پک‌های ذخیره‌شده' };
             document.getElementById('tabTitle').textContent = titles[tab];
             renderTab();
         }
@@ -428,7 +428,7 @@
 
         function evtText(e) {
             switch (e.type) {
-                case 'signup': return 'کاربر «' + esc(e.user) + '» ثبتنام کرد <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-party"></use></svg>';
+                case 'signup': return 'کاربر «' + esc(e.user) + '» ثبت‌نام کرد <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-party"></use></svg>';
                 case 'comment': return 'کاربر «' + esc(e.user) + '» زیر پک «' + esc(e.pack) + '» نظر گذاشت: ' + esc((e.text || '').slice(0, 80));
                 case 'save': return 'کاربر «' + esc(e.user) + '» پک «' + esc(e.pack) + '» رو ذخیره کرد <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg>';
                 case 'login': return 'کاربر «' + esc(e.user) + '» وارد حسابش شد <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg>';
@@ -459,7 +459,7 @@
                         '<div class="actions"><button class="del-btn" onclick="delComment(\'' + c.id + '\')" title="حذف"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg></button></div></div>';
                 });
             } else if (_tab === 'users') {
-                if (!_db.users.length) { box.innerHTML = '<div class="empty-state"><span class="icon"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg></span><p>هنوز کاربری ثبتنام نکرده</p></div>'; return; }
+                if (!_db.users.length) { box.innerHTML = '<div class="empty-state"><span class="icon"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg></span><p>هنوز کاربری ثبت‌نام نکرده</p></div>'; return; }
                 _db.users.slice().reverse().forEach(function (u, idx) {
                     html += '<div class="item">' +
                         '<div class="info"><div class="user">' + esc(u.name) + '</div><div class="text" dir="ltr">' + esc(u.email) + '</div><div class="time">' + fmtDate(u.date) + '</div></div>' +
@@ -526,7 +526,7 @@
                 r.onload = function () {
                     try {
                         var db = JSON.parse(r.result);
-                        if (!confirm('بازیابی این بکاپ؟ دیتای فعلی جایگزین میشه!')) return;
+                        if (!confirm('بازیابی این بکاپ؟ دیتای فعلی جایگزین می‌شه!')) return;
                         fetch('https://textdb.dev/api/data/pzmc-db-7f3k9x2v8q', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(db) })
                             .then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> بازیابی شد', 'success'); });
                     } catch (e) { showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> فایل نامعتبره', 'error'); }

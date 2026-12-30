@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@500..900&family=Lalezar&display=swap" rel="stylesheet">
-    <style>/* ============ PackZoneMC v6.2 — Aurora Glass (app-like) ============ */
+    <style>/* PackZoneMC v6.2 — Aurora Glass (app-like) */
 :root {
   --bg: #070a16;
   --bg-soft: #0b1022;
@@ -57,7 +57,7 @@ body {
   overflow-x: hidden;
   line-height: 1.7;
 }
-/* ---- aurora background ---- */
+/* aurora background */
 body::before, body::after {
   content: '';
   position: fixed;
@@ -92,7 +92,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 @keyframes ringPulse { 0% { transform: scale(.92); opacity: .9; } 100% { transform: scale(1.22); opacity: 0; } }
 @keyframes shine { 0%, 55% { inset-inline-start: -60%; } 100% { inset-inline-start: 130%; } }
 
-/* ============ App shell ============ */
+/* App shell */
 .app {
   max-width: 880px; margin: 0 auto;
   padding: calc(14px + var(--safe-top)) 18px 30px;
@@ -101,7 +101,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-/* ============ Cards ============ */
+/* Cards */
 .card {
   background: var(--card);
   border: 1px solid var(--border-soft);
@@ -152,7 +152,7 @@ input[type="color"] {
   background: var(--bg-elevated);
 }
 
-/* ============ Buttons ============ */
+/* Buttons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
   font: inherit; font-weight: 800; cursor: pointer;
@@ -185,7 +185,7 @@ input[type="color"] {
 }
 .btn-ghost:hover { border-color: var(--border-hover); background: var(--card); }
 
-/* ============ Drop zone ============ */
+/* Drop zone */
 .drop-zone {
   position: relative; cursor: pointer;
   border: 1.6px dashed rgba(148, 172, 255, .3);
@@ -238,7 +238,7 @@ input[type="file"] { display: none; }
 }
 .remove:hover { background: rgba(248, 113, 113, .22); transform: scale(1.08); }
 
-/* ============ Switch rows ============ */
+/* Switch rows */
 .pz-switch-row {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
   padding: 13px 15px; margin-bottom: 14px; cursor: pointer;
@@ -275,7 +275,7 @@ input[type="file"] { display: none; }
 }
 [dir="ltr"] .pz-switch input:checked + .pz-slider::before { transform: translateX(22px); }
 
-/* ============ Progress ============ */
+/* Progress */
 .progress-wrap { display: none; margin-top: 16px; }
 .progress-wrap.show { display: block; animation: fadeUp .3s ease both; }
 .progress-text {
@@ -309,7 +309,7 @@ input[type="file"] { display: none; }
 }
 @keyframes barShine { to { transform: translateX(100%); } }
 
-/* ============ Log console ============ */
+/* Log console */
 .log {
   display: none; margin-top: 16px;
   max-height: 265px; overflow-y: auto;
@@ -331,7 +331,7 @@ input[type="file"] { display: none; }
 .log > .error { color: #fca5a5; border-inline-start-color: rgba(248, 113, 113, .7); background: rgba(248, 113, 113, .07); }
 .log > .special { color: #d8b4fe; border-inline-start-color: rgba(125, 211, 252, .7); background: rgba(125, 211, 252, .07); }
 
-/* ============ Result ============ */
+/* Result */
 .result {
   display: none; margin-top: 16px;
   padding: 22px 18px; border-radius: var(--radius-lg); text-align: center;
@@ -365,7 +365,7 @@ input[type="file"] { display: none; }
 .stat b { display: block; font-size: .95rem; color: var(--accent); font-variant-numeric: tabular-nums; }
 .stat span { font-size: .62rem; font-weight: 700; letter-spacing: .5px; color: var(--text-muted); text-transform: uppercase; }
 
-/* ============ Channels / footer ============ */
+/* Channels / footer */
 .channels-section { margin-top: 6px; }
 .channels-title {
   text-align: center; font-size: .78rem; font-weight: 800; letter-spacing: 1px;
@@ -393,7 +393,7 @@ input[type="file"] { display: none; }
   border-radius: 99px;
 }
 
-/* ============ Responsive ============ */
+/* Responsive */
 @media (max-width: 540px) {
   .grid-2 { grid-template-columns: 1fr; }
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
@@ -405,7 +405,7 @@ input[type="file"] { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-    /* ===== Other versions — download links (v1.5.0) ===== */
+    /* Other versions — download links (v1.5.0) */
     .dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px}
     .dl-btn{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:14px;
         background:linear-gradient(135deg,rgba(148,172,255,.08),rgba(148,172,255,.03));
@@ -437,7 +437,7 @@ input[type="file"] { display: none; }
         max-width:88vw;text-align:center}
     .pz-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-    /* ============ App Skin (v1.5.0) — پالت و حس خود اپلیکیشن ============ */
+    /* App Skin (v1.5.0) — پالت و حس خود اپلیکیشن */
     :root {
       --bg: #0b0f1a;
       --bg-soft: #101627;
@@ -493,7 +493,7 @@ input[type="file"] { display: none; }
       background: linear-gradient(135deg, rgba(255,185,46,.13), rgba(20,28,48,.92));
     }
 
-    /* ---- App Skin: gold switch + progress ---- */
+    /* App Skin: gold switch + progress */
     .pz-switch input:checked + .pz-slider {
       background: linear-gradient(135deg, #ffb92e, #ff9d1f);
       border-color: rgba(255, 185, 46, .5);
@@ -1021,7 +1021,7 @@ class PackConverter {
             { "flipbook_texture": "textures/items/netherite_sword", "atlas_tile": "netherite_sword", "atlas_index": 0, "atlas_tile_variant": 0, "replicate": 1, "blend_frames": false }
         ];
 
-        /* ================= UI effect icons (inventory.png sheet → textures/ui) =================
+        /* UI effect icons (inventory.png sheet → textures/ui) =================
            Java sheet layout (classic): 8 columns × 3 rows, cell 18px on a 256-wide canvas,
            origin (0,198). Coordinates below are in that 256-base grid; at runtime they are
            scaled by (img.width/256, img.height/256) so 256/512/1024px sheets all work.
@@ -1096,7 +1096,7 @@ class PackConverter {
         this.loadSettings();
     }
 
-    /* ================= events ================= */
+    /* events */
     initEvents() {
         this.dropZone.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1192,7 +1192,7 @@ class PackConverter {
         return '§' + mcColor + prefix + name;
     }
 
-    /* ================= ui helpers ================= */
+    /* ui helpers */
     handleFile(file) {
         const ext = file.name.split('.').pop().toLowerCase();
         if (ext !== 'zip') {
@@ -1242,7 +1242,7 @@ class PackConverter {
 
     idle() { return new Promise((r) => setTimeout(r, 0)); }
 
-    /* ================= zip helpers ================= */
+    /* zip helpers */
 
     /**
      * Collect all files under a folder prefix.
@@ -1280,7 +1280,7 @@ class PackConverter {
         ));
     }
 
-    /* ================= Bedrock Alpha Fix =================
+    /* Bedrock Alpha Fix =================
        Java packs ship soft anti-aliasing: thousands of pixels with tiny alpha
        (1..4/255) and near-black RGB around every edge, plus leftover colour
        garbage inside fully transparent pixels. Java blends those away, but
@@ -1363,7 +1363,7 @@ class PackConverter {
         }
     }
 
-    /* ================= image utils ================= */
+    /* image utils */
     rotateImage180(base64Data) {
         return new Promise((resolve, reject) => {
             const img = new Image();
@@ -1411,7 +1411,7 @@ class PackConverter {
         });
     }
 
-    /* ================= mcpatcher sky → subpacks (v6.2.2 rule) =================
+    /* mcpatcher sky → subpacks (v6.2.2 rule) =================
        ONLY skies ABOVE 500 KB are converted — each becomes its own subpack
        (starfield always last) as FULL-QUALITY lossless PNG faces:
        no JPEG, no downscale, no recompression, ever.
@@ -1513,7 +1513,7 @@ class PackConverter {
         return skyData;
     }
 
-    /* ---- v6.2.2: crop panorama 3×2 → 6 cubemap faces, FULL QUALITY ----
+    /* v6.2.2: crop panorama 3×2 → 6 cubemap faces, FULL QUALITY ----
        The sky was already filtered: only files ABOVE 500 KB get here.
        They are split into 6 lossless PNG faces at full resolution —
        no JPEG, no downscale, no recompression of any kind. */
@@ -1562,7 +1562,7 @@ class PackConverter {
         return { faces: faces, totalKB: totalKB, note: ' · 6×PNG full-res (no compression)' };
     }
 
-/* ================= regular sky → overworld_cubemap (v6.2.2: >500 KB only, untouched) ================= */
+/* regular sky → overworld_cubemap (v6.2.2: >500 KB only, untouched) */
     async processSky(zip, mcRoot, bedrockPack) {
         const skyFolder = mcRoot + 'textures/environment/sky/';
         const all = this.collectUnder(zip, skyFolder);
@@ -1596,7 +1596,7 @@ class PackConverter {
         if (convertedCount > 0) this.addLog(convertedCount + ' regular sky file(s) converted (original bytes, no compression)', 'success');
     }
 
-/* ================= regular sky → overworld_cubemap (v6.2: no size filter) ================= */
+/* regular sky → overworld_cubemap (v6.2: no size filter) */
     async processSky(zip, mcRoot, bedrockPack) {
         const skyFolder = mcRoot + 'textures/environment/sky/';
         const all = this.collectUnder(zip, skyFolder);
@@ -1625,7 +1625,7 @@ class PackConverter {
         if (convertedCount > 0) this.addLog(convertedCount + ' regular sky file(s) converted (each ≤ 500 KB)', 'success');
     }
 
-    /* ================= pack's own textures/ui → textures/ui (pack wins) ================= */
+    /* pack's own textures/ui → textures/ui (pack wins) */
     async copyPackUi(zip, mcRoot, bedrockPack) {
         const uiRoot = mcRoot + 'textures/ui/';
         const all = this.collectUnder(zip, uiRoot);
@@ -1646,7 +1646,7 @@ class PackConverter {
         else this.addLog('Pack textures/ui exists but has no usable file', 'info');
     }
 
-    /* ================= v6.2.5: crosshair from THIS pack's icons.png =================
+    /* v6.2.5: crosshair from THIS pack's icons.png =================
        The Java crosshair lives in the TOP-LEFT cell of textures/gui/icons.png.
        Crop it pixel-perfectly (scale-aware for HD sheets) → textures/ui/cross_hair.png.
        widgets.png / icons.png themselves NEVER go into textures/ui — Java gui-root
@@ -1679,7 +1679,7 @@ class PackConverter {
         }
     }
 
-    /* ================= v6.2.4: per-pack UI completion — ALL sources are THIS pack =================
+    /* v6.2.4: per-pack UI completion — ALL sources are THIS pack =================
        Ported 1:1 from the original app engine (legacy 5.4.0):
          ① title/background panorama → textures/ui
          ② search THIS pack's gui paths for the standard Pocket UI textures
@@ -1883,7 +1883,7 @@ class PackConverter {
         });
     }
 
-/* ================= armor (rule-based rename) =================
+/* armor (rule-based rename) =================
        Bedrock armor names:
          leather_layer_1.png         → leather_1.png          (name kept, "_layer" stripped)
          leather_layer_1_overlay.png → leather_1_overlay.png
@@ -1979,7 +1979,7 @@ class PackConverter {
         this.addLog(fontCount + ' font file(s) → textures/font/' + (renamed ? ' · ascii→default8 (root)' : ''), 'success')
     }
 
-    /* ================= gui/container → assets/minecraft/... ================= */
+    /* gui/container → assets/minecraft/... */
     async copyGuiContainer(zip, mcRoot, bedrockPack) {
         const guiPrefix = mcRoot + 'textures/gui/container/';
         const files = this.collectUnder(zip, guiPrefix);
@@ -2009,7 +2009,7 @@ class PackConverter {
         this.addLog(fileCount + ' file(s) copied to assets/minecraft/textures/gui/container/', 'success');
     }
 
-    /* ================= UI effect icons: inventory.png sheet → textures/ui =================
+    /* UI effect icons: inventory.png sheet → textures/ui =================
        Source: assets/minecraft/textures/gui/container/inventory.png
        The bottom of that sheet holds the classic 8×3 effect-icon grid
        (origin 0,198 · 18px cells on a 256-wide canvas).
@@ -2299,7 +2299,7 @@ class PackConverter {
         });
     }
 
-    /* ================= Netherite Forge (کیت ندرایتی) =================
+    /* Netherite Forge (کیت ندرایتی) =================
        Sees the pack's IRON gear (tools / swords / armor / ingot) and forges
        matching NETHERITE versions into the Bedrock output:
          • pack ships an iron texture  -> per-pixel "iron -> netherite"
@@ -2741,7 +2741,7 @@ class PackConverter {
     }
 
 
-    /* ================= PZ v1.6: existence-first netherite items ================= */
+    /* PZ v1.6: existence-first netherite items */
     packHasItemType(zip, mcRoot, base) {
         /* does the pack ship ANY texture of this item type? (any material tier,
            e.g. *_hoe.png) — prevents inventing items the pack never had */
@@ -2757,7 +2757,7 @@ class PackConverter {
         return found;
     }
 
-    /* ================= PZ v1.6: XP bar from THIS pack -> textures/ui =================
+    /* PZ v1.6: XP bar from THIS pack -> textures/ui =================
        Bedrock trade_2 screen uses textures/ui/experience_bar_empty_blue /
        experience_bar_full_blue. Cut the pack's OWN rows from icons.png
        (256-base rows 64/69, scale-aware) or the 1.20.5+ hud sprites, then
@@ -2833,7 +2833,7 @@ class PackConverter {
         }
     }
 
-    /* ================= PZ v1.6: vanilla container fallback =================
+    /* PZ v1.6: vanilla container fallback =================
        User rule: pack-owned container textures win; anything the Java pack
        does not ship is completed from the embedded vanilla set so Vanilla DX
        UI refs never land on the pink/black checkerboard. */
@@ -2983,7 +2983,7 @@ class PackConverter {
        copyGuiContainer step renames widgets.png -> gui.png. But UIDX widgets.uidx
        references widgets.png directly. We therefore write BOTH names from the same
        source so every UI definition can resolve. */
-    /* ================= mirror container/* → assets/minecraft/textures/gui/container/* =================
+    /* ================= mirror container/* → assets/minecraft/textures/gui/container/* 
        PackZoneMC v6.1 rule (user request): inside the Bedrock pack the folder
        assets/minecraft/textures/gui/ must contain ONLY the container/ subfolder
        and its contents — everything else (widgets, title, sprites, ...) is left out.
@@ -3083,7 +3083,7 @@ class PackConverter {
         }
     }
 
-    /* ================= main folders (textures + sounds) ================= */
+    /* main folders (textures + sounds) */
     async copyMainFolders(zip, mcRoot, bedrockPack) {
         const foldersToCopy = ['textures', 'sounds'];
 
@@ -3128,7 +3128,7 @@ class PackConverter {
         }
     }
 
-    /* ================= buggy item fixes + flipbook ================= */
+    /* buggy item fixes + flipbook */
     async fixBugs(zip, mcRoot, bedrockPack) {
         const itemsPrefix = mcRoot + 'textures/items/';
         const itemEntry = (f) => zip.file(itemsPrefix + f) || zip.file(mcRoot + 'textures/item/' + f); /* PZ v1.6: modern 1.13+ singular path too */
@@ -3189,7 +3189,7 @@ class PackConverter {
         }
     }
 
-    /* ================= manifest ================= */
+    /* manifest */
     generateManifestWithSettings(packName, skyData) {
         const headerUUID = this.generateUUID();
         const moduleUUID = this.generateUUID();
@@ -3307,7 +3307,7 @@ class PackConverter {
         ];
     }
 
-    /* ================= destroy stages + flame atlas ================= */
+    /* destroy stages + flame atlas */
     async processBlocksExtras(zip, mcRoot, bedrockPack) {
         // check both legacy "blocks" and modern "block" folders
         const candidates = ['textures/blocks/', 'textures/block/'];
@@ -3344,7 +3344,7 @@ class PackConverter {
         }
     }
 
-    /* ================= main conversion ================= */
+    /* main conversion */
     async startConversion() {
         if (this.isConverting || !this.file) return;
         this.isConverting = true;
@@ -3568,7 +3568,7 @@ class PackConverter {
         }
     }
 
-    /* ===== platform-aware "Save to Files" + empty-link guard ===== */
+    /* platform-aware "Save to Files" + empty-link guard */
     platform() {
         const ua = navigator.userAgent || '';
         const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -3648,13 +3648,6 @@ const PZ_DL_TXT = { linkEmpty: 'این لینک هنوز گذاشته نشده �
 </script>
 
 <script>
-/* ============================================================
-   PackZoneMC Pack Converter 5.4.0
-   - Splash screen manager (first-launch only)
-   - Resolution auto-detection: reads PNG dimensions and
-     scales textures to match UIDX expected dimensions
-   - All features of v1.5.1 + UIDX/UI system
-   ============================================================ */
 
 class PackConverterApp {
     constructor() {

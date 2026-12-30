@@ -2502,7 +2502,7 @@ class PackConverter {
         }
     }
 
-    /* ================= PZ v1.6: existence-first netherite items ================= */
+    /* PZ v1.6: existence-first netherite items */
     packHasItemType(zip, mcRoot, base) {
         /* does the pack ship ANY texture of this item type? (any material tier,
            e.g. *_hoe.png) — prevents inventing items the pack never had */
@@ -2518,7 +2518,7 @@ class PackConverter {
         return found;
     }
 
-    /* ================= PZ v1.6: XP bar from THIS pack -> textures/ui =================
+    /* PZ v1.6: XP bar from THIS pack -> textures/ui =================
        Bedrock trade_2 screen uses textures/ui/experience_bar_empty_blue /
        experience_bar_full_blue. Cut the pack's OWN rows from icons.png
        (256-base rows 64/69, scale-aware) or the 1.20.5+ hud sprites, then
@@ -2594,7 +2594,7 @@ class PackConverter {
         }
     }
 
-    /* ================= PZ v1.6: vanilla container fallback =================
+    /* PZ v1.6: vanilla container fallback =================
        User rule: pack-owned container textures win; anything the Java pack
        does not ship is completed from the embedded vanilla set so Vanilla DX
        UI refs never land on the pink/black checkerboard. */

@@ -285,7 +285,7 @@
     <link rel="stylesheet" href="../pzmc-theme.css">
 <link rel="stylesheet" href="/pzmc-global.css">
 <link rel="stylesheet" href="/pzmc-v3.css?v=31">
-    <link rel="stylesheet" href="/pzmc-v5.css?v=8">
+    <link rel="stylesheet" href="/pzmc-v5.css?v=9">
 </head>
 <body>
 <div id="pzNavbar"></div>
@@ -792,9 +792,9 @@
         <div class="drop-zone" id="dropZone">
             <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/><path d="M8 12l4-4 4 4-1.5 1.5L13 13v4h-2v-4l-1.5 1.5L8 12z"/></svg>
             <p><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> Drag the sky image here or click to select</p>
-            <p class="hint">Files: .png .jpg .jpeg .webp</p>
+            <p class="hint">Any image format: png, jpg, webp, gif, bmp, avif, svg and more</p>
         </div>
-        <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.webp,.gif,.bmp" />
+        <input type="file" id="file-input" accept="image/*" />
 
         <div class="file-info" id="fileInfo">
             <span class="name" id="fileName">Image selected</span>
@@ -978,7 +978,7 @@
 
         handleFile(file) {
             const ext = file.name.split('.').pop().toLowerCase();
-            const validExts = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp'];
+            const validExts = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'svg', 'avif', 'tiff', 'ico'];
             if (!file.type.startsWith('image/') && !validExts.includes(ext)) {
                 this.addLog('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Unsupported file format', 'error');
                 return;

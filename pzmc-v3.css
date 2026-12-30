@@ -1,17 +1,8 @@
-/* ============================================================
-   PackZone MC — Design System v3
-   One stylesheet to polish the whole site (fa RTL / en LTR).
-   Loaded LAST on every page, so it refines existing styles.
-   Sections:
-     1. Universal polish (safe everywhere)
-     2. Pack collection pages (cards restored to classic DNA)
-     3. Site-wide components (hero, auth, stats, forms, footer)
-   ============================================================ */
 
 /* v4 "Aurora" overhaul — mega footer, mega menus, new pages */
 @import url("/pzmc-v4.css?v=41");
 
-/* ---------- 1. Universal polish ---------- */
+/* 1. Universal polish */
 :root {
   --pz-sky: #38bdf8;
   --pz-sky2: #7dd3fc;
@@ -81,7 +72,7 @@ img { user-select: none; }
   html { scroll-behavior: auto; }
 }
 
-/* ---------- 2. Pack collection pages ---------- */
+/* 2. Pack collection pages */
 
 /* 2a. Hero — calmer ambience, cleaner hierarchy */
 .pzx-hero {
@@ -435,7 +426,7 @@ img { user-select: none; }
   -webkit-backdrop-filter: blur(8px);
 }
 
-/* ---------- 3. Site-wide components ---------- */
+/* 3. Site-wide components */
 
 /* index / dashboard hero */
 .hero {

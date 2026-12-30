@@ -395,7 +395,7 @@ body {
     </form>
 
     <div class="divider"><span>یا</span></div>
-    <p class="auth-footer">حساب کاربری نداری؟ <a href="signup.html">ثبتنام</a></p>
+    <p class="auth-footer">حساب کاربری نداری؟ <a href="signup.html">ثبت‌نام</a></p>
 </main>
 
 <div class="toast" id="toast"></div>
@@ -461,7 +461,7 @@ body {
             if (!res.ok) {
                 btn.disabled = false; btn.textContent = 'ورود';
                 drawCaptcha(); document.getElementById('captchaInput').value = '';
-                toast(res.reason === 'notfound' ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> چنین حسابی وجود نداره — اول ثبتنام کن!' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> رمز عبور اشتباهه!', 'error');
+                toast(res.reason === 'notfound' ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> چنین حسابی وجود نداره — اول ثبت‌نام کن!' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> رمز عبور اشتباهه!', 'error');
                 return;
             }
             localStorage.setItem('pzmc_current_user', JSON.stringify(res.user));

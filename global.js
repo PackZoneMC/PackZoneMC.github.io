@@ -30,7 +30,7 @@ function getNotificationMessage(type, data) {
         case 'comment':
             return fa ? `<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> نظر جدید از ${data.user} در ${data.packName}` : `<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> New comment from ${data.user} on ${data.packName}`;
         case 'signup':
-            return fa ? `<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> کاربر جدید: ${data.user} ثبتنام کرد!` : `<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> New user: ${data.user} signed up!`;
+            return fa ? `<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> کاربر جدید: ${data.user} ثبت‌نام کرد!` : `<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> New user: ${data.user} signed up!`;
         case 'login':
             return fa ? `<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg> ${data.user} وارد سایت شد!` : `<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg> ${data.user} logged in!`;
         case 'ticket':
@@ -157,7 +157,7 @@ function logoutUser() {
     }
 }
 
-/* ================= PackZone MC community links ================= */
+/* PackZone MC community links */
 function PZLinks() {
     return {
         rubika: 'https://rubika.ir/PackZoneMC',
@@ -186,11 +186,11 @@ function PZNavConfig() {
             mega: true,
             megaFoot: fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> همهی پکها با لینک مستقیم و رایگان' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> Every pack, direct and free',
             items: [
-                { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg>', label: fa ? 'پکهای من' : 'My Packs', desc: fa ? 'پکهای اختصاصی خود PackZone' : 'Original PackZone builds', href: 'my-packs.html', key: 'my-packs' },
-                { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-pad"></use></svg>', label: fa ? 'کالکشن میستی' : 'MysMce Collection', desc: fa ? 'پکهای معروف پورتشده برای بدراک' : 'Famous packs ported to Bedrock', href: 'mysmce.html', key: 'mysmce' },
-                { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-fire"></use></svg>', label: fa ? 'کالکشن دیویر' : 'Dewier Collection', desc: fa ? 'پکهای حرفهای dewier برای بدراک' : 'Pro dewier packs for Bedrock', href: 'dewier.html', key: 'dewier' },
-                { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-cube"></use></svg>', label: fa ? 'پکهای MCBE' : 'MCBE Packs', desc: fa ? 'دانلود پکهای منبع بدراک' : 'Bedrock resource pack library', href: 'bedrock.html', key: 'bedrock' },
-                { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-java"></use></svg>', label: fa ? 'پکهای جاوا' : 'Java Packs', desc: fa ? 'مرور و دانلود پکهای جاوا' : 'Browse & download Java packs', href: 'java.html', key: 'java' }
+                { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg>', label: fa ? 'پک‌های من' : 'My Packs', desc: fa ? 'پک‌های اختصاصی خود PackZone' : 'Original PackZone builds', href: 'my-packs.html', key: 'my-packs' },
+                { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-pad"></use></svg>', label: fa ? 'کالکشن میستی' : 'MysMce Collection', desc: fa ? 'پک‌های معروف پورت‌شده برای بدراک' : 'Famous packs ported to Bedrock', href: 'mysmce.html', key: 'mysmce' },
+                { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-fire"></use></svg>', label: fa ? 'کالکشن دیویر' : 'Dewier Collection', desc: fa ? 'پک‌های حرفه‌ای dewier برای بدراک' : 'Pro dewier packs for Bedrock', href: 'dewier.html', key: 'dewier' },
+                { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-cube"></use></svg>', label: fa ? 'پک‌های بدراک' : 'MCBE Packs', desc: fa ? 'دانلود پک‌های منبع بدراک' : 'Bedrock resource pack library', href: 'bedrock.html', key: 'bedrock' },
+                { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-java"></use></svg>', label: fa ? 'پک‌های جاوا' : 'Java Packs', desc: fa ? 'مرور و دانلود پک‌های جاوا' : 'Browse & download Java packs', href: 'java.html', key: 'java' }
             ]
         },
         tools: {
@@ -208,7 +208,7 @@ function PZNavConfig() {
         about: { label: fa ? 'درباره ما' : 'About Us', href: 'about.html', icon: PZ_ICONS.info },
         support: { label: fa ? 'ساپورت' : 'Support', href: 'support.html', icon: PZ_ICONS.support },
         rules: { label: fa ? 'قوانین' : 'Rules', href: 'rules.html' },
-        signup: { label: fa ? 'ثبتنام' : 'Sign up', href: 'signup.html' },
+        signup: { label: fa ? 'ثبت‌نام' : 'Sign up', href: 'signup.html' },
         login: { label: fa ? 'ورود' : 'Login', href: 'login.html' },
         dashboard: { label: fa ? 'داشبورد' : 'Dashboard', href: 'dashboard.html' },
         profile: { label: fa ? 'پروفایل' : 'Profile', href: 'profile.html' },
@@ -274,7 +274,7 @@ function renderPZNav() {
           '<a class="pz-btn pz-btn-green" href="' + c.dashboard.href + '">' + (fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-grid"></use></svg> داشبورد' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-grid"></use></svg> Dashboard') + '</a>' +
           '<button type="button" class="pz-btn pz-btn-logout" onclick="logoutUser()">' + (fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-exit"></use></svg> خروج' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-exit"></use></svg> Logout') + '</button>'
         : '<a class="pz-btn pz-btn-ghost" href="' + c.login.href + '">' + (fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-lock"></use></svg> ورود' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-lock"></use></svg> Login') + '</a>' +
-          '<a class="pz-btn pz-btn-primary" href="' + c.signup.href + '">' + (fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-edit"></use></svg> ثبتنام' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-edit"></use></svg> Sign up') + '</a>';
+          '<a class="pz-btn pz-btn-primary" href="' + c.signup.href + '">' + (fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-edit"></use></svg> ثبت‌نام' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-edit"></use></svg> Sign up') + '</a>';
 
     const langBtn =
         '<div class="pz-lang pz-dd"><button type="button" class="pz-lang-btn" data-dd><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-globe"></use></svg> ' + c.lang + '<span class="pz-caret" style="width:7px;height:7px;"></span></button>' +
@@ -294,7 +294,7 @@ function renderPZNav() {
         ? '<a class="pz-btn pz-btn-green" href="' + c.dashboard.href + '">' + (fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-grid"></use></svg> داشبورد' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-grid"></use></svg> Dashboard') + '</a>' +
           '<a class="pz-btn pz-btn-ghost" href="' + c.profile.href + '">' + (fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg> پروفایل' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg> Profile') + '</a>' +
           '<button type="button" class="pz-btn pz-btn-logout" onclick="logoutUser()">' + (fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-exit"></use></svg> خروج' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-exit"></use></svg> Logout') + '</button>'
-        : '<a class="pz-btn pz-btn-primary" href="' + c.signup.href + '">' + (fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-edit"></use></svg> ثبتنام' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-edit"></use></svg> Sign up') + '</a>' +
+        : '<a class="pz-btn pz-btn-primary" href="' + c.signup.href + '">' + (fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-edit"></use></svg> ثبت‌نام' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-edit"></use></svg> Sign up') + '</a>' +
           '<a class="pz-btn pz-btn-ghost" href="' + c.login.href + '">' + (fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-lock"></use></svg> ورود' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-lock"></use></svg> Login') + '</a>';
 
     const mSocial =
@@ -386,7 +386,7 @@ function renderPZNav() {
     });
 }
 
-/* ================= SITE-WIDE MEGA FOOTER (v4) ================= */
+/* SITE-WIDE MEGA FOOTER (v4) */
 function renderPZFooter() {
     if (document.querySelector('.pz-footer')) return;
     const fa = PZLang() === 'fa';
@@ -414,7 +414,7 @@ function renderPZFooter() {
         '<div class="pz-f-brand">' +
         '<a class="pz-f-logo" href="index.html"><img src="/images/logo.png" alt="PackZone MC" onerror="this.style.display=\'none\'"><b>PACKZONE MC</b></a>' +
         '<p class="pz-f-about">' + (fa
-            ? 'مرجع فارسی و بینالمللی پکهای ماینکرفت؛ ابزارهای آنلاین تبدیل و ساخت، کالکشنهای حرفهای بدراک و جاوا — همه رایگان، همه با لینک مستقیم.'
+            ? 'مرجع فارسی و بین‌المللی پک‌های ماینکرفت؛ ابزارهای آنلاین تبدیل و ساخت، کالکشنهای حرفه‌ای بدراک و جاوا — همه رایگان، همه با لینک مستقیم.'
             : 'The international home for Minecraft packs: online conversion & building tools, pro Bedrock & Java collections — all free, all direct links.') + '</p>' +
         '<div class="pz-f-social">' +
         '<a class="pz-f-soc" href="' + L.rubika + '" target="_blank" rel="noopener">' + socIcon.rubika + '<span>' + (fa ? 'روبیکا' : 'Rubika') + '</span></a>' +
@@ -428,7 +428,7 @@ function renderPZFooter() {
         li(c.about.href, fa ? 'درباره ما' : 'About Us') +
         li(c.support.href, fa ? 'ساپورت و پشتیبانی' : 'Support Center') +
         li(c.rules.href, fa ? 'قوانین سایت' : 'Site Rules') +
-        li(c.signup.href, fa ? 'ثبتنام' : 'Sign up', { badge: fa ? 'رایگان' : 'Free' }) +
+        li(c.signup.href, fa ? 'ثبت‌نام' : 'Sign up', { badge: fa ? 'رایگان' : 'Free' }) +
         li(c.login.href, fa ? 'ورود' : 'Login') +
         '</ul></div>' +
         '<div class="pz-f-col"><h4><span class="pz-f-hico"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg></span>' + (fa ? 'پکها' : 'Packs') + '</h4><ul class="pz-f-links">' +
@@ -439,13 +439,13 @@ function renderPZFooter() {
         li(c.support.href, fa ? 'ثبت تیکت پشتیبانی' : 'Open a support ticket', { cls: 'pz-f-cta', badge: fa ? '۲۴/۷' : '24/7' }) +
         '</ul>' +
         '<p class="pz-f-note">' + (fa
-            ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> نظرات و پیشنهادهای شما مستقیماً برای تیم ما ارسال میشود و روزانه بررسی میشوند.'
+            ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> نظرات و پیشنهادهای شما مستقیماً برای تیم ما ارسال می‌شود و روزانه بررسی میشوند.'
             : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> Your feedback goes straight to our team and is reviewed every day.') + '</p>' +
         '</div>' +
         '</div>' +
         '<div class="pz-f-bottom">' +
         '<div class="pz-f-copy">' + (fa
-            ? '© ' + year + ' <b>PackZone MC</b> <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg> — تمامی حقوق محفوظ است — ساختهشده با عشق توسط <b>AmirPZ</b>'
+            ? '© ' + year + ' <b>PackZone MC</b> <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg> — تمامی حقوق محفوظ است — ساخته‌شده با عشق توسط <b>AmirPZ</b>'
             : '© ' + year + ' <b>PackZone MC</b> <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg> — All rights reserved — crafted with love by <b>AmirPZ</b>') + '</div>' +
         '<div class="pz-f-mini">' +
         '<a href="' + L.rubika + '" target="_blank" rel="noopener" title="Rubika"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-send"></use></svg></a>' +
@@ -474,7 +474,7 @@ function renderPZFooter() {
     document.body.classList.add('pz-has-footer');
 }
 
-/* ================= GLOBAL BACK TO TOP ================= */
+/* GLOBAL BACK TO TOP */
 function renderPZGoTop() {
     if (document.querySelector('.pz-gotop') || document.querySelector('.pzx-top')) return;
     const btn = document.createElement('button');

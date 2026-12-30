@@ -1,9 +1,3 @@
-/* ============================================================
-   PackZone MC — Inner Pages Theme v2
-   matches the new index/dashboard design language
-   perf: no fixed-attachment, no animated fixed layers,
-         no backdrop-filter, GPU-friendly only
-   ============================================================ */
 
 :root {
     --primary: #38bdf8;
@@ -50,7 +44,7 @@ body {
     }
 }
 
-/* ---------- cards ---------- */
+/* cards */
 
 .card,
 .pack-card,
@@ -88,7 +82,7 @@ a.card:hover,
     border-radius: 14px;
 }
 
-/* ---------- buttons ---------- */
+/* buttons */
 
 button:not([class*="pz-"]),
 .btn,
@@ -198,7 +192,7 @@ button:disabled {
     color: #bae6fd !important;
 }
 
-/* ---------- forms ---------- */
+/* forms */
 
 input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]),
 textarea,
@@ -229,7 +223,7 @@ select option {
     color: #e6edf7;
 }
 
-/* ---------- hero ---------- */
+/* hero */
 
 .hero {
     background:
@@ -278,7 +272,7 @@ h1, h2 {
     color: #fff !important;
 }
 
-/* ---------- misc ---------- */
+/* misc */
 
 a {
     transition: color 0.25s ease;

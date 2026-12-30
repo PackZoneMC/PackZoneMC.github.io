@@ -1,16 +1,6 @@
 @import url("/pzmc-v5.css?v=53");
-/* ============================================================
-   PackZone MC — Design System v4 "Aurora"
-   The big site-wide overhaul:
-     1. Mega footer (site-wide, injected by global.js)
-     2. Navbar v4 — mega dropdowns, glow, logo mark
-     3. Back-to-top floating button
-     4. Shared v4 page styles (about / rules / support)
-     5. Extra site-wide polish
-   RTL (fa) + LTR (en) aware — logical properties everywhere.
-   ============================================================ */
 
-/* ============ 1. MEGA FOOTER ============ */
+/* 1. MEGA FOOTER */
 .pz-footer {
   margin-top: 64px;
   position: relative;
@@ -255,7 +245,7 @@ body.pz-has-footer .footer:not(.pz-footer) { display: none !important; }
   .pz-f-bottom { justify-content: center; text-align: center; }
 }
 
-/* ============ 2. NAVBAR v4 ============ */
+/* 2. NAVBAR v4 */
 :root { --pz-nav-h: 64px; }
 .pz-nav {
   backdrop-filter: blur(20px) saturate(1.25);
@@ -394,7 +384,7 @@ body.pz-has-footer .footer:not(.pz-footer) { display: none !important; }
   padding: 8px 10px 4px;
 }
 
-/* ============ 3. BACK TO TOP (global) ============ */
+/* 3. BACK TO TOP (global) */
 .pz-gotop {
   position: fixed;
   bottom: 22px;
@@ -421,7 +411,7 @@ body.pz-has-footer .footer:not(.pz-footer) { display: none !important; }
 .pz-gotop.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
 .pz-gotop:hover { background: rgba(34, 211, 238, .16); transform: translateY(-3px); box-shadow: 0 14px 34px rgba(34, 211, 238, .2); }
 
-/* ============ 4. SHARED v4 PAGE STYLES ============ */
+/* 4. SHARED v4 PAGE STYLES */
 .pz-crumb {
   display: inline-flex;
   align-items: center;
@@ -958,7 +948,7 @@ body.pz-has-footer .footer:not(.pz-footer) { display: none !important; }
   .pz-cta { width: 100%; justify-content: center; }
 }
 
-/* ============ 5. SITE-WIDE POLISH ============ */
+/* 5. SITE-WIDE POLISH */
 /* gradient headings on index pages */
 .hero h1 em, .section-head h2 {
   transition: .3s;

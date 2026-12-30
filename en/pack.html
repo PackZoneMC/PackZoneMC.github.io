@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PackZone MC | Pack Page</title>
+    <meta name="description" content="Dedicated page for every PackZone MC pack: key items, key blocks and a 3D sky preview.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../pzmc-theme.css">
+    <link rel="stylesheet" href="/pzmc-global.css">
+    <link rel="stylesheet" href="/pzmc-v3.css?v=31">
+    <link rel="stylesheet" href="/pzmc-v5.css?v=9">
+    <style>
+html{overflow-x:clip}
+.pzx-wrap{max-width:1180px;margin:0 auto;padding:26px 18px 70px}
+.pzx-wrap, .pzx-wrap *{box-sizing:border-box}
+.pd-crumbs{display:flex;align-items:center;gap:8px;color:var(--pz-muted,#8b98b4);font-size:.88rem;margin-bottom:18px;flex-wrap:wrap}
+.pd-crumbs a{color:#7dd3fc;text-decoration:none;font-weight:700}
+.pd-crumbs a:hover{text-decoration:underline}
+.pd-crumbs .sep{opacity:.5}
+.pd-crumbs b{color:#fff;font-weight:800}
+.pd-hero{position:relative;display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start;
+  border-radius:26px;border:1px solid rgba(56,189,248,.16);overflow:hidden;
+  background:linear-gradient(180deg,rgba(56,189,248,.07),rgba(255,255,255,.02) 55%,rgba(251,191,36,.05));
+  padding:26px}
+.pd-hero::before,.pd-hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+  filter:blur(90px);opacity:.2;pointer-events:none;animation:pzxFLOAT 14s ease-in-out infinite alternate}
+.pd-hero::before{background:#22d3ee;top:-160px;inset-inline-start:-120px}
+.pd-hero::after{background:#fbbf24;bottom:-190px;inset-inline-end:-120px;animation-delay:-6s}
+@keyframes pzxFLOAT{from{transform:translateY(-14px) scale(1)}to{transform:translateY(16px) scale(1.12)}}
+.pd-cover{position:relative;z-index:1;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);
+  background:#0a1226;box-shadow:0 18px 46px rgba(2,6,18,.55)}
+.pd-cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pd-res{position:absolute;top:10px;inset-inline-start:10px;padding:4px 10px;border-radius:10px;font-size:.78rem;font-weight:800;
+  background:rgba(9,15,32,.8);color:#a5f3fc;border:1px solid rgba(34,211,238,.4)}
+.pd-badge{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;
+  font-size:.82rem;font-weight:700;color:#a5f3fc;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3)}
+.pd-name{position:relative;z-index:1;margin:12px 0 6px;font-size:clamp(26px,4.6vw,40px);font-weight:900;color:#fff;letter-spacing:.5px}
+.pd-desc{position:relative;z-index:1;color:var(--pz-muted,#8b98b4);font-size:.95rem;line-height:1.9;margin:0 0 16px}
+.pd-meta{position:relative;z-index:1;list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.pd-meta li{display:flex;flex-direction:column;gap:3px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.pd-meta li span{display:inline-flex;align-items:center;gap:6px;color:var(--pz-muted,#8b98b4);font-size:.76rem}
+.pd-meta li span .pzico{width:14px;height:14px}
+.pd-meta li b{color:#fff;font-size:.9rem;word-break:break-word}
+.pd-meta li a{color:#7dd3fc}
+.pd-actions{position:relative;z-index:1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pd-dl{margin:0}
+.pd-src{position:relative;z-index:1;margin-top:14px;color:var(--pz-muted,#8b98b4);font-size:.82rem;display:inline-flex;gap:6px;align-items:center}
+.pd-src a{color:#7dd3fc;font-weight:700;text-decoration:none}
+.pd-src a:hover{text-decoration:underline}
+.pd-tabs{display:flex;gap:10px;margin:26px 0 16px;flex-wrap:wrap}
+.pd-tabs .pzx-chip{cursor:pointer}
+.pd-panel{border-radius:24px;border:1px solid rgba(56,189,248,.14);background:rgba(255,255,255,.025);padding:22px}
+.pd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px}
+.pd-cell{border-radius:16px;border:1px solid rgba(255,255,255,.09);background:rgba(9,15,32,.5);overflow:hidden;
+  transition:.22s;text-align:center}
+.pd-cell:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.45);box-shadow:0 14px 30px rgba(2,6,18,.5)}
+.pd-cell img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.pd-cell b{display:block;padding:9px 8px;color:#dbe7fb;font-size:.8rem;font-weight:700}
+.pd-empty{color:var(--pz-muted,#8b98b4);padding:26px;text-align:center;font-size:.92rem}
+.pd-note{color:var(--pz-muted,#8b98b4);font-size:.8rem;margin-top:12px;text-align:center}
+.pd-error{text-align:center;padding:70px 20px;color:var(--pz-muted,#8b98b4)}
+.pd-error b{color:#fff;font-size:1.3rem;display:block;margin-bottom:8px}
+@media (max-width:760px){
+  .pd-hero{grid-template-columns:1fr;padding:18px}
+  .pd-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+  .sky3d{height:380px}
+}
+</style>
+</head>
+<body>
+<div class="pzx-wrap" id="pdWrap">
+  <nav class="pd-crumbs"><a href="index.html">Home</a><span class="sep">/</span><a id="pdSec" href="#">…</a><span class="sep">/</span><b id="pdCname">…</b></nav>
+  <section class="pd-hero">
+    <div class="pd-cover"><img id="pdCover" alt="" decoding="async"><span class="pd-res" id="pdRes"></span></div>
+    <div class="pd-head">
+      <span class="pd-badge"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> Dedicated pack page</span>
+      <h1 class="pd-name" id="pdName">…</h1>
+      <p class="pd-desc" id="pdDesc"></p>
+      <ul class="pd-meta" id="pdMeta"></ul>
+      <div class="pd-actions">
+        <a class="pzx-dl pd-dl" id="pdDl" href="#"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-dl"></use></svg> دانلود مستقیم</a>
+        <div class="card-actions">
+          <button class="comment-btn" id="pdComment" type="button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> نظر</button>
+          <button class="save-btn" id="pdSave" type="button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> ذخیره</button>
+          <button class="copy-btn" id="pdCopy" type="button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-link"></use></svg> <span class="copy-feedback"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg></span></button>
+        </div>
+      </div>
+      <div class="pd-src" id="pdSrc"></div>
+    </div>
+  </section>
+  <div class="pd-tabs" role="tablist">
+    <button class="pzx-chip is-on" data-tab="items" type="button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-palette"></use></svg> Key Items</button>
+    <button class="pzx-chip" data-tab="blocks" type="button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg> Key Blocks</button>
+    <button class="pzx-chip" data-tab="sky" type="button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-sky"></use></svg> 3D Sky</button>
+  </div>
+  <section class="pd-panel" id="tab-items"><div class="pd-grid" id="pdItems"></div></section>
+  <section class="pd-panel" id="tab-blocks" hidden><div class="pd-grid" id="pdBlocks"></div></section>
+  <section class="pd-panel" id="tab-sky" hidden>
+    <div class="sky3d" id="sky3d">
+      <div class="sky3d-stage">
+        <div class="skybox" id="skyBox">
+          <div class="sb-f sb-f0"></div><div class="sb-f sb-f1"></div><div class="sb-f sb-f2"></div>
+          <div class="sb-f sb-f3"></div><div class="sb-f sb-f4"></div><div class="sb-f sb-f5"></div>
+          <div class="pz-isle" id="pdIsle" style="transform:translate3d(-70px,110px,-430px) scale(1.05)"></div>
+        </div>
+        <div class="pz-cloud" style="left:6%;top:18%"></div>
+        <div class="pz-cloud" style="right:8%;top:64%;width:110px"></div>
+        <div class="pz-cloud" style="left:30%;top:6%;width:80px;opacity:.6"></div>
+      </div>
+    </div>
+    <div class="sky3d-ui">
+      <button class="pzx-chip is-on" id="pdSkyReset" type="button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> Pack sky</button>
+      <button class="pzx-chip" id="pdSkySpin" type="button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-refresh"></use></svg> Auto spin</button>
+      <span class="sky3d-hint"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-pad"></use></svg> Drag to look around</span>
+    </div>
+    <p class="pd-note">The sky here is painted from the pack’s own colors — like standing inside it.</p>
+  </section>
+  <div class="pd-error" id="pdError" hidden><b>پکی پیدا نشد!</b>The address is wrong or this pack was removed — pick a pack from the <a href="index.html" style="color:#7dd3fc">home page</a>.</div>
+  <footer class="pzx-footer">© PackZone MC <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg> — All rights reserved</footer>
+</div>
+<button class="pzx-top" id="pzxTop" aria-label="Back to top"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-top"></use></svg></button>
+<script src="../global.js"></script>
+<script src="../pz-api.js"></script>
+<script src="/packs-data.js"></script>
+<script>
+function pzCube(x,y,z,s,cls){return '<div class="cube '+cls+'" style="--s:'+s+'px;transform:translate3d('+x+'px,'+y+'px,'+z+'px)">'
+ +'<i class="f-t"></i><i class="f-b"></i><i class="f-n"></i><i class="f-e"></i><i class="f-s"></i><i class="f-w"></i></div>';}
+function pzIsle(root, s, steveScale){
+  if(!root||root.dataset.built) return; root.dataset.built='1';
+  var h=[];
+  var g=8*s, d=7*s, st=6*s;
+  var tiles=[[-1,-1,'grass'],[0,-1,'grass'],[1,-1,'grass'],[-1,0,'grass'],[0,0,'grass'],[1,0,'grass'],[-1,1,'grass'],[0,1,'grass'],[1,1,'grass']];
+  tiles.forEach(function(t){h.push(pzCube(t[0]*g,0,t[1]*g,g,t[2]));});
+  [[-1,0],[0,0],[0,1],[1,1],[0,-1]].forEach(function(t){h.push(pzCube(t[0]*d,d,t[1]*d,d,'dirt'));});
+  h.push(pzCube(0,d+st,st,'stone'));
+  h.push(pzCube(-d*1.9,d*1.2,st*.7,'dirt')); h.push(pzCube(d*2.1,d*.4,st*.6,'dirt'));
+  var u=steveScale;
+  h.push('<div class="steve" style="position:absolute;transform-style:preserve-3d;transform:translate3d(-'+(g/2)+'px,'+(4*u)+'px,'+(g/2)+'px)">');
+  h.push(pzCube(0,-(4*u+9*u),0,18*u,'c-body'));
+  h.push(pzCube(0,-(4*u+18*u+8*u),0,16*u,'c-head'));
+  h.push(pzCube(-(9*u+3*u),-(4*u+9*u),0,6*u,'c-arm'));
+  h.push(pzCube(9*u+3*u,-(4*u+9*u),0,6*u,'c-arm'));
+  h.push(pzCube(-(9*u/2),0,0,8*u,'c-leg'));
+  h.push(pzCube(9*u/2,0,0,8*u,'c-leg'));
+  h.push('</div>');
+  root.innerHTML=h.join('');
+}
+
+(function(){
+  var L = {
+  lang: 'en',
+  sec: {java: 'Java Packs', bedrock: 'Bedrock Packs', mysmce: 'MysMce Packs', dewier: 'Dewier Packs', mypacks: 'PackZone Originals'},
+  seclink: {java: 'java.html', bedrock: 'bedrock.html', mysmce: 'mysmce.html', dewier: 'dewier.html', mypacks: 'my-packs.html'},
+  ed: {java: 'Java', bedrock: 'Bedrock'},
+  creator: 'Creator', porter: 'Porter', edition: 'Edition', resolution: 'Resolution', support: 'Support', size: 'Size', source: 'Source',
+  srcpage: 'Source page', dl: 'Direct Download', notfound: 'Pack not found!',
+  noitems: 'No items recorded for this pack yet — coming soon.',
+  noblocks: 'No blocks recorded for this pack yet — coming soon.'
+};
+  var q = new URLSearchParams(location.search);
+  var id = (q.get('id') || '').trim();
+  var p = (window.PACKS || {})[id];
+  var wrap = document.getElementById('pdWrap');
+  var err = document.getElementById('pdError');
+  if (!p) {
+    err.hidden = false;
+    document.getElementById('pdName0').textContent = L.notfound;
+    return;
+  }
+  document.title = p.name + ' | PackZone MC';
+  var $ = function(i){ return document.getElementById(i); };
+  $('pdCname').textContent = p.name;
+  $('pdSec').textContent = L.sec[p.sec] || p.sec;
+  $('pdSec').href = L.seclink[p.sec] || 'index.html';
+  $('pdName').textContent = p.name;
+  $('pdDesc').textContent = L.lang === 'fa' ? (p.dfa || '') : (p.den || '');
+  $('pdRes').textContent = p.res || '';
+  $('pdCover').src = p.cover || '';
+  $('pdCover').alt = p.name;
+  var dlb = $('pdDl');
+  if (p.dl) {
+    dlb.href = p.dl;
+    dlb.download = '';
+    dlb.innerHTML = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-dl"></use></svg> ' + L.dl +
+      (p.size ? ' <small>' + p.size + '</small>' : '');
+    dlb.style.display = '';
+  } else {
+    dlb.style.display = 'none';
+  }
+  var dm = document.getElementById('pdDlMeta');
+  if (dm) dm.setAttribute('data-size', p.size || '');
+  var meta = [];
+  function row(label, val, icon, href) {
+    if (!val) return;
+    meta.push('<li><span><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#' + icon + '"></use></svg>' + label +
+      '</span><b>' + (href ? '<a href="' + href + '" target="_blank" rel="noopener">' + val + '</a>' : val) + '</b></li>');
+  }
+  row(L.creator, p.creator, 'pz-user');
+  row(L.porter, p.porter, 'pz-wrench');
+  row(L.edition, L.ed[p.ed] || p.ed, 'pz-pad');
+  row(L.resolution, p.res, 'pz-star');
+  row(L.support, p.ver, 'pz-phone');
+  row(L.size, p.size, 'pz-box');
+  row(L.source, p.src, 'pz-link', p.srcUrl);
+  $('pdMeta').innerHTML = meta.join('');
+  var src = $('pdSrc');
+  if (p.srcUrl) {
+    src.innerHTML = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-link"></use></svg> ' + L.srcpage +
+      ': <a href="' + p.srcUrl + '" target="_blank" rel="noopener">' + p.src + '</a>';
+  } else {
+    src.hidden = true;
+  }
+  var cb = document.getElementById('pdComment');
+  if (cb) cb.onclick = function(){ openCommentModal(p.name); };
+  var sb = document.getElementById('pdSave');
+  if (sb) sb.onclick = function(){ savePack(p.name); };
+  var cp = document.getElementById('pdCopy');
+  if (cp) cp.onclick = function(){ copyLink(p.name, cp); };
+
+  function cell(t) {
+    return '<div class="pd-cell"><img loading="lazy" decoding="async" src="' + t.file + '" alt="' + t.en + '"><b>' +
+      (L.lang === 'fa' ? t.fa : t.en) + '</b></div>';
+  }
+  var it = $('pdItems');
+  if (p.items && p.items.length) {
+    it.innerHTML = p.items.map(cell).join('');
+  } else {
+    it.innerHTML = '<div class="pd-empty">' + L.noitems + '</div>';
+    var t1 = document.querySelector('.pd-tabs [data-tab="items"]');
+    if (t1) t1.style.display = 'none';
+  }
+  var bl = $('pdBlocks');
+  if (p.blocks && p.blocks.length) {
+    bl.innerHTML = p.blocks.map(cell).join('');
+  } else {
+    bl.innerHTML = '<div class="pd-empty">' + L.noblocks + '</div>';
+    var t2 = document.querySelector('.pd-tabs [data-tab="blocks"]');
+    if (t2) t2.style.display = 'none';
+  }
+
+  var chips = [].slice.call(document.querySelectorAll('.pd-tabs .pzx-chip'));
+  function show(name) {
+    chips.forEach(function(c){ c.classList.toggle('is-on', c.getAttribute('data-tab') === name); });
+    ['items', 'blocks', 'sky'].forEach(function(n){
+      var el = document.getElementById('tab-' + n);
+      if (el) el.hidden = (n !== name);
+    });
+  }
+  chips.forEach(function(c){ c.addEventListener('click', function(){ show(c.getAttribute('data-tab')); }); });
+  var def = (p.items && p.items.length) ? 'items' : ((p.blocks && p.blocks.length) ? 'blocks' : 'sky');
+  show(def);
+
+  var box = $('skyBox');
+  function shade(hex, k) {
+    var n = parseInt(hex.slice(1), 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    function f(v){ v = Math.round(v * k); return Math.max(0, Math.min(255, v)); }
+    return 'rgb(' + f(r) + ',' + f(g) + ',' + f(b) + ')';
+  }
+  var pal = (p.palette && p.palette.length >= 2) ? p.palette : ['#7ec0ee', '#cfe8ff', '#ffffff'];
+  var a = pal[0], b = pal[1] || pal[0], c = pal[2] || pal[1] || pal[0];
+  var side = 'linear-gradient(to bottom,' + shade(a, .45) + ' 0%,' + shade(a, .8) + ' 30%,' + b + ' 68%,' + shade(b, 1.18) + ' 92%)';
+  ['sb-f0', 'sb-f1', 'sb-f2', 'sb-f3'].forEach(function(cn){
+    var f = box.querySelector('.' + cn);
+    if (f) f.style.background = side;
+  });
+  var top = box.querySelector('.sb-f4');
+  if (top) top.style.background = 'radial-gradient(circle at 50% 46%,rgba(255,250,224,.95) 0 60px,rgba(255,244,200,.4) 92px,transparent 200px),' + shade(c, .92);
+  var bot = box.querySelector('.sb-f5');
+  if (bot) bot.style.background = 'linear-gradient(' + shade(a, .5) + ',' + shade(a, .32) + ')';
+  pzIsle(document.getElementById('pdIsle'), 12, 2.3);
+  var sky3d = $('sky3d');
+  var yaw = -24, pitch = 8, spin = true, drag = null, idle = 0;
+  function render(){ box.style.transform = 'rotateX(' + pitch + 'deg) rotateY(' + yaw + 'deg)'; }
+  sky3d.addEventListener('pointerdown', function(e){
+    drag = {x: e.clientX, y: e.clientY, y: yaw, p: pitch}; spin = false; idle = Date.now();
+    sky3d.setPointerCapture(e.pointerId);
+  });
+  sky3d.addEventListener('pointermove', function(e){
+    if (!drag) return;
+    yaw = drag.y + (e.clientX - drag.x) * .28;
+    pitch = Math.max(-42, Math.min(58, drag.p + (e.clientY - drag.y) * .22));
+    render();
+  });
+  ['pointerup', 'pointercancel'].forEach(function(ev){
+    sky3d.addEventListener(ev, function(){ drag = null; idle = Date.now(); });
+  });
+  (function loop(){
+    if (!drag && Date.now() - idle > 5000) spin = true;
+    if (spin && !drag) yaw += .06;
+    render();
+    requestAnimationFrame(loop);
+  })();
+  var rb = $('pdSkyReset');
+  if (rb) rb.addEventListener('click', function(){ yaw = -24; pitch = 8; render(); });
+  var sp = $('pdSkySpin');
+  if (sp) sp.addEventListener('click', function(){ spin = !spin; sp.classList.toggle('is-on', spin); });
+  var top = $('pzxTop');
+  if (top) {
+    window.addEventListener('scroll', function(){ top.classList.toggle('show', window.scrollY > 560); }, {passive: true});
+    top.addEventListener('click', function(){ window.scrollTo({top: 0, behavior: 'smooth'}); });
+  }
+})();
+
+</script>
+</body>
+</html>
