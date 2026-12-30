@@ -133,6 +133,36 @@ body {
 
 .gate-footer i { color: var(--pz-blue); font-style: normal; }
 
+.gate-quick {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.gate-quick a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #8b98b4;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    transition: 0.25s;
+}
+
+.gate-quick a:hover {
+    color: #fff;
+    border-color: rgba(56, 189, 248, 0.5);
+    background: rgba(56, 189, 248, 0.1);
+    transform: translateY(-2px);
+}
+
 @media (max-width: 480px) {
     .gate { padding: 34px 20px 26px; border-radius: 26px; }
     .gate h1 { font-size: 1.55rem; }
@@ -166,14 +196,21 @@ body {
     <div class="pz-bg-dot" style="top:18%;right:38%;width:5px;height:5px;animation-delay:-5s;"></div>
 </div>
 
-<div class="gate">
-    <svg class="gate-cube" viewBox="0 0 24 24" fill="none"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5z" fill="rgba(56,189,248,0.10)" stroke="#38bdf8" stroke-width="1.1"/><path d="M12 22V12M3.3 7.2 12 12l8.7-4.8" stroke="#22d3ee" stroke-width="1.1"/></svg>
+    <div class="gate">
+    <img class="gate-cube" src="/images/logo.png" alt="PackZone MC" onerror="this.src='images/logo.png'" style="border-radius:20px;border:1px solid rgba(56,189,248,.4);">
     <h1>PACKZONE MC</h1>
     <p class="sub">✦ Professional Minecraft Resource Packs ✦</p>
     <h2>🌍 انتخاب زبان / Choose Language</h2>
     <div class="langs">
         <a href="fa/index.html" class="fa-btn" onclick="saveLanguage('fa')"><span class="flag">🇮🇷</span> فارسی</a>
         <a href="en/index.html" class="en-btn" onclick="saveLanguage('en')"><span class="flag">🇺🇸</span> English</a>
+    </div>
+    <div class="gate-quick">
+        <a href="fa/about.html">ℹ️ درباره ما</a>
+        <a href="fa/rules.html">📜 قوانین</a>
+        <a href="fa/support.html">🛟 ساپورت</a>
+        <a href="https://rubika.ir/PackZoneMC" target="_blank" rel="noopener">📢 روبیکا</a>
+        <a href="https://www.aparat.com/PackZoneMC" target="_blank" rel="noopener">▶️ آپارات</a>
     </div>
     <div class="gate-footer"><i>❤</i> PackZone © 2026</div>
 </div>
