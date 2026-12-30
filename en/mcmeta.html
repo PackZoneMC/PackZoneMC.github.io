@@ -433,28 +433,27 @@
 
     <div style="text-align:center;">
         <span class="version-badge">
-            ✨ Version <span class="version-number">2.0.0</span> ✨
+            <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> Version <span class="version-number">2.0.0</span> <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg>
         </span>
     </div>
 
     <section class="hero">
-        <h1 class="main-logo">💙 PackZone MC</h1>
-        <a href="index.html" class="home-button">🏠 Home</a>
-        <h2><span class="icon">📄</span> McMeta Builder</h2>
+        <h1 class="main-logo"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg> PackZone MC</h1>
+        <a href="index.html" class="home-button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-home"></use></svg> Home</a>
+        <h2><span class="icon"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-file"></use></svg></span> McMeta Builder</h2>
         <p>Easily build your pack.mcmeta file for Minecraft Java Edition</p>
     </section>
 
     <div class="card">
         <h2>
-            📦 Pack Info
+            <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg> Pack Info
             <span class="badge">Required</span>
         </h2>
 
-        <label>📛 Pack Name <span class="required">*</span></label>
+        <label><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-tag"></use></svg> Pack Name <span class="required">*</span></label>
         <input type="text" id="packName" placeholder="e.g. PZMC Pack">
 
-        <h3>
-            🎨 Colored Description
+        <h3><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-palette"></use></svg> Colored Description
             <span class="sub-badge">Optional</span>
         </h3>
         <p style="font-size:0.9rem;color:#888;">Color each part separately to create a professional description</p>
@@ -463,12 +462,12 @@
             <div class="descPart">
                 <input class="descText" placeholder="e.g. Made By">
                 <select class="descColor">
-                    <option value="§f">⚪ White</option>
-                    <option value="§b" selected>🔵 Light Blue</option>
-                    <option value="§e">🟡 Yellow</option>
-                    <option value="§a">🟢 Green</option>
-                    <option value="§c">🔴 Red</option>
-                    <option value="§5">🟣 Purple</option>
+                    <option value="§f"><i class="pz-dot" style="--c:#e8eef7;--g:rgba(255,255,255,.25)"></i> White</option>
+                    <option value="§b" selected><i class="pz-dot" style="--c:#3f8cff;--g:rgba(34,211,238,.2)"></i> Light Blue</option>
+                    <option value="§e"><i class="pz-dot" style="--c:#ffd24a;--g:rgba(34,211,238,.2)"></i> Yellow</option>
+                    <option value="§a"><i class="pz-dot" style="--c:#35d07f;--g:rgba(34,211,238,.2)"></i> Green</option>
+                    <option value="§c"><i class="pz-dot" style="--c:#ff5a5f;--g:rgba(34,211,238,.2)"></i> Red</option>
+                    <option value="§5"><i class="pz-dot" style="--c:#a06bff;--g:rgba(34,211,238,.2)"></i> Purple</option>
                 </select>
                 <select class="descStyle">
                     <option value="">Normal</option>
@@ -481,12 +480,12 @@
             <div class="descPart">
                 <input class="descText" placeholder="e.g. PackZone">
                 <select class="descColor">
-                    <option value="§f">⚪ White</option>
-                    <option value="§b">🔵 Light Blue</option>
-                    <option value="§e" selected>🟡 Yellow</option>
-                    <option value="§a">🟢 Green</option>
-                    <option value="§c">🔴 Red</option>
-                    <option value="§5">🟣 Purple</option>
+                    <option value="§f"><i class="pz-dot" style="--c:#e8eef7;--g:rgba(255,255,255,.25)"></i> White</option>
+                    <option value="§b"><i class="pz-dot" style="--c:#3f8cff;--g:rgba(34,211,238,.2)"></i> Light Blue</option>
+                    <option value="§e" selected><i class="pz-dot" style="--c:#ffd24a;--g:rgba(34,211,238,.2)"></i> Yellow</option>
+                    <option value="§a"><i class="pz-dot" style="--c:#35d07f;--g:rgba(34,211,238,.2)"></i> Green</option>
+                    <option value="§c"><i class="pz-dot" style="--c:#ff5a5f;--g:rgba(34,211,238,.2)"></i> Red</option>
+                    <option value="§5"><i class="pz-dot" style="--c:#a06bff;--g:rgba(34,211,238,.2)"></i> Purple</option>
                 </select>
                 <select class="descStyle">
                     <option value="">Normal</option>
@@ -499,14 +498,14 @@
         </div>
 
         <button onclick="addDescPart()" class="btn btn-secondary btn-sm" style="margin-top:6px;">
-            ➕ Add Description Part
+            <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-plus"></use></svg> Add Description Part
         </button>
 
         <br><br>
 
-        <label>🎮 Minecraft Version (Java) <span class="required">*</span></label>
+        <label><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-pad"></use></svg> Minecraft Version (Java) <span class="required">*</span></label>
         <select id="mcVersion">
-            <option value="1.8.9">1.8.9 🔥 (PvP Favorite)</option>
+            <option value="1.8.9">1.8.9 <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-fire"></use></svg> (PvP Favorite)</option>
             <option value="1.12.2">1.12.2</option>
             <option value="1.16.5" selected>1.16.5</option>
             <option value="1.17.1">1.17.1</option>
@@ -518,14 +517,14 @@
 
         <div style="margin-top:12px;padding:10px 16px;background:rgba(255,255,255,0.02);border-radius:10px;border:1px solid rgba(255,255,255,0.03);">
             <span style="color:var(--text-muted);font-size:0.85rem;">
-                ℹ️ <span id="packFormatDisplay">pack_format: 6</span>
+                <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-info"></use></svg> <span id="packFormatDisplay">pack_format: 6</span>
             </span>
         </div>
     </div>
 
     <div class="card">
         <h2>
-            🖼 Pack Icon
+            <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-palette"></use></svg> Pack Icon
             <span class="badge">Optional</span>
         </h2>
         <p>Choose your pack.png icon for the resource pack (PNG format)</p>
@@ -539,22 +538,22 @@
 
     <div class="card">
         <h2>
-            ⚡ Build & Download
+            <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bolt"></use></svg> Build & Download
             <span class="badge">Final</span>
         </h2>
 
         <div class="row">
             <button onclick="downloadMcmeta()" class="btn">
-                📄 Download pack.mcmeta
+                <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-file"></use></svg> Download pack.mcmeta
             </button>
             <button onclick="downloadZip()" class="btn btn-gold">
-                📦 Download Full Pack (ZIP)
+                <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg> Download Full Pack (ZIP)
             </button>
         </div>
 
         <div style="margin-top:14px;padding:10px 16px;background:rgba(255,255,255,0.02);border-radius:10px;border:1px solid rgba(255,255,255,0.03);">
             <span style="color:var(--text-muted);font-size:0.8rem;">
-                💡 Download pack.mcmeta alone or with pack.png as a ZIP file
+                <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> Download pack.mcmeta alone or with pack.png as a ZIP file
             </span>
         </div>
     </div>
@@ -562,7 +561,7 @@
 </div>
 
 <footer class="footer">
-    <p>© PackZone MC <span class="heart">💙</span> — All rights reserved</p>
+    <p>© PackZone MC <span class="heart"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg></span> — All rights reserved</p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
@@ -607,14 +606,14 @@
         box.innerHTML = `
             <input class="descText" placeholder="Text">
             <select class="descColor">
-                <option value="§f">⚪ White</option>
-                <option value="§1">🔷 Dark Blue</option>
-                <option value="§5">🟣 Purple</option>
-                <option value="§6">🟠 Gold</option>
-                <option value="§a">🟢 Green</option>
-                <option value="§b">🔵 Light Blue</option>
-                <option value="§c">🔴 Red</option>
-                <option value="§e">🟡 Yellow</option>
+                <option value="§f"><i class="pz-dot" style="--c:#e8eef7;--g:rgba(255,255,255,.25)"></i> White</option>
+                <option value="§1"><i class="pz-dot" style="--c:#2f6fd6;--g:rgba(34,211,238,.2)"></i> Dark Blue</option>
+                <option value="§5"><i class="pz-dot" style="--c:#a06bff;--g:rgba(34,211,238,.2)"></i> Purple</option>
+                <option value="§6"><i class="pz-dot" style="--c:#ff9a3d;--g:rgba(34,211,238,.2)"></i> Gold</option>
+                <option value="§a"><i class="pz-dot" style="--c:#35d07f;--g:rgba(34,211,238,.2)"></i> Green</option>
+                <option value="§b"><i class="pz-dot" style="--c:#3f8cff;--g:rgba(34,211,238,.2)"></i> Light Blue</option>
+                <option value="§c"><i class="pz-dot" style="--c:#ff5a5f;--g:rgba(34,211,238,.2)"></i> Red</option>
+                <option value="§e"><i class="pz-dot" style="--c:#ffd24a;--g:rgba(34,211,238,.2)"></i> Yellow</option>
             </select>
             <select class="descStyle">
                 <option value="">Normal</option>
@@ -624,11 +623,11 @@
                 <option value="§m">Strikethrough</option>
             </select>
             <button onclick="this.parentElement.remove()" class="btn btn-danger btn-sm" style="margin:0;padding:4px 12px;font-size:0.7rem;min-height:28px;">
-                ✕
+                <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg>
             </button>
         `;
         container.appendChild(box);
-        showToast('➕ New part added', 'success', 1500);
+        showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-plus"></use></svg> New part added', 'success', 1500);
     }
 
     function buildColoredText(container, textClass, colorClass, styleClass) {
@@ -702,16 +701,16 @@
             link.click();
             document.body.removeChild(link);
             setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-            showToast('✅ pack.mcmeta downloaded successfully!', 'success');
+            showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> pack.mcmeta downloaded successfully!', 'success');
         } catch (err) {
-            showToast('❌ Download error: ' + err.message, 'error');
+            showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Download error: ' + err.message, 'error');
         }
     }
 
     function downloadZip() {
         try {
             if (!packIconFile) {
-                showToast('⚠️ Please upload a pack icon (pack.png)!', 'error');
+                showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> Please upload a pack icon (pack.png)!', 'error');
                 return;
             }
 
@@ -733,14 +732,14 @@
                     link.click();
                     document.body.removeChild(link);
                     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-                    showToast('✅ Full pack downloaded successfully!', 'success');
+                    showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> Full pack downloaded successfully!', 'success');
                 })
                 .catch(function(err) {
-                    showToast('❌ ZIP build error: ' + err.message, 'error');
+                    showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> ZIP build error: ' + err.message, 'error');
                 });
 
         } catch (err) {
-            showToast('❌ Error: ' + err.message, 'error');
+            showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Error: ' + err.message, 'error');
         }
     }
 
@@ -749,13 +748,13 @@
         if (!file) return;
 
         if (!file.type.startsWith('image/')) {
-            showToast('❌ Please select an image file', 'error');
+            showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Please select an image file', 'error');
             event.target.value = '';
             return;
         }
 
         if (file.size > 2 * 1024 * 1024) {
-            showToast('❌ Image size must be under 2MB', 'error');
+            showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Image size must be under 2MB', 'error');
             event.target.value = '';
             return;
         }
@@ -767,7 +766,7 @@
             const img = document.getElementById('iconPreview');
             img.src = e.target.result;
             img.style.display = 'block';
-            showToast('✅ Icon uploaded successfully!', 'success', 1500);
+            showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> Icon uploaded successfully!', 'success', 1500);
         };
         reader.readAsDataURL(file);
     }
@@ -783,7 +782,7 @@
             }
         });
 
-        console.log('💙 PackZone MC - McMeta Builder v2.0.0 loaded successfully!');
+        console.log('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg> PackZone MC - McMeta Builder v2.0.0 loaded successfully!');
     });
 </script>
     <style>
