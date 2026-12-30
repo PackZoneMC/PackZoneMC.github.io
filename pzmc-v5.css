@@ -102,15 +102,24 @@
 .cube .f-e{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
 .cube .f-s{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
 .cube .f-w{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.cube.grass i{background:#7b5431}
+.cube.grass i.f-t{background:#5cb14c}
+.cube.grass i.f-b{background:#5d3f24}
+.cube.dirt i{background:#654326}
+.cube.stone i{background:#7d7d82}
 .steve .c-head i{background:#c98d5f}
 .steve .c-head i.f-t{background:#a9713f}
 .steve .c-face i{background:#2f6fd6}
 .steve .c-body i{background:#2fa84f}
 .steve .c-arm i,.steve .c-leg i{background:#3d7bd0}
 .steve .c-leg i{background:#39445c}
-.pz-cloud{position:absolute;width:150px;height:44px;border-radius:26px;
-  background:linear-gradient(rgba(255,255,255,.92),rgba(225,240,255,.65));
-  box-shadow:0 10px 30px rgba(120,180,255,.25);filter:blur(.4px);opacity:.9}
+.pz-cloud{position:absolute;width:170px;height:54px;opacity:.85;pointer-events:none;
+  background:
+    radial-gradient(circle at 22% 68%, rgba(255,255,255,.95) 0 20px, transparent 21px),
+    radial-gradient(circle at 48% 42%, rgba(255,255,255,.98) 0 26px, transparent 27px),
+    radial-gradient(circle at 74% 62%, rgba(255,255,255,.95) 0 19px, transparent 20px),
+    radial-gradient(circle at 60% 75%, rgba(232,242,255,.9) 0 22px, transparent 23px);
+  filter:drop-shadow(0 14px 26px rgba(120,180,255,.28))}
 .sky3d-ui{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
 .sky3d-ui .pzx-chip{display:inline-flex;align-items:center;gap:7px}
 .sky3d-ui .pzx-chip .pzico{width:14px;height:14px}
@@ -121,12 +130,12 @@
   .sb-f4{transform:rotateX(90deg) translateZ(-660px)}.sb-f5{transform:rotateX(-90deg) translateZ(-660px)}}
 
 /* hero floating island (index) */
-.pzx-isle3d{position:absolute;inset-inline-end:4%;top:12%;width:300px;height:300px;z-index:0;pointer-events:none;
-  perspective:700px;opacity:.95}
+.pzx-isle3d{position:absolute;inset-inline-end:3%;top:4%;width:360px;height:360px;z-index:0;pointer-events:none;
+  perspective:700px;opacity:.98}
 .pzx-isle3d .stage{position:absolute;inset:0;transform-style:preserve-3d;
   animation:isleFloat 7s ease-in-out infinite}
 @keyframes isleFloat{0%,100%{transform:translateY(0) rotateX(8deg) rotateY(-24deg)}50%{transform:translateY(-14px) rotateX(8deg) rotateY(-14deg)}}
-.pzx-isle3d .pz-cloud{width:90px;height:26px;opacity:.5}
+.pzx-isle3d .pz-cloud{width:110px;height:36px;opacity:.75}
 @media (max-width:900px){.pzx-isle3d{display:none}}
 
 /* ---------- 6) typography + card polish ---------- */
