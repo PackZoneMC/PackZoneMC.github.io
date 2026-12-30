@@ -767,30 +767,30 @@
 
     <div style="text-align:center;">
         <span class="version-badge">
-            ✨ Version <span class="version-number">1.0.0</span> ✨
+            <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> Version <span class="version-number">1.0.0</span> <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg>
         </span>
     </div>
 
     <section class="hero">
-        <h1 class="main-logo">💙 PackZone MC</h1>
+        <h1 class="main-logo"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg> PackZone MC</h1>
         <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:8px;">
-            <a href="../en/index.html" class="home-button">🏠 Home</a>
-            <a href="en_converter.html" class="home-button">🔄 Pack Converter</a>
+            <a href="../en/index.html" class="home-button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-home"></use></svg> Home</a>
+            <a href="en_converter.html" class="home-button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-refresh"></use></svg> Pack Converter</a>
         </div>
-        <h2><span class="icon">🌤️</span> Java Sky → Bedrock Converter</h2>
+        <h2><span class="icon"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-sky"></use></svg></span> Java Sky → Bedrock Converter</h2>
         <p>Convert a Java sky image (3×2) into 6 Bedrock cubemap faces</p>
     </section>
 
     <div class="card">
         <h2>
-            📁 Upload Sky
+            <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> Upload Sky
             <span class="badge">Required</span>
         </h2>
         <p>Upload a Java sky image (3×2 format)</p>
 
         <div class="drop-zone" id="dropZone">
             <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/><path d="M8 12l4-4 4 4-1.5 1.5L13 13v4h-2v-4l-1.5 1.5L8 12z"/></svg>
-            <p>📁 Drag the sky image here or click to select</p>
+            <p><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> Drag the sky image here or click to select</p>
             <p class="hint">Files: .png .jpg .jpeg .webp</p>
         </div>
         <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.webp,.gif,.bmp" />
@@ -798,7 +798,7 @@
         <div class="file-info" id="fileInfo">
             <span class="name" id="fileName">Image selected</span>
             <span class="size" id="fileSize">0 MB</span>
-            <span class="remove" id="removeFile">✕</span>
+            <span class="remove" id="removeFile"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg></span>
         </div>
 
         <div class="preview-single">
@@ -808,37 +808,37 @@
 
     <div class="card">
         <h2>
-            ⚙️ Settings
+            <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-shield"></use></svg> Settings
             <span class="badge">Optional</span>
         </h2>
 
-        <label>🏷️ Sky Name</label>
+        <label><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-tag"></use></svg> Sky Name</label>
         <input type="text" id="skyNameInput" placeholder="e.g. My Sky" />
 
         <div class="options-row">
             <label>
                 <input type="checkbox" id="optionMcpack" checked />
-                📦 .mcpack Output
+                <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg> .mcpack Output
             </label>
             <label>
                 <input type="checkbox" id="optionZip" checked />
-                📁 .zip Output (6 Images)
+                <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> .zip Output (6 Images)
             </label>
             <label>
                 <input type="checkbox" id="optionFast" checked />
-                ⚡ Fast Mode
+                <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bolt"></use></svg> Fast Mode
             </label>
         </div>
     </div>
 
     <div class="card">
         <h2>
-            🚀 Convert
+            <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-top"></use></svg> Convert
             <span class="badge">Final</span>
         </h2>
 
         <button class="btn" id="convertBtn" disabled>
-            🌤️ Convert to Bedrock
+            <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-sky"></use></svg> Convert to Bedrock
         </button>
 
         <div class="progress-container" id="progressContainer">
@@ -854,12 +854,12 @@
         <div class="log" id="log"></div>
 
         <div class="result" id="result">
-            <div class="icon">🎉</div>
+            <div class="icon"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-party"></use></svg></div>
             <div class="msg">Conversion completed successfully!</div>
             <div class="detail" id="resultDetail">Time: <span id="convertTime">0</span> seconds</div>
             <div class="download-options">
-                <button class="btn" id="downloadBtn">📥 Download .mcpack</button>
-                <button class="btn btn-gold" id="downloadZipBtn">📁 Download 6 Images (ZIP)</button>
+                <button class="btn" id="downloadBtn"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-dl"></use></svg> Download .mcpack</button>
+                <button class="btn btn-gold" id="downloadZipBtn"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> Download 6 Images (ZIP)</button>
             </div>
         </div>
     </div>
@@ -867,8 +867,31 @@
 </div>
 
 <footer class="footer">
-    <p>© <span>PackZone MC</span> <span class="heart">💙</span> — All rights reserved</p>
+    <p>© <span>PackZone MC</span> <span class="heart"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg></span> — All rights reserved</p>
 </footer>
+
+
+<section class="sky3d-sec" id="sky3dSec">
+  <h3><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-sky"></use></svg> پیش‌نمایش سه‌بعدی اسکای</h3>
+  <p>وسط اسکای وایسادیم — بچرخون و ببین از داخل چه شکلیه. اگه عکس اسکای خودت رو بالای صفحه انتخاب کرده باشی، همین‌جا زنده اعمال میشه.</p>
+  <div class="sky3d" id="sky3d">
+    <div class="sky3d-stage">
+      <div class="skybox" id="skyBox">
+        <div class="sb-f sb-f0"></div><div class="sb-f sb-f1"></div><div class="sb-f sb-f2"></div>
+        <div class="sb-f sb-f3"></div><div class="sb-f sb-f4"></div><div class="sb-f sb-f5"></div>
+      </div>
+      <div class="pz-isle" id="skyIsle" style="transform:translate3d(-60px,-150px,-380px) scale(.9)"></div>
+      <div class="pz-cloud" style="left:6%;top:18%"></div>
+      <div class="pz-cloud" style="right:8%;top:64%;width:110px"></div>
+      <div class="pz-cloud" style="left:30%;top:6%;width:80px;opacity:.6"></div>
+    </div>
+  </div>
+  <div class="sky3d-ui">
+    <button class="pzx-chip is-on" id="skyReset" type="button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> اسکای پیش‌فرض</button>
+    <button class="pzx-chip" id="skySpin" type="button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-refresh"></use></svg> چرخش خودکار</button>
+    <span class="sky3d-hint"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-pad"></use></svg> بکش و بچرخون</span>
+  </div>
+</section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 </script>
@@ -956,11 +979,11 @@
             const ext = file.name.split('.').pop().toLowerCase();
             const validExts = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp'];
             if (!file.type.startsWith('image/') && !validExts.includes(ext)) {
-                this.addLog('❌ Unsupported file format', 'error');
+                this.addLog('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Unsupported file format', 'error');
                 return;
             }
             if (file.size > 50 * 1024 * 1024) {
-                this.addLog('❌ File size exceeds 50 MB', 'error');
+                this.addLog('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> File size exceeds 50 MB', 'error');
                 return;
             }
 
@@ -972,7 +995,7 @@
             this.result.classList.remove('show');
             this.logEl.classList.remove('show');
             this.logEl.innerHTML = '';
-            this.addLog(`📂 File selected: ${file.name}`, 'info');
+            this.addLog(`File selected: ${file.name}`, 'info');
 
             const reader = new FileReader();
             reader.onload = (e) => {
@@ -983,8 +1006,8 @@
         }
 
         addLog(msg, type = 'info') {
-            const icons = { success: '✅', error: '❌', info: 'ℹ️', special: '✨', warn: '⚠️' };
-            const prefix = icons[type] || 'ℹ️';
+            const icons = { success: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg>', error: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg>', info: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-info"></use></svg>', special: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg>', warn: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg>' };
+            const prefix = icons[type] || '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-info"></use></svg>';
             this.logEl.innerHTML += `<div class="${type}">${prefix} ${msg}</div>`;
             this.logEl.classList.add('show');
             this.logEl.scrollTop = this.logEl.scrollHeight;
@@ -1055,7 +1078,7 @@
 
             async convertSky(skyName) {
                 const isFast = this.optionFast.checked;
-                this.setProgress(5, '🔄 Loading image...');
+                this.setProgress(5, '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-refresh"></use></svg> Loading image...');
 
                 const data = await this.file.arrayBuffer();
                 const base64 = await this.arrayBufferToBase64(data);
@@ -1067,7 +1090,7 @@
                 const w = Math.floor(img.width / 3);
                 const h = Math.floor(img.height / 2);
 
-                this.setProgress(15, '✂️ Cropping image...');
+                this.setProgress(15, '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-cut"></use></svg> Cropping image...');
 
                 const parts = [
                     { x: w * 2, y: 0, name: 'cubemap_0.png', rotate: false },
@@ -1089,14 +1112,14 @@
                     }
                     done++;
                     const progress = 15 + (done / total) * 65;
-                    this.setProgress(progress, `🔄 ${part.name}...`);
+                    this.setProgress(progress, `<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-refresh"></use></svg> ${part.name}...`);
                     return { name: part.name, data: cropped };
                 };
 
                 const promises = parts.map(p => processPart(p));
                 results.push(...await Promise.all(promises));
 
-                this.setProgress(85, '📦 Building output files...');
+                this.setProgress(85, '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg> Building output files...');
                 this.skyData = results;
 
                 const mcpack = new JSZip();
@@ -1138,12 +1161,12 @@
                     compressionOptions: { level: compressLevel }
                 });
 
-                this.setProgress(100, '✅ Conversion complete!');
+                this.setProgress(100, '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> Conversion complete!');
             }
 
             async startConversion() {
                 if (!this.file) {
-                    this.addLog('❌ Please select an image', 'error');
+                    this.addLog('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Please select an image', 'error');
                     return;
                 }
 
@@ -1156,22 +1179,22 @@
 
                 try {
                     const skyName = this.skyNameInput.value.trim() || 'MySky';
-                    this.addLog(`🌤️ Start Conversion "${skyName}"...`, 'info');
+                    this.addLog(`<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-sky"></use></svg> Start Conversion "${skyName}"...`, 'info');
 
                     await this.convertSky(skyName);
 
                     const elapsed = ((Date.now() - this.startTime) / 1000).toFixed(1);
-                    this.addLog(`🎉 Conversion completed successfully! Time: ${elapsed} seconds`, 'success');
-                    this.addLog(`📦 mcpack size: ${(this.convertedBlob.size / 1024 / 1024).toFixed(2)} MB`, 'info');
-                    this.addLog(`📁 ZIP size: ${(this.convertedZipBlob.size / 1024 / 1024).toFixed(2)} MB`, 'info');
+                    this.addLog(`<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-party"></use></svg> Conversion completed successfully! Time: ${elapsed} seconds`, 'success');
+                    this.addLog(`<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg> mcpack size: ${(this.convertedBlob.size / 1024 / 1024).toFixed(2)} MB`, 'info');
+                    this.addLog(`ZIP size: ${(this.convertedZipBlob.size / 1024 / 1024).toFixed(2)} MB`, 'info');
 
                     this.convertTime.textContent = elapsed;
                     document.getElementById('resultDetail').innerHTML =
-                        `⏱️ Time: <span>${elapsed}</span> seconds • mcpack: ${(this.convertedBlob.size / 1024 / 1024).toFixed(2)} MB • zip: ${(this.convertedZipBlob.size / 1024 / 1024).toFixed(2)} MB`;
+                        `⏱ Time: <span>${elapsed}</span> seconds • mcpack: ${(this.convertedBlob.size / 1024 / 1024).toFixed(2)} MB • zip: ${(this.convertedZipBlob.size / 1024 / 1024).toFixed(2)} MB`;
                     this.result.classList.add('show');
 
                 } catch (err) {
-                    this.addLog(`❌ Error: ${err.message}`, 'error');
+                    this.addLog(`<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Error: ${err.message}`, 'error');
                     console.error(err);
                 } finally {
                     this.convertBtn.disabled = false;
@@ -1183,7 +1206,7 @@
                     const name = this.skyNameInput.value.trim() || 'MySky';
                     saveAs(this.convertedBlob, `${name}_sky.mcpack`);
                 } else if (!this.optionMcpack.checked) {
-                    this.addLog('⚠️ mcpack output option is disabled', 'warn');
+                    this.addLog('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> mcpack output option is disabled', 'warn');
                 }
             }
 
@@ -1192,7 +1215,7 @@
                     const name = this.skyNameInput.value.trim() || 'MySky';
                     saveAs(this.convertedZipBlob, `${name}_cubemaps.zip`);
                 } else if (!this.optionZip.checked) {
-                    this.addLog('⚠️ ZIP output option is disabled', 'warn');
+                    this.addLog('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> ZIP output option is disabled', 'warn');
                 }
             }
         }
@@ -1203,5 +1226,57 @@
     </script>
 <script src="../global.js"></script>
 <script src="../pz-api.js"></script>
+<script>
+function pzCube(x,y,z,s,cls){return '<div class="cube '+cls+'" style="--s:'+s+'px;transform:translate3d('+x+'px,'+y+'px,'+z+'px)">'
+ +'<i class="f-t"></i><i class="f-b"></i><i class="f-n"></i><i class="f-e"></i><i class="f-s"></i><i class="f-w"></i></div>';}
+function pzIsle(root, s, steveScale){
+  if(!root||root.dataset.built) return; root.dataset.built='1';
+  var h=[];
+  var g=8*s, d=7*s, st=6*s;
+  var tiles=[[-1,-1,'grass'],[0,-1,'grass'],[1,-1,'grass'],[-1,0,'grass'],[0,0,'grass'],[1,0,'grass'],[-1,1,'grass'],[0,1,'grass'],[1,1,'grass']];
+  tiles.forEach(function(t){h.push(pzCube(t[0]*g,0,t[1]*g,g,t[2]));});
+  [[-1,0],[0,0],[0,1],[1,1],[0,-1]].forEach(function(t){h.push(pzCube(t[0]*d,d,t[1]*d,d,'dirt'));});
+  h.push(pzCube(0,d+st,st,'stone'));
+  h.push(pzCube(-d*1.9,d*1.2,st*.7,'dirt')); h.push(pzCube(d*2.1,d*.4,st*.6,'dirt'));
+  var u=steveScale;
+  var legs=18*u, body=18*u, head=16*u;
+  h.push('<div class="steve" style="position:absolute;transform-style:preserve-3d;transform:translate3d(-'+(g/2)+'px,-'+(legs+body+head)+'px,'+(g/2)+'px)">');
+  h.push(pzCube(0,legs+body,0,head,'c-head'));
+  h.push(pzCube(0,legs,0,body,'c-body'));
+  h.push(pzCube(-(body/2+3*u),legs,0,6*u,'c-arm'));
+  h.push(pzCube(body/2+3*u,legs,0,6*u,'c-arm'));
+  h.push(pzCube(-(body/4),0,0,8*u,'c-leg'));
+  h.push(pzCube(body/4,0,0,8*u,'c-leg'));
+  h.push('</div>');
+  root.innerHTML=h.join('');
+}
+
+(function(){
+  var wrap=document.getElementById('sky3d'); if(!wrap) return;
+  var box=document.getElementById('skyBox');
+  pzIsle(document.getElementById('skyIsle'),10,1.5);
+  var yaw=-24, pitch=8, spin=true, drag=null, idle=0;
+  function render(){ box.style.transform='rotateX('+pitch+'deg) rotateY('+yaw+'deg)'; }
+  wrap.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,y:yaw,p:pitch};spin=false;idle=Date.now();wrap.setPointerCapture(e.pointerId);});
+  wrap.addEventListener('pointermove',function(e){ if(!drag) return;
+    yaw=drag.y+(e.clientX-drag.x)*.28; pitch=Math.max(-42,Math.min(58,drag.p+(e.clientY-drag.y)*.22)); render();});
+  ['pointerup','pointercancel'].forEach(function(ev){wrap.addEventListener(ev,function(){drag=null;idle=Date.now();});});
+  (function loop(){ if(!drag&&Date.now()-idle>5000) spin=true;
+    if(spin&&!drag) yaw+=.06; render(); requestAnimationFrame(loop); })();
+  var pv=document.getElementById('previewImg'), applied=false;
+  function useImg(){ if(pv&&pv.src&&pv.getAttribute('src')){
+      ['sb-f0','sb-f1','sb-f2','sb-f3'].forEach(function(c){
+        var f=box.querySelector('.'+c); f.style.backgroundImage='url('+pv.src+')';
+        f.style.backgroundSize='cover'; f.style.backgroundPosition='center';});
+      applied=true; } }
+  function reset(){ applied=false; ['sb-f0','sb-f1','sb-f2','sb-f3'].forEach(function(c){
+        var f=box.querySelector('.'+c); f.style.backgroundImage='';}); }
+  if(pv){ new MutationObserver(function(){ if(pv.getAttribute('src')) useImg(); }).observe(pv,{attributes:true,attributeFilter:['src']}); }
+  var rb=document.getElementById('skyReset');
+  if(rb) rb.addEventListener('click',function(){ reset(); yaw=-24; pitch=8; render(); });
+  var sb=document.getElementById('skySpin');
+  if(sb) sb.addEventListener('click',function(){ spin=!spin; sb.classList.toggle('is-on',spin); });
+})();
+</script>
 </body>
 </html>
