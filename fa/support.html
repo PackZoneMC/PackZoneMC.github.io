@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ساپورت | PackZone MC</title>
+<meta name="description" content="پشتیبانی PackZone MC؛ تیکت آنلاین، ربات روبیکا، گزارش مشکل و سوالات متداول">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&family=Orbitron:wght@500..900&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../pzmc-global.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { font-family: 'Vazirmatn', sans-serif; min-height: 100vh; padding: 0 16px 20px; line-height: 1.75; overflow-x: hidden; }
+.container { max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
+@keyframes pzUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.sec-title { font-family: 'Lalezar', 'Vazirmatn', sans-serif; font-weight: 400; color: #fff; font-size: 1.65rem; margin: 0 0 18px; display: flex; align-items: center; gap: 12px; }
+.sec-title .s-ico { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; font-size: 1.25rem; background: linear-gradient(135deg, rgba(56,189,248,.15), rgba(56,189,248,.04)); border: 1px solid rgba(56,189,248,.26); flex-shrink: 0; }
+</style>
+<link rel="stylesheet" href="/pzmc-v3.css?v=3">
+</head>
+<body>
+<div id="pzNavbar"></div>
+
+<div class="pz-loader" id="pzLoader">
+    <div class="pz-loader-inner">
+        <div class="pz-loader-ring"><span class="pz-loader-core"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.6"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12M3.3 7.2 12 12l8.7-4.8"/></svg></span></div>
+        <div class="pz-loader-brand">PACKZONE MC</div>
+        <div class="pz-loader-bar"><span></span></div>
+    </div>
+</div>
+
+<div class="pz-progress"><span id="pzProgress"></span></div>
+
+<div class="pz-bg">
+    <div class="pz-bg-grid"></div>
+    <div class="pz-bg-glow pz-bg-glow--a"></div>
+    <div class="pz-bg-glow pz-bg-glow--b"></div>
+</div>
+
+<div class="container">
+
+    <section class="pz-hero-v4">
+        <div class="pz-crumb">🛟 ساپورت</div>
+        <h1>اینجا <em>همیشه</em> کنار شما هستیم</h1>
+        <p class="pz-lead">باگ، سؤال، پیشنهاد یا حتی سلام ساده — هر کدام را از هر مسیری که راحت‌ترید بفرستید؛ تیکت آنلاین، ربات روبیکا یا پیام مستقیم. معمولاً خیلی سریع جواب می‌دهیم.</p>
+    </section>
+
+    <section class="pz-channel-grid">
+        <a class="pz-channel" style="--ac:#10b981;" href="https://rubika.ir/amirPZMC_Bot" target="_blank" rel="noopener">
+            <div class="ch-ico">🤖</div>
+            <h3>ربات رسمی روبیکا</h3>
+            <p>سریع‌ترین راه؛ امکانات خودکار، اطلاع‌رسانی پک‌های جدید و پاسخ به سؤالات پرتکرار.</p>
+            <span class="ch-url">rubika.ir/amirPZMC_Bot</span>
+            <span class="ch-go">شروع چت ➤</span>
+        </a>
+        <a class="pz-channel" style="--ac:#fbbf24;" href="https://rubika.ir/Amirmohammadpanahi14" target="_blank" rel="noopener">
+            <div class="ch-ico">🚩</div>
+            <h3>گزارش مشکل</h3>
+            <p>باگ، خرابی لینک، انتشار غیرمجاز اثر شما یا تخلف دیگر کاربران را همین‌جا گزارش کنید.</p>
+            <span class="ch-url">rubika.ir/Amirmohammadpanahi14</span>
+            <span class="ch-go">گزارش بده ➤</span>
+        </a>
+        <a class="pz-channel" style="--ac:#ff7043;" href="https://www.aparat.com/PackZoneMC" target="_blank" rel="noopener">
+            <div class="ch-ico">▶️</div>
+            <h3>آموزش‌های آپارات</h3>
+            <p>ویدیوهای قدم‌به‌قدم نصب پک، کار با ابزارها و ترفندهای بدراک؛ اول اینجا را ببین، شاید جوابت همین‌جا باشد.</p>
+            <span class="ch-url">aparat.com/PackZoneMC</span>
+            <span class="ch-go">مشاهده کانال ➤</span>
+        </a>
+        <a class="pz-channel" style="--ac:#38bdf8;" href="https://rubika.ir/PackZoneMC" target="_blank" rel="noopener">
+            <div class="ch-ico">📢</div>
+            <h3>کانال رسمی روبیکا</h3>
+            <p>خبر اول پک‌های تازه، آپدیت‌های سایت و مسابقات؛ عضو بشو تا چیزی از قلم نیفته.</p>
+            <span class="ch-url">rubika.ir/PackZoneMC</span>
+            <span class="ch-go">عضویت ➤</span>
+        </a>
+    </section>
+
+    <h2 class="sec-title"><span class="s-ico">🎫</span>ثبت تیکت پشتیبانی</h2>
+
+    <section class="pz-ticket" style="margin-bottom: 40px;">
+        <p class="t-sub">فرم زیر را پر کن؛ تیکتت مستقیم به پنل مدیریت ما می‌رسد و در نوبت بررسی قرار می‌گیرد. اگر برایمان جواب هم مهم است، راه ارتباطی (آیدی روبیکا یا ایمیل) را درست بنویس.</p>
+        <form id="ticketForm" autocomplete="off">
+            <div class="pz-t-grid">
+                <div class="pz-field">
+                    <label for="tName">نام یا اسم کاربری *</label>
+                    <input type="text" id="tName" maxlength="60" placeholder="مثلاً Steve_MC" required>
+                </div>
+                <div class="pz-field">
+                    <label for="tContact">راه ارتباطی (آیدی روبیکا یا ایمیل) *</label>
+                    <input type="text" id="tContact" maxlength="120" placeholder="مثلاً rubika id یا email" required>
+                </div>
+                <div class="pz-field">
+                    <label for="tCat">دسته‌بندی *</label>
+                    <select id="tCat" required>
+                        <option value="">یک دسته انتخاب کن…</option>
+                        <option value="bug">🐛 گزارش باگ / خرابی لینک</option>
+                        <option value="download">⬇️ مشکل دانلود پک</option>
+                        <option value="account">🔐 مشکل حساب کاربری</option>
+                        <option value="suggest">💡 پیشنهاد و ایده</option>
+                        <option value="copyright">⚖️ موضوع کپی‌رایت</option>
+                        <option value="other">💬 سایر موارد</option>
+                    </select>
+                </div>
+                <div class="pz-field">
+                    <label for="tSubj">موضوع *</label>
+                    <input type="text" id="tSubj" maxlength="90" placeholder="خلاصه‌ی موضوع در یک خط" required>
+                </div>
+                <div class="pz-field pz-t-full">
+                    <label for="tText">توضیحات *</label>
+                    <textarea id="tText" maxlength="2000" placeholder="هرچه دقیق‌تر بنویسی سریع‌تر به جواب می‌رسی؛ مثلاً نسخه‌ی بازی، گوشی یا PC، اسم پک و…" required></textarea>
+                </div>
+            </div>
+            <button type="submit" class="pz-t-submit" id="tSubmit">📨 ارسال تیکت به تیم PackZone</button>
+            <p class="pz-t-alt">با ارسال تیکت، <a href="rules.html">قوانین سایت</a> را هم پذیرفته‌ای. اگر فوری است، ربات روبیکا سریع‌تر جواب می‌دهد: <a href="https://rubika.ir/amirPZMC_Bot" target="_blank" rel="noopener">rubika.ir/amirPZMC_Bot</a></p>
+        </form>
+    </section>
+
+    <h2 class="sec-title"><span class="s-ico">❓</span>سوالات متداول</h2>
+
+    <section class="pz-faq">
+        <details open>
+            <summary><span class="q-ico">📥</span>چطور پک را دانلود و نصب کنم؟<span class="q-caret">▼</span></summary>
+            <div class="a-body">روی دکمه‌ی <b>دانلود</b> کارت پک بزن؛ فایل با فرمت <b dir="ltr">.mcpack</b> یا <b dir="ltr">.zip</b> ذخیره می‌شود. روی اندروید/iOS کافی است فایل <b dir="ltr">.mcpack</b> را باز کنی تا ماینکرفت خودش ایمپورتش کند. روی ویندوز هم فایل را با ماینکرفت بدراک باز کن. اگر <b dir="ltr">.zip</b> بود، اول آن را Extract کن و بعد پوشه‌ی پک را به پوشه‌ی <b dir="ltr">behavior_packs</b> یا <b dir="ltr">resource_packs</b> منتقل کن.</div>
+        </details>
+        <details>
+            <summary><span class="q-ico">🧩</span>فرق فایل .mcpack و .zip چیست؟<span class="q-caret">▼</span></summary>
+            <div class="a-body">محتوایشان یکی است؛ فرق در باز شدن است. <b dir="ltr">.mcpack</b> با یک کلیک مستقیم توی ماینکرفت ایمپورت می‌شود و برای موبایل بهترین گزینه است. <b dir="ltr">.zip</b> باید دستی Extract و جابه‌جا شود و بیشتر برای ویندوز یا فایل‌های چندتکه استفاده می‌شود.</div>
+        </details>
+        <details>
+            <summary><span class="q-ico">🔄</span>کانورتر پک چطور کار می‌کند؟<span class="q-caret">▼</span></summary>
+            <div class="a-body">پک جاوا (فایل <b dir="ltr">.zip</b>) را در صفحه‌ی <b>کانورتر پک</b> آپلود می‌کنی، ابزار ساختار و مسیرها را به فرمت بدراک تبدیل می‌کند و خروجی <b dir="ltr">.mcpack</b> آماده‌ی دانلود می‌دهد. همه‌چیز داخل مرورگر خودت انجام می‌شود؛ فایل تو هیچ‌جا ذخیره نمی‌شود.</div>
+        </details>
+        <details>
+            <summary><span class="q-ico">🔍</span>رزولوشن 16x و 32x و 512x یعنی چه؟<span class="q-caret">▼</span></summary>
+            <div class="a-body">عدد رزولوشن، کیفیت بافت‌ها را نشان می‌دهد: عدد بالاتر = جزئیات بیشتر = مصرف رم و پردازنده بیشتر. روی گوشی‌های معمولی <b>16x</b> و <b>32x</b> بهترین تعادل هستند؛ رزولوشن‌های بالا مثل 512x مخصوص دستگاه‌های قوی‌اند.</div>
+        </details>
+        <details>
+            <summary><span class="q-ico">👤</span>حساب کاربری چه فایده‌ای دارد؟<span class="q-caret">▼</span></summary>
+            <div class="a-body">با ثبت‌نام می‌توانی زیر پک‌ها <b>نظر</b> بدهی، پک‌های موردعلاقه را <b>ذخیره</b> کنی و در <b>داشبورد</b> همه را یک‌جا ببینی. ثبت‌نام و ورود رایگان است و فقط چند ثانیه طول می‌کشد.</div>
+        </details>
+        <details>
+            <summary><span class="q-ico">📦</span>پک من را هم منتشر می‌کنید؟<span class="q-caret">▼</span></summary>
+            <div class="a-body">اگر پک جاوا یا بدراک اختصاصی داری، از طریق <b>لینک گزارش</b> یا ربات روبیکا برایمان بفرست؛ بعد از بررسی کیفیت و گرفتن اجازه‌ی سازنده، ممکن است با نام خودت در سایت منتشرش کنیم. کپی‌برداری از کار دیگران هرگز منتشر نمی‌شود.</div>
+        </details>
+        <details>
+            <summary><span class="q-ico">⏱️</span>جواب تیکت چقدر طول می‌کشد؟<span class="q-caret">▼</span></summary>
+            <div class="a-body">تیکت‌ها معمولاً در کمتر از <b>۲۴ ساعت</b> بررسی می‌شوند؛ گزارش باگ و کپی‌رایت اولویت دارند. اگر عجله داری، بعد از ثبت تیکت از طریق ربات روبیکا هم خبر بده تا سریع‌تر رسیدگی کنیم.</div>
+        </details>
+    </section>
+
+</div>
+
+<script src="../global.js"></script>
+<script src="../pz-api.js"></script>
+<script>
+(function () {
+    var fa = PZLang() === 'fa';
+    var form = document.getElementById('ticketForm');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = (document.getElementById('tName').value || '').trim();
+        var contact = (document.getElementById('tContact').value || '').trim();
+        var cat = document.getElementById('tCat').value;
+        var subj = (document.getElementById('tSubj').value || '').trim();
+        var text = (document.getElementById('tText').value || '').trim();
+        var btn = document.getElementById('tSubmit');
+
+        if (!name || !contact || !cat || !subj || !text) {
+            showToast(fa ? '⚠️ لطفاً همه‌ی فیلدهای ستاره‌دار را کامل کن' : '⚠️ Please fill all required fields', 'error');
+            return;
+        }
+        if (typeof PZDB === 'undefined' || !PZDB.addTicket) {
+            showToast(fa ? '❌ سرویس تیکت موقتاً در دسترس نیست؛ از ربات روبیکا استفاده کن' : '❌ Ticket service unavailable, try the Rubika bot', 'error');
+            return;
+        }
+
+        btn.disabled = true;
+        var catLabel = fa ? {
+            bug: 'گزارش باگ', download: 'دانلود پک', account: 'حساب کاربری',
+            suggest: 'پیشنهاد', copyright: 'کپی‌رایت', other: 'سایر'
+        }[cat] || cat : {
+            bug: 'Bug report', download: 'Download', account: 'Account',
+            suggest: 'Suggestion', copyright: 'Copyright', other: 'Other'
+        }[cat] || cat;
+        var fullSubject = '[' + catLabel + '] ' + subj;
+
+        PZDB.addTicket(name, contact, fullSubject, text).then(function () {
+            showToast(fa ? '✅ تیکتت ثبت شد! تا ۲۴ ساعت جواب می‌گیری 💙' : '✅ Ticket submitted! We reply within 24h 💙', 'success');
+            form.reset();
+            btn.disabled = false;
+        }).catch(function () {
+            showToast(fa ? '❌ خطا در ارسال؛ لطفاً دوباره تلاش کن یا از ربات روبیکا استفاده کن' : '❌ Submission failed, please retry or use the Rubika bot', 'error');
+            btn.disabled = false;
+        });
+    });
+})();
+</script>
+</body>
+</html>
