@@ -433,40 +433,40 @@
 
     <div class="container">
         <div style="text-align:center;">
-            <span class="version-badge">✨ Version 1.1.3 ✨</span>
+            <span class="version-badge"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> Version 1.1.3 <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg></span>
         </div>
             <section class="hero">
-        <h1 class="main-logo">💙 PackZone MC</h1>
-        <a href="index.html" class="home-button">🏠 Home</a>
-        <h2>📄 Manifest Builder</h2>
+        <h1 class="main-logo"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg> PackZone MC</h1>
+        <a href="index.html" class="home-button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-home"></use></svg> Home</a>
+        <h2><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-file"></use></svg> Manifest Builder</h2>
         <p>Build your resource pack manifest without any coding.</p>
     </section>
 
     <div class="card">
-        <h2>📦 Pack Info</h2>
+        <h2><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg> Pack Info</h2>
 
-        <h3>🎨 Build Colored Pack Name</h3>
+        <h3>Build Colored Pack Name</h3>
         <p style="font-size:0.9rem;color:#888;">Enter each word separately and choose color & style.</p>
         <div id="nameParts">
             <div class="namePart">
                 <input class="partText" placeholder="e.g. PZMC">
                 <select class="partColor">
-                    <option value="§f">⚪ White</option>
-                    <option value="§0">⚫ Black</option>
-                    <option value="§1">🔷 Dark Blue</option>
-                    <option value="§2">🟢 Dark Green</option>
-                    <option value="§3">🌊 Cyan</option>
-                    <option value="§4">🔴 Dark Red</option>
-                    <option value="§5">🟣 Purple</option>
-                    <option value="§6">🟠 Gold</option>
-                    <option value="§7">⚙ Gray</option>
-                    <option value="§8">🩶 Dark Gray</option>
-                    <option value="§9">🔵 Blue</option>
-                    <option value="§a">🟢 Green</option>
-                    <option value="§b">🔵 Light Blue</option>
-                    <option value="§c">🔴 Red</option>
-                    <option value="§d">🩷 Pink</option>
-                    <option value="§e">🟡 Yellow</option>
+                    <option value="§f"><i class="pz-dot" style="--c:#e8eef7;--g:rgba(255,255,255,.25)"></i> White</option>
+                    <option value="§0"><i class="pz-dot" style="--c:#1c2433;--g:rgba(34,211,238,.2)"></i> Black</option>
+                    <option value="§1"><i class="pz-dot" style="--c:#2f6fd6;--g:rgba(34,211,238,.2)"></i> Dark Blue</option>
+                    <option value="§2"><i class="pz-dot" style="--c:#35d07f;--g:rgba(34,211,238,.2)"></i> Dark Green</option>
+                    <option value="§3"><i class="pz-dot" style="--c:#22d3ee;--g:rgba(34,211,238,.2)"></i> Cyan</option>
+                    <option value="§4"><i class="pz-dot" style="--c:#ff5a5f;--g:rgba(34,211,238,.2)"></i> Dark Red</option>
+                    <option value="§5"><i class="pz-dot" style="--c:#a06bff;--g:rgba(34,211,238,.2)"></i> Purple</option>
+                    <option value="§6"><i class="pz-dot" style="--c:#ff9a3d;--g:rgba(34,211,238,.2)"></i> Gold</option>
+                    <option value="§7"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-shield"></use></svg> Gray</option>
+                    <option value="§8"><i class="pz-dot" style="--c:#9aa6bb;--g:rgba(34,211,238,.2)"></i> Dark Gray</option>
+                    <option value="§9"><i class="pz-dot" style="--c:#3f8cff;--g:rgba(34,211,238,.2)"></i> Blue</option>
+                    <option value="§a"><i class="pz-dot" style="--c:#35d07f;--g:rgba(34,211,238,.2)"></i> Green</option>
+                    <option value="§b"><i class="pz-dot" style="--c:#3f8cff;--g:rgba(34,211,238,.2)"></i> Light Blue</option>
+                    <option value="§c"><i class="pz-dot" style="--c:#ff5a5f;--g:rgba(34,211,238,.2)"></i> Red</option>
+                    <option value="§d"><i class="pz-dot" style="--c:#ff7ab0;--g:rgba(34,211,238,.2)"></i> Pink</option>
+                    <option value="§e"><i class="pz-dot" style="--c:#ffd24a;--g:rgba(34,211,238,.2)"></i> Yellow</option>
                 </select>
                 <select class="partStyle">
                     <option value="">Normal</option>
@@ -477,22 +477,22 @@
                 </select>
             </div>
         </div>
-        <button onclick="addNamePart()" class="btn-secondary">➕ Add New Part</button>
+        <button onclick="addNamePart()" class="btn-secondary"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-plus"></use></svg> Add New Part</button>
 
         <br><br>
 
-        <h3>🎨 Build Colored Description</h3>
+        <h3>Build Colored Description</h3>
         <p style="font-size:0.9rem;color:#888;">Color each part of your description separately.</p>
         <div id="descParts">
             <div class="descPart">
                 <input class="descText" placeholder="e.g. Made By">
                 <select class="descColor">
-                    <option value="§f">⚪ White</option>
-                    <option value="§b">🔵 Light Blue</option>
-                    <option value="§e">🟡 Yellow</option>
-                    <option value="§a">🟢 Green</option>
-                    <option value="§c">🔴 Red</option>
-                    <option value="§5">🟣 Purple</option>
+                    <option value="§f"><i class="pz-dot" style="--c:#e8eef7;--g:rgba(255,255,255,.25)"></i> White</option>
+                    <option value="§b"><i class="pz-dot" style="--c:#3f8cff;--g:rgba(34,211,238,.2)"></i> Light Blue</option>
+                    <option value="§e"><i class="pz-dot" style="--c:#ffd24a;--g:rgba(34,211,238,.2)"></i> Yellow</option>
+                    <option value="§a"><i class="pz-dot" style="--c:#35d07f;--g:rgba(34,211,238,.2)"></i> Green</option>
+                    <option value="§c"><i class="pz-dot" style="--c:#ff5a5f;--g:rgba(34,211,238,.2)"></i> Red</option>
+                    <option value="§5"><i class="pz-dot" style="--c:#a06bff;--g:rgba(34,211,238,.2)"></i> Purple</option>
                 </select>
                 <select class="descStyle">
                     <option value="">Normal</option>
@@ -503,11 +503,11 @@
                 </select>
             </div>
         </div>
-        <button onclick="addDescPart()" class="btn-secondary">➕ Add New Part</button>
+        <button onclick="addDescPart()" class="btn-secondary"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-plus"></use></svg> Add New Part</button>
 
         <br><br>
 
-        <label>🎮 Minecraft Version</label>
+        <label><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-pad"></use></svg> Minecraft Version</label>
         <select id="mcVersion" style="background:rgba(0,0,0,0.2);border-color:rgba(255,255,255,0.06);">
             <option>1.16.0</option>
             <option>1.16.100</option>
@@ -526,7 +526,7 @@
     </div>
 
     <div class="card">
-        <h2>🆔 Generate UUID</h2>
+        <h2><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-tag"></use></svg> Generate UUID</h2>
         <p>Valid UUIDs for your manifest are automatically generated.</p>
         <label>Header UUID</label>
         <input type="text" id="headerUUID" readonly>
@@ -534,11 +534,11 @@
         <label>Module UUID</label>
         <input type="text" id="moduleUUID" readonly>
         <br><br>
-        <button onclick="generateUUID()" class="btn-secondary">🔄 Generate New UUID</button>
+        <button onclick="generateUUID()" class="btn-secondary"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-refresh"></use></svg> Generate New UUID</button>
     </div>
 
     <div class="card">
-        <h2>🖼 Select Pack Icon</h2>
+        <h2><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-palette"></use></svg> Select Pack Icon</h2>
         <p>Choose your pack icon (PNG or JPG).</p>
         <input type="file" id="packIcon" accept="image/png,image/jpeg" onchange="previewIcon(event)">
         <br><br>
@@ -546,30 +546,30 @@
     </div>
 
     <div class="card">
-        <h2>📂 Build Subpack</h2>
-        <label>📁 Subpack Folder Name</label>
+        <h2><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> Build Subpack</h2>
+        <label><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> Subpack Folder Name</label>
         <input type="text" id="subFolder" placeholder="e.g. day" style="background:rgba(0,0,0,0.2);border-color:rgba(255,255,255,0.06);">
 
         <br><br>
 
-        <h3>🎨 Build Colored Subpack Name</h3>
+        <h3>Build Colored Subpack Name</h3>
         <div id="subParts">
             <div class="subPart">
                 <input class="subText" placeholder="e.g. Day">
                 <select class="subColor">
-                    <option value="§f">⚪ White</option>
-                    <option value="§0">⚫ Black</option>
-                    <option value="§1">🔷 Dark Blue</option>
-                    <option value="§2">🟢 Dark Green</option>
-                    <option value="§3">🌊 Cyan</option>
-                    <option value="§5">🟣 Purple</option>
-                    <option value="§6">🟠 Gold</option>
-                    <option value="§9">🔵 Blue</option>
-                    <option value="§a">🟢 Green</option>
-                    <option value="§b">🔵 Light Blue</option>
-                    <option value="§c">🔴 Red</option>
-                    <option value="§d">🩷 Pink</option>
-                    <option value="§e">🟡 Yellow</option>
+                    <option value="§f"><i class="pz-dot" style="--c:#e8eef7;--g:rgba(255,255,255,.25)"></i> White</option>
+                    <option value="§0"><i class="pz-dot" style="--c:#1c2433;--g:rgba(34,211,238,.2)"></i> Black</option>
+                    <option value="§1"><i class="pz-dot" style="--c:#2f6fd6;--g:rgba(34,211,238,.2)"></i> Dark Blue</option>
+                    <option value="§2"><i class="pz-dot" style="--c:#35d07f;--g:rgba(34,211,238,.2)"></i> Dark Green</option>
+                    <option value="§3"><i class="pz-dot" style="--c:#22d3ee;--g:rgba(34,211,238,.2)"></i> Cyan</option>
+                    <option value="§5"><i class="pz-dot" style="--c:#a06bff;--g:rgba(34,211,238,.2)"></i> Purple</option>
+                    <option value="§6"><i class="pz-dot" style="--c:#ff9a3d;--g:rgba(34,211,238,.2)"></i> Gold</option>
+                    <option value="§9"><i class="pz-dot" style="--c:#3f8cff;--g:rgba(34,211,238,.2)"></i> Blue</option>
+                    <option value="§a"><i class="pz-dot" style="--c:#35d07f;--g:rgba(34,211,238,.2)"></i> Green</option>
+                    <option value="§b"><i class="pz-dot" style="--c:#3f8cff;--g:rgba(34,211,238,.2)"></i> Light Blue</option>
+                    <option value="§c"><i class="pz-dot" style="--c:#ff5a5f;--g:rgba(34,211,238,.2)"></i> Red</option>
+                    <option value="§d"><i class="pz-dot" style="--c:#ff7ab0;--g:rgba(34,211,238,.2)"></i> Pink</option>
+                    <option value="§e"><i class="pz-dot" style="--c:#ffd24a;--g:rgba(34,211,238,.2)"></i> Yellow</option>
                 </select>
                 <select class="subStyle">
                     <option value="">Normal</option>
@@ -580,20 +580,20 @@
                 </select>
             </div>
         </div>
-        <button onclick="addSubPart()" class="btn-secondary">➕ Add New Part</button>
+        <button onclick="addSubPart()" class="btn-secondary"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-plus"></use></svg> Add New Part</button>
 
         <br><br>
 
-        <button onclick="addSubpack()" class="btn-success">📂 Create Subpack</button>
+        <button onclick="addSubpack()" class="btn-success"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> Create Subpack</button>
 
         <div id="subpackList"></div>
     </div>
 
     <div class="card">
-        <h2>📦 Build & Download</h2>
+        <h2><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg> Build & Download</h2>
         <div class="row">
-            <button onclick="generateManifest()" style="flex:1;">📄 Generate manifest.json</button>
-            <button onclick="downloadPack()" class="btn-gold" style="flex:1;">📦 Download Pack</button>
+            <button onclick="generateManifest()" style="flex:1;"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-file"></use></svg> Generate manifest.json</button>
+            <button onclick="downloadPack()" class="btn-gold" style="flex:1;"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg> Download Pack</button>
         </div>
     </div>
 
@@ -626,17 +626,17 @@
             box.innerHTML = `
                 <input class="partText" placeholder="Text">
                 <select class="partColor">
-                    <option value="§f">⚪ White</option>
-                    <option value="§0">⚫ Black</option>
-                    <option value="§1">🔷 Dark Blue</option>
-                    <option value="§5">🟣 Purple</option>
-                    <option value="§6">🟠 Gold</option>
-                    <option value="§9">🔵 Blue</option>
-                    <option value="§a">🟢 Green</option>
-                    <option value="§b">🔵 Light Blue</option>
-                    <option value="§c">🔴 Red</option>
-                    <option value="§d">🩷 Pink</option>
-                    <option value="§e">🟡 Yellow</option>
+                    <option value="§f"><i class="pz-dot" style="--c:#e8eef7;--g:rgba(255,255,255,.25)"></i> White</option>
+                    <option value="§0"><i class="pz-dot" style="--c:#1c2433;--g:rgba(34,211,238,.2)"></i> Black</option>
+                    <option value="§1"><i class="pz-dot" style="--c:#2f6fd6;--g:rgba(34,211,238,.2)"></i> Dark Blue</option>
+                    <option value="§5"><i class="pz-dot" style="--c:#a06bff;--g:rgba(34,211,238,.2)"></i> Purple</option>
+                    <option value="§6"><i class="pz-dot" style="--c:#ff9a3d;--g:rgba(34,211,238,.2)"></i> Gold</option>
+                    <option value="§9"><i class="pz-dot" style="--c:#3f8cff;--g:rgba(34,211,238,.2)"></i> Blue</option>
+                    <option value="§a"><i class="pz-dot" style="--c:#35d07f;--g:rgba(34,211,238,.2)"></i> Green</option>
+                    <option value="§b"><i class="pz-dot" style="--c:#3f8cff;--g:rgba(34,211,238,.2)"></i> Light Blue</option>
+                    <option value="§c"><i class="pz-dot" style="--c:#ff5a5f;--g:rgba(34,211,238,.2)"></i> Red</option>
+                    <option value="§d"><i class="pz-dot" style="--c:#ff7ab0;--g:rgba(34,211,238,.2)"></i> Pink</option>
+                    <option value="§e"><i class="pz-dot" style="--c:#ffd24a;--g:rgba(34,211,238,.2)"></i> Yellow</option>
                 </select>
                 <select class="partStyle">
                     <option value="">Normal</option>
@@ -655,14 +655,14 @@
             box.innerHTML = `
                 <input class="descText" placeholder="Text">
                 <select class="descColor">
-                    <option value="§f">⚪ White</option>
-                    <option value="§1">🔷 Dark Blue</option>
-                    <option value="§5">🟣 Purple</option>
-                    <option value="§6">🟠 Gold</option>
-                    <option value="§a">🟢 Green</option>
-                    <option value="§b">🔵 Light Blue</option>
-                    <option value="§c">🔴 Red</option>
-                    <option value="§e">🟡 Yellow</option>
+                    <option value="§f"><i class="pz-dot" style="--c:#e8eef7;--g:rgba(255,255,255,.25)"></i> White</option>
+                    <option value="§1"><i class="pz-dot" style="--c:#2f6fd6;--g:rgba(34,211,238,.2)"></i> Dark Blue</option>
+                    <option value="§5"><i class="pz-dot" style="--c:#a06bff;--g:rgba(34,211,238,.2)"></i> Purple</option>
+                    <option value="§6"><i class="pz-dot" style="--c:#ff9a3d;--g:rgba(34,211,238,.2)"></i> Gold</option>
+                    <option value="§a"><i class="pz-dot" style="--c:#35d07f;--g:rgba(34,211,238,.2)"></i> Green</option>
+                    <option value="§b"><i class="pz-dot" style="--c:#3f8cff;--g:rgba(34,211,238,.2)"></i> Light Blue</option>
+                    <option value="§c"><i class="pz-dot" style="--c:#ff5a5f;--g:rgba(34,211,238,.2)"></i> Red</option>
+                    <option value="§e"><i class="pz-dot" style="--c:#ffd24a;--g:rgba(34,211,238,.2)"></i> Yellow</option>
                 </select>
                 <select class="descStyle">
                     <option value="">Normal</option>
@@ -681,14 +681,14 @@
             box.innerHTML = `
                 <input class="subText" placeholder="Text">
                 <select class="subColor">
-                    <option value="§f">⚪ White</option>
-                    <option value="§1">🔷 Dark Blue</option>
-                    <option value="§5">🟣 Purple</option>
-                    <option value="§6">🟠 Gold</option>
-                    <option value="§a">🟢 Green</option>
-                    <option value="§b">🔵 Light Blue</option>
-                    <option value="§c">🔴 Red</option>
-                    <option value="§e">🟡 Yellow</option>
+                    <option value="§f"><i class="pz-dot" style="--c:#e8eef7;--g:rgba(255,255,255,.25)"></i> White</option>
+                    <option value="§1"><i class="pz-dot" style="--c:#2f6fd6;--g:rgba(34,211,238,.2)"></i> Dark Blue</option>
+                    <option value="§5"><i class="pz-dot" style="--c:#a06bff;--g:rgba(34,211,238,.2)"></i> Purple</option>
+                    <option value="§6"><i class="pz-dot" style="--c:#ff9a3d;--g:rgba(34,211,238,.2)"></i> Gold</option>
+                    <option value="§a"><i class="pz-dot" style="--c:#35d07f;--g:rgba(34,211,238,.2)"></i> Green</option>
+                    <option value="§b"><i class="pz-dot" style="--c:#3f8cff;--g:rgba(34,211,238,.2)"></i> Light Blue</option>
+                    <option value="§c"><i class="pz-dot" style="--c:#ff5a5f;--g:rgba(34,211,238,.2)"></i> Red</option>
+                    <option value="§e"><i class="pz-dot" style="--c:#ffd24a;--g:rgba(34,211,238,.2)"></i> Yellow</option>
                 </select>
                 <select class="subStyle">
                     <option value="">Normal</option>
@@ -718,13 +718,13 @@
         function addSubpack() {
             let folder = document.getElementById("subFolder").value;
             if (folder === "") {
-                alert("❌ Please enter a folder name!");
+                alert("<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Please enter a folder name!");
                 return;
             }
 
             let name = buildColoredText("#subParts", ".subText", ".subColor", ".subStyle");
             if (name === "") {
-                alert("❌ Please enter a Subpack name!");
+                alert("<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Please enter a Subpack name!");
                 return;
             }
 
@@ -739,8 +739,8 @@
             subpacks.forEach((sub, index) => {
                 list.innerHTML += `
                     <div class="subpack-item">
-                        <span>📁 ${sub.folder} &nbsp;|&nbsp; 🎨 ${sub.name}</span>
-                        <button onclick="removeSubpack(${index})" class="btn-danger">❌ Remove</button>
+                        <span><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> ${sub.folder} &nbsp;|&nbsp; <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-palette"></use></svg> ${sub.name}</span>
+                        <button onclick="removeSubpack(${index})" class="btn-danger"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Remove</button>
                     </div>
                 `;
             });
@@ -756,7 +756,7 @@
             let description = buildColoredText("#descParts", ".descText", ".descColor", ".descStyle");
 
             if (packName === "") {
-                alert("❌ Please enter at least one word for the pack name!");
+                alert("<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Please enter at least one word for the pack name!");
                 return;
             }
 
@@ -808,7 +808,7 @@
             let description = buildColoredText("#descParts", ".descText", ".descColor", ".descStyle");
 
             if (packName === "") {
-                alert("❌ Please enter at least one word for the pack name!");
+                alert("<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Please enter at least one word for the pack name!");
                 return;
             }
 
