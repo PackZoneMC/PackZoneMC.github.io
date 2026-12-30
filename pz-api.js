@@ -9,7 +9,7 @@
     /* ================= CONFIG ================= */
     var DB_URL = 'https://textdb.dev/api/data/pzmc-db-7f3k9x2v8q';
     var CACHE_KEY = 'pzmc_cloud_cache';
-    var EMPTY_DB = { users: [], comments: [], favorites: [], events: [], meta: { v: 1 } };
+    var EMPTY_DB = { users: [], comments: [], favorites: [], tickets: [], events: [], meta: { v: 1 } };
 
     /* ================= HELPERS ================= */
     function PZLang() {
@@ -41,7 +41,7 @@
                 if (!clean) throw new Error('empty');
                 var db = JSON.parse(clean);
                 if (!db || typeof db !== 'object') throw new Error('bad');
-                ['users', 'comments', 'favorites', 'events'].forEach(function (k) { if (!Array.isArray(db[k])) db[k] = []; });
+                ['users', 'comments', 'favorites', 'tickets', 'events'].forEach(function (k) { if (!Array.isArray(db[k])) db[k] = []; });
                 _memDb = db;
                 cacheSet(db);
                 return db;
@@ -64,16 +64,116 @@
             });
     }
 
-    /* serialized read-modify-write to avoid races inside one page */
-    function mutate(fn) {
+    /* serialized read-modify-write to avoid races inside one page.
+       v4: write failures (cloud outage) no longer lose user actions —
+       the op is queued locally and auto-syncs when the cloud recovers.
+       Legacy closure form mutate(fn) is still supported (admin panel). */
+    function mutate(op) {
+        if (typeof op === 'function') {
+            var legacy = _lock.then(function () {
+                return dbRead().then(function (db) {
+                    var out = op(db) || null;
+                    return dbWrite(db).then(function () { return out; });
+                });
+            });
+            _lock = legacy.catch(function () { });
+            return legacy;
+        }
         var run = _lock.then(function () {
             return dbRead().then(function (db) {
-                var out = fn(db) || null;
-                return dbWrite(db).then(function () { return out; });
+                applyOp(db, op);
+                return dbWrite(db).then(function () {
+                    return op.payload;
+                }).catch(function () {
+                    queuePush(op);
+                    scheduleFlush();
+                    return op.payload;
+                });
             });
         });
         _lock = run.catch(function () { });
         return run;
+    }
+
+    /* ============ OP TABLE (serializable mutations) ============ */
+    function applyOp(db, op) {
+        var p = op.payload || {};
+        switch (op.type) {
+            case 'signup':
+                var exists = db.users.some(function (u) { return (u.email || '').toLowerCase() === String(p.email || '').toLowerCase(); });
+                if (!exists) {
+                    db.users.push({ name: p.name, email: p.email, pass: p.pass, date: p.date || new Date().toISOString() });
+                    pushEvent(db, 'signup', p.name, '', '');
+                }
+                break;
+            case 'loginEvent':
+                if (!db.events.some(function (e) { return e.id === p.eid; })) pushEvent(db, 'login', p.name, '', '');
+                break;
+            case 'comment':
+                if (!db.comments.some(function (c) { return c.id === p.id; })) {
+                    db.comments.push({ id: p.id, pack: p.pack, user: p.user, text: p.text, date: p.date || new Date().toISOString() });
+                    if (db.comments.length > 800) db.comments = db.comments.slice(-800);
+                    pushEvent(db, 'comment', p.user, p.pack, p.text);
+                }
+                break;
+            case 'favorite':
+                var dup = db.favorites.some(function (f) { return f.pack === p.pack && f.user === p.user; });
+                if (!dup) {
+                    db.favorites.push({ user: p.user, pack: p.pack, date: p.date || new Date().toISOString() });
+                    pushEvent(db, 'save', p.user, p.pack, '');
+                }
+                break;
+            case 'deleteComment':
+                db.comments = db.comments.filter(function (c) { return c.id !== p.id; });
+                break;
+            case 'ticket':
+                if (!db.tickets.some(function (t) { return t.id === p.id; })) {
+                    db.tickets.push({ id: p.id, name: p.name, contact: p.contact, subject: p.subject, text: p.text, status: 'open', date: p.date || new Date().toISOString() });
+                    if (db.tickets.length > 500) db.tickets = db.tickets.slice(-500);
+                    pushEvent(db, 'ticket', p.name, p.subject, String(p.text || '').slice(0, 80));
+                }
+                break;
+            case 'event':
+                if (!db.events.some(function (e) { return e.id === p.eid; })) pushEvent(db, p.kind, p.user, p.pack, p.text);
+                break;
+            default:
+                break;
+        }
+    }
+
+    /* ============ OFFLINE SYNC QUEUE ============ */
+    var QUEUE_KEY = 'pzmc_sync_queue';
+    var _flushing = false;
+    var _flushTimer = null;
+
+    function queueAll() {
+        try { return JSON.parse(localStorage.getItem(QUEUE_KEY)) || []; } catch (e) { return []; }
+    }
+    function queuePush(op) {
+        var q = queueAll();
+        q.push({ type: op.type, payload: op.payload, queuedAt: new Date().toISOString() });
+        try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q.slice(-120))); } catch (e) { }
+    }
+    function scheduleFlush() {
+        if (_flushTimer) return;
+        _flushTimer = setTimeout(function () { _flushTimer = null; flushQueue(); }, 25000);
+    }
+    function flushQueue() {
+        var q = queueAll();
+        if (!q.length || _flushing) return Promise.resolve(false);
+        _flushing = true;
+        return dbRead().then(function (db) {
+            q.forEach(function (op) { try { applyOp(db, op); } catch (e) { } });
+            return dbWrite(db).then(function () {
+                try { localStorage.setItem(QUEUE_KEY, '[]'); } catch (e) { }
+                _flushing = false;
+                return true;
+            });
+        }).catch(function () {
+            _flushing = false;
+            scheduleFlush();
+            return false;
+        });
     }
 
     function pushEvent(db, type, user, pack, text) {
@@ -83,12 +183,11 @@
 
     /* ================= PUBLIC API ================= */
     function PZDBSignup(name, email, pass) {
-        return mutate(function (db) {
+        return dbRead().then(function (db) {
             var exists = db.users.some(function (u) { return (u.email || '').toLowerCase() === email.toLowerCase(); });
             if (exists) return { ok: false, reason: 'exists' };
-            db.users.push({ name: name, email: email, pass: pass, date: new Date().toISOString() });
-            pushEvent(db, 'signup', name, '', '');
-            return { ok: true };
+            var payload = { name: name, email: email, pass: pass, date: new Date().toISOString() };
+            return mutate({ type: 'signup', payload: payload }).then(function () { return { ok: true }; });
         });
     }
 
@@ -97,37 +196,37 @@
             var u = db.users.filter(function (x) { return (x.email || '').toLowerCase() === email.toLowerCase(); })[0];
             if (!u) return { ok: false, reason: 'notfound' };
             if (String(u.pass) !== String(pass)) return { ok: false, reason: 'wrongpass' };
-            mutate(function (db2) { pushEvent(db2, 'login', u.name, '', ''); });
+            mutate({ type: 'loginEvent', payload: { eid: uid(), name: u.name } });
             return { ok: true, user: { name: u.name, email: u.email } };
         });
     }
 
     function PZDBAddComment(pack, userName, text) {
-        return mutate(function (db) {
-            var c = { id: uid(), pack: pack, user: userName, text: text, date: new Date().toISOString() };
-            db.comments.push(c);
-            if (db.comments.length > 800) db.comments = db.comments.slice(-800);
-            pushEvent(db, 'comment', userName, pack, text);
-            return c;
-        });
+        var payload = { id: uid(), pack: pack, user: userName, text: text, date: new Date().toISOString() };
+        return mutate({ type: 'comment', payload: payload }).then(function () { return payload; });
     }
 
     function PZDBAddFavorite(pack, userName) {
-        return mutate(function (db) {
-            var dup = db.favorites.some(function (f) { return f.pack === pack && f.user === userName; });
-            if (!dup) {
-                db.favorites.push({ user: userName, pack: pack, date: new Date().toISOString() });
-                pushEvent(db, 'save', userName, pack, '');
-            }
-            return true;
-        });
+        var payload = { pack: pack, user: userName, date: new Date().toISOString() };
+        return mutate({ type: 'favorite', payload: payload }).then(function () { return true; });
     }
 
     function PZDBDeleteComment(id) {
-        return mutate(function (db) {
-            db.comments = db.comments.filter(function (c) { return c.id !== id; });
-            return true;
-        });
+        return mutate({ type: 'deleteComment', payload: { id: id } }).then(function () { return true; });
+    }
+
+    /* ================= SUPPORT TICKETS (v4) ================= */
+    function PZDBAddTicket(name, contact, subject, text) {
+        var payload = {
+            id: uid(),
+            name: name,
+            contact: contact,
+            subject: subject,
+            text: text,
+            status: 'open',
+            date: new Date().toISOString()
+        };
+        return mutate({ type: 'ticket', payload: payload }).then(function () { return payload; });
     }
 
     /* ================= UI: TOAST ================= */
@@ -388,7 +487,10 @@
         addComment: PZDBAddComment,
         addFavorite: PZDBAddFavorite,
         deleteComment: PZDBDeleteComment,
-        pushEvent: function (type, user, pack, text) { return mutate(function (db) { pushEvent(db, type, user, pack, text); }); }
+        addTicket: PZDBAddTicket,
+        pushEvent: function (type, user, pack, text) { return mutate({ type: 'event', payload: { eid: uid(), kind: type, user: user, pack: pack, text: text } }); },
+        flushQueue: flushQueue,
+        pendingOps: queueAll
     };
     window.showToast = showToast;
     window.openCommentModal = openCommentModal;
@@ -409,6 +511,9 @@
         ensureButtonsCss();
         ensureModal();
         restoreSavedButtons();
+        /* v4: sync any actions queued while the cloud was unreachable */
+        flushQueue();
+        setInterval(flushQueue, 120000);
         dbRead().then(function (db) {
             /* mirror cloud comments into legacy localStorage so old UI bits still show counts */
             var grouped = {};
