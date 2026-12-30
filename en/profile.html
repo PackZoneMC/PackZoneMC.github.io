@@ -687,13 +687,13 @@
 
 <main class="profile-container">
     <section class="profile-box">
-        <h1>👤 Profile</h1>
+        <h1><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg> Profile</h1>
 
         <div class="profile-avatar">
             <div class="avatar-wrapper">
                 <img loading="lazy" decoding="async" id="profileAvatar" src="" alt="Avatar">
                 <label class="avatar-upload-btn" title="Upload profile picture">
-                    📷
+                    <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-camera"></use></svg>
                     <input type="file" id="avatarInput" accept="image/*">
                 </label>
             </div>
@@ -701,18 +701,18 @@
 
         <div class="profile-info">
             <div class="info-row">
-                <span class="info-label">👤 Username</span>
+                <span class="info-label"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg> Username</span>
                 <span class="info-value editable" id="profileName" onclick="openEditModal()">
                     <span id="profileNameText">---</span>
-                    <span class="edit-icon">✏️</span>
+                    <span class="edit-icon"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-edit"></use></svg></span>
                 </span>
             </div>
             <div class="info-row">
-                <span class="info-label">📧 Email</span>
+                <span class="info-label"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-mail"></use></svg> Email</span>
                 <span class="info-value" id="profileEmail">---</span>
             </div>
             <div class="info-row">
-                <span class="info-label">📅 Member Since</span>
+                <span class="info-label"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-cal"></use></svg> Member Since</span>
                 <span class="info-value" id="profileDate">---</span>
             </div>
         </div>
@@ -734,7 +734,7 @@
 
         <div class="favorites-section">
             <div class="section-header">
-                <h2>⭐ Favorites</h2>
+                <h2><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> Favorites</h2>
                 <span class="favorite-count" id="favoriteCount">0</span>
             </div>
             <div class="favorites-list" id="favoritesList">
@@ -743,20 +743,20 @@
         </div>
 
         <div class="profile-actions">
-            <button class="btn btn-primary" onclick="openEditModal()">✏️ Edit Name</button>
-            <button class="btn btn-secondary" onclick="openPasswordModal()">🔑 Change Password</button>
-            <a href="dashboard.html" class="btn btn-gold btn-full">📊 Go to Dashboard</a>
-            <button class="btn btn-danger btn-full" onclick="confirmDeleteAccount()">🗑️ Delete Account</button>
+            <button class="btn btn-primary" onclick="openEditModal()"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-edit"></use></svg> Edit Name</button>
+            <button class="btn btn-secondary" onclick="openPasswordModal()"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-lock"></use></svg> Change Password</button>
+            <a href="dashboard.html" class="btn btn-gold btn-full"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-grid"></use></svg> Go to Dashboard</a>
+            <button class="btn btn-danger btn-full" onclick="confirmDeleteAccount()"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg> Delete Account</button>
         </div>
     </section>
 </main>
 
 <div class="modal" id="editModal">
     <div class="modal-box">
-        <h2>✏️ Edit Name</h2>
+        <h2><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-edit"></use></svg> Edit Name</h2>
         <input type="text" id="editNameInput" placeholder="New name">
         <div class="modal-actions">
-            <button class="btn btn-primary" onclick="saveName()">💾 Save</button>
+            <button class="btn btn-primary" onclick="saveName()"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-save"></use></svg> Save</button>
             <button class="btn btn-secondary" onclick="closeModal('editModal')">Cancel</button>
         </div>
     </div>
@@ -764,11 +764,11 @@
 
 <div class="modal" id="passwordModal">
     <div class="modal-box">
-        <h2>🔑 Change Password</h2>
+        <h2><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-lock"></use></svg> Change Password</h2>
         <input type="password" id="newPassInput" placeholder="New password (min 6 chars)">
         <input type="password" id="confirmPassInput" placeholder="Confirm new password">
         <div class="modal-actions">
-            <button class="btn btn-primary" onclick="savePassword()">💾 Save</button>
+            <button class="btn btn-primary" onclick="savePassword()"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-save"></use></svg> Save</button>
             <button class="btn btn-secondary" onclick="closeModal('passwordModal')">Cancel</button>
         </div>
     </div>
@@ -794,16 +794,16 @@
             const user = JSON.parse(localStorage.getItem('pzmc_current_user'));
 
             if (!user) {
-                showToast('❌ You are not logged in!', 'error');
+                showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> You are not logged in!', 'error');
                 setTimeout(() => window.location.href = 'login.html', 1200);
                 return;
             }
 
             const nav = document.getElementById('navLinks');
             nav.innerHTML = `
-                <a href="dashboard.html" class="btn-dashboard">📊 Dashboard</a>
+                <a href="dashboard.html" class="btn-dashboard"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-grid"></use></svg> Dashboard</a>
                 <span class="user-name">${user.name || 'User'}</span>
-                <button class="logout-btn" onclick="logoutUser()">🚪 Logout</button>
+                <button class="logout-btn" onclick="logoutUser()"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-exit"></use></svg> Logout</button>
             `;
 
             loadProfile(user);
@@ -861,12 +861,12 @@
             if (!file) return;
 
             if (!file.type.startsWith('image/')) {
-                showToast('❌ Please select an image file', 'error');
+                showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Please select an image file', 'error');
                 return;
             }
 
             if (file.size > 2 * 1024 * 1024) {
-                showToast('❌ Image size must be under 2MB', 'error');
+                showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Image size must be under 2MB', 'error');
                 return;
             }
 
@@ -877,7 +877,7 @@
                 const user = JSON.parse(localStorage.getItem('pzmc_current_user'));
                 if (user) {
                     localStorage.setItem('pzmc_avatar_' + user.email, imageData);
-                    showToast('✅ Profile picture uploaded successfully!', 'success');
+                    showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> Profile picture uploaded successfully!', 'success');
                 }
             };
             reader.readAsDataURL(file);
@@ -911,7 +911,7 @@
             const newName = document.getElementById('editNameInput').value.trim();
 
             if (!newName || newName.length < 3) {
-                showToast('❌ Name must be at least 3 characters', 'error');
+                showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Name must be at least 3 characters', 'error');
                 return;
             }
 
@@ -926,7 +926,7 @@
                 currentUser.name = newName;
                 localStorage.setItem('pzmc_current_user', JSON.stringify(currentUser));
 
-                showToast('✅ Name updated successfully!', 'success');
+                showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> Name updated successfully!', 'success');
                 closeModal('editModal');
                 checkUser();
             }
@@ -937,12 +937,12 @@
             const confirmPass = document.getElementById('confirmPassInput').value;
 
             if (newPass.length < 6) {
-                showToast('❌ Password must be at least 6 characters', 'error');
+                showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Password must be at least 6 characters', 'error');
                 return;
             }
 
             if (newPass !== confirmPass) {
-                showToast('❌ Passwords do not match', 'error');
+                showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Passwords do not match', 'error');
                 return;
             }
 
@@ -954,7 +954,7 @@
                 users[index].password = newPass;
                 localStorage.setItem('pzmc_users', JSON.stringify(users));
 
-                showToast('✅ Password changed successfully!', 'success');
+                showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> Password changed successfully!', 'success');
                 closeModal('passwordModal');
                 document.getElementById('newPassInput').value = '';
                 document.getElementById('confirmPassInput').value = '';
@@ -962,11 +962,11 @@
         }
 
         function confirmDeleteAccount() {
-            if (!confirm('⚠️ Are you sure you want to delete your account? This action cannot be undone!')) {
+            if (!confirm('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> Are you sure you want to delete your account? This action cannot be undone!')) {
                 return;
             }
 
-            if (!confirm('⚠️ For final confirmation, click "OK"')) {
+            if (!confirm('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> For final confirmation, click "OK"')) {
                 return;
             }
 
@@ -980,7 +980,7 @@
             localStorage.removeItem('pzmc_current_user');
             localStorage.removeItem('pzmc_avatar_' + currentUser.email);
 
-            showToast('🗑️ Your account has been deleted successfully', 'success');
+            showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg> Your account has been deleted successfully', 'success');
             setTimeout(() => window.location.href = 'index.html', 1500);
         }
 
@@ -991,7 +991,7 @@
 
             const user = JSON.parse(localStorage.getItem('pzmc_current_user'));
             if (!user) {
-                container.innerHTML = '<p class="empty-msg">❌ Please log in</p>';
+                container.innerHTML = '<p class="empty-msg"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Please log in</p>';
                 return;
             }
 
@@ -999,7 +999,7 @@
             const index = users.findIndex(u => u.email === user.email);
 
             if (index === -1) {
-                container.innerHTML = '<p class="empty-msg">❌ User not found</p>';
+                container.innerHTML = '<p class="empty-msg"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> User not found</p>';
                 return;
             }
 
@@ -1008,7 +1008,7 @@
             if (countEl) countEl.textContent = favorites.length;
 
             if (favorites.length === 0) {
-                container.innerHTML = '<p class="empty-msg">⭐ You haven\'t saved any packs yet</p>';
+                container.innerHTML = '<p class="empty-msg"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> You haven\'t saved any packs yet</p>';
                 return;
             }
 
@@ -1016,8 +1016,8 @@
             favorites.forEach(pack => {
                 html += `
                     <div class="favorite-item">
-                        <span>⭐ ${pack}</span>
-                        <button class="remove-btn" onclick="removeFavorite('${pack}')">✕ Remove</button>
+                        <span><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> ${pack}</span>
+                        <button class="remove-btn" onclick="removeFavorite('${pack}')"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Remove</button>
                     </div>
                 `;
             });
@@ -1028,7 +1028,7 @@
         function removeFavorite(packName) {
             const user = JSON.parse(localStorage.getItem('pzmc_current_user'));
             if (!user) {
-                showToast('❌ Please log in first', 'error');
+                showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Please log in first', 'error');
                 return;
             }
 
@@ -1048,7 +1048,7 @@
             user.favorites = users[index].favorites;
             localStorage.setItem('pzmc_current_user', JSON.stringify(user));
 
-            showToast(`🗑️ Pack "${packName}" removed from favorites`, 'success');
+            showToast(`<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg> Pack "${packName}" removed from favorites`, 'success');
             loadFavorites();
             updateStats(user);
         }
