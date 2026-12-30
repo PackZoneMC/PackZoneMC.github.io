@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap');
+/* ============================================================
+   PackZone MC — Design System v5 "No-Emoji / Itemized"
+   1. .pzico icon system (SVG sprite, replaces every emoji)
+   2. Colored dots (.pz-dot) for manifest/mcmeta color helpers
+   3. Search upgrade: clear (x) button + COLOR FILTER chips
+   4. Item/block preview strips on pack cards (hexpack-style)
+   5. 3D skybox viewer (sky converter) + hero floating island
+   6. Pixel display font accents + card hover polish
+   RTL (fa) + LTR (en) aware
+============================================================ */
+
+/* ---------- 1) icon system ---------- */
+.pzico{display:inline-block;width:1em;height:1em;vertical-align:-0.14em;
+  fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  opacity:.95;flex:none}
+.pzico svg, svg.pzico{width:1em;height:1em}
+.pzx-meta .pzico{width:14px;height:14px;opacity:.8}
+.card-actions .pzico{width:15px;height:15px}
+.pzx-dl .pzico{width:17px;height:17px;vertical-align:-3px}
+.pz-btn .pzico,.pz-m-ico .pzico{width:1.05em;height:1.05em}
+.pz-f-hico .pzico{width:1.1em;height:1.1em;color:#22d3ee}
+.pz-f-arrow .pzico{width:.9em;height:.9em;opacity:.7}
+.pz-dd-ico .pzico{width:20px;height:20px;color:#22d3ee;opacity:1}
+.card-ico .pzico{width:30px;height:30px;color:#22d3ee;filter:drop-shadow(0 0 8px rgba(34,211,238,.45))}
+.pz-social .pzico{width:19px;height:19px}
+.pzico--fill{fill:currentColor;stroke:none}
+
+/* ---------- 2) colored dots ---------- */
+.pz-dot{display:inline-block;width:12px;height:12px;border-radius:3.5px;flex:none;
+  background:var(--c,#8b98b4);box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 0 6px var(--g,rgba(34,211,238,.15));
+  vertical-align:-1px}
+
+/* ---------- 3) search upgrade ---------- */
+.pzx-search .pzx-clear{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;cursor:pointer;
+  color:#8b98b4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  transition:.2s;padding:0}
+.pzx-search .pzx-clear:hover{color:#fff;border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.12)}
+.pzx-search .pzx-clear .pzico{width:13px;height:13px}
+.pzx-search input{padding-inline-end:40px}
+.pzx-colors{display:flex;gap:7px;align-items:center;flex-wrap:wrap;
+  padding:7px 10px;border-radius:13px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1)}
+.pzx-cchip{width:26px;height:26px;border-radius:9px;cursor:pointer;display:grid;place-items:center;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:.2s;padding:0}
+.pzx-cchip i{display:block;width:13px;height:13px;border-radius:4px;background:var(--c,#8b98b4);
+  box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.pzx-cchip i.rainbow{background:conic-gradient(#ff5a5f,#ff9a3d,#ffd24a,#4ade80,#22d3ee,#4f8bff,#a06bff,#f472b6,#ff5a5f);
+  box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.pzx-cchip:hover{border-color:rgba(34,211,238,.55);transform:translateY(-1px)}
+.pzx-cchip.is-on{border-color:#22d3ee;background:rgba(34,211,238,.14);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+.pzx-cchip.is-on i{outline:2px solid rgba(255,255,255,.85);outline-offset:1px}
+
+/* ---------- 4) item preview strips ---------- */
+.pzx-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:7px;
+  margin:2px 0 12px;padding:9px;border-radius:14px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.pzx-items img{width:100%;aspect-ratio:1/1;object-fit:contain;padding:6px;border-radius:9px;
+  background:
+    linear-gradient(45deg,rgba(255,255,255,.045) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.045) 75%) 0 0/14px 14px,
+    linear-gradient(45deg,rgba(255,255,255,.045) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.045) 75%) 7px 7px/14px 14px,
+    rgba(10,16,32,.55);
+  image-rendering:pixelated;transition:.22s}
+.pzx-items img:hover{transform:scale(1.12);filter:drop-shadow(0 4px 10px rgba(34,211,238,.35))}
+.pzx-card--new .pzx-items{border-color:rgba(245,193,74,.28);background:rgba(245,193,74,.05)}
+.pzx-items-label{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;
+  color:#8b98b4;margin-bottom:4px;grid-column:1/-1}
+.pzx-items-label .pzico{width:13px;height:13px;color:#22d3ee}
+
+/* ---------- 5) 3D sky viewer (sky converter) ---------- */
+.sky3d-sec{margin:34px 0 10px;padding:26px 24px 30px;border-radius:24px;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(13,22,44,.85),rgba(8,13,28,.9));
+  border:1px solid rgba(56,189,248,.18);box-shadow:0 24px 70px rgba(2,6,18,.55)}
+.sky3d-sec h3{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:900;color:#fff;margin:0 0 4px}
+.sky3d-sec h3 .pzico{width:24px;height:24px;color:#38bdf8}
+.sky3d-sec p{color:#8b98b4;font-size:.92rem;margin:0 0 18px}
+.sky3d{position:relative;height:520px;border-radius:20px;overflow:hidden;cursor:grab;
+  background:rgba(2,6,18,.5);box-shadow:inset 0 0 60px rgba(2,6,18,.6);touch-action:none}
+.sky3d:active{cursor:grabbing}
+.sky3d-stage{position:absolute;inset:0;perspective:760px;perspective-origin:50% 50%}
+.skybox{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.sb-f{position:absolute;left:-880px;top:-880px;width:1760px;height:1760px;backface-visibility:hidden;
+  box-shadow:inset 0 0 240px rgba(2,6,24,.28)}
+.sb-f0{transform:rotateY(0deg) translateZ(-880px)}
+.sb-f1{transform:rotateY(90deg) translateZ(-880px)}
+.sb-f2{transform:rotateY(180deg) translateZ(-880px)}
+.sb-f3{transform:rotateY(270deg) translateZ(-880px)}
+.sb-f4{transform:rotateX(90deg) translateZ(-880px)}
+.sb-f5{transform:rotateX(-90deg) translateZ(-880px)}
+.sb-f0,.sb-f1,.sb-f2,.sb-f3{background:linear-gradient(to bottom,#0b2a5b 0%,#1e63c4 34%,#5aa7e8 62%,#a8d8f8 84%,#e8f4fd 100%)}
+.sb-f0{background-image:radial-gradient(circle at 62% 38%,rgba(255,244,214,.95) 0 42px,rgba(255,240,190,.35) 58px,transparent 96px),linear-gradient(to bottom,#0b2a5b,#1e63c4 34%,#5aa7e8 62%,#a8d8f8 84%,#e8f4fd)}
+.sb-f4{background:radial-gradient(circle at 50% 50%,rgba(214,236,255,.9) 0 90px,rgba(160,205,250,.45) 150px,transparent 260px),linear-gradient(#2e7ad0,#0b2a5b)}
+.sb-f5{background:linear-gradient(#123a2e,#1d5e46 60%,#2a7a58)}
+.pz-isle{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.cube{position:absolute;transform-style:preserve-3d;--s:34px}
+.cube i{position:absolute;width:var(--s);height:var(--s);display:block}
+.cube .f-t{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.cube .f-b{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.cube .f-n{transform:rotateY(0deg) translateZ(calc(var(--s)/2))}
+.cube .f-e{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.cube .f-s{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.cube .f-w{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.steve .c-head i{background:#c98d5f}
+.steve .c-head i.f-t{background:#a9713f}
+.steve .c-face i{background:#2f6fd6}
+.steve .c-body i{background:#2fa84f}
+.steve .c-arm i,.steve .c-leg i{background:#3d7bd0}
+.steve .c-leg i{background:#39445c}
+.pz-cloud{position:absolute;width:150px;height:44px;border-radius:26px;
+  background:linear-gradient(rgba(255,255,255,.92),rgba(225,240,255,.65));
+  box-shadow:0 10px 30px rgba(120,180,255,.25);filter:blur(.4px);opacity:.9}
+.sky3d-ui{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.sky3d-ui .pzx-chip{display:inline-flex;align-items:center;gap:7px}
+.sky3d-ui .pzx-chip .pzico{width:14px;height:14px}
+.sky3d-hint{font-size:.8rem;color:#6f7f9e;display:inline-flex;align-items:center;gap:6px}
+@media (max-width:640px){.sky3d{height:380px}.sb-f{left:-660px;top:-660px;width:1320px;height:1320px}
+  .sb-f0{transform:rotateY(0deg) translateZ(-660px)}.sb-f1{transform:rotateY(90deg) translateZ(-660px)}
+  .sb-f2{transform:rotateY(180deg) translateZ(-660px)}.sb-f3{transform:rotateY(270deg) translateZ(-660px)}
+  .sb-f4{transform:rotateX(90deg) translateZ(-660px)}.sb-f5{transform:rotateX(-90deg) translateZ(-660px)}}
+
+/* hero floating island (index) */
+.pzx-isle3d{position:absolute;inset-inline-end:4%;top:12%;width:300px;height:300px;z-index:0;pointer-events:none;
+  perspective:700px;opacity:.95}
+.pzx-isle3d .stage{position:absolute;inset:0;transform-style:preserve-3d;
+  animation:isleFloat 7s ease-in-out infinite}
+@keyframes isleFloat{0%,100%{transform:translateY(0) rotateX(8deg) rotateY(-24deg)}50%{transform:translateY(-14px) rotateX(8deg) rotateY(-14deg)}}
+.pzx-isle3d .pz-cloud{width:90px;height:26px;opacity:.5}
+@media (max-width:900px){.pzx-isle3d{display:none}}
+
+/* ---------- 6) typography + card polish ---------- */
+.pzx-title,.pz-brand-text,.pz-f-logo,.hero-title b{font-family:'Pixelify Sans','Vazirmatn',sans-serif;
+  letter-spacing:.5px}
+.pzx-sub .pzico{width:18px;height:18px;color:#22d3ee}
+.pzx-count .pzico{width:13px;height:13px;opacity:.75}
+.pzx-card{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.pzx-card:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.4);
+  box-shadow:0 18px 44px rgba(2,6,18,.55),0 0 0 1px rgba(34,211,238,.18),0 0 34px rgba(34,211,238,.12)}
+.pzx-card:hover .pzx-cover img{transform:scale(1.06)}
+.pzx-cover img{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pzx-cover{position:relative;overflow:hidden}
+.pzx-cover::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(to top,rgba(4,10,24,.4),transparent 45%)}
+.pzx-empty .pzico{width:40px;height:40px;color:#38bdf8;opacity:.6}
+.pz-f-note .pzico,.pz-m-note .pzico{color:#22d3ee}
+.pz-notif-item .pzico{width:16px;height:16px;color:#22d3ee}
+.empty-notifications .pzico{width:26px;height:26px;opacity:.5}
+.pz-mega-foot .pzico{width:1em;height:1em;color:#22d3ee}
