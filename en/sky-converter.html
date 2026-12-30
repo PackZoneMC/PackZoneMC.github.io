@@ -284,7 +284,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../pzmc-theme.css">
 <link rel="stylesheet" href="/pzmc-global.css">
-<link rel="stylesheet" href="/pzmc-v3.css?v=3">
+<link rel="stylesheet" href="/pzmc-v3.css?v=31">
 </head>
 <body>
 <div id="pzNavbar"></div>
@@ -879,8 +879,8 @@
       <div class="skybox" id="skyBox">
         <div class="sb-f sb-f0"></div><div class="sb-f sb-f1"></div><div class="sb-f sb-f2"></div>
         <div class="sb-f sb-f3"></div><div class="sb-f sb-f4"></div><div class="sb-f sb-f5"></div>
+      <div class="pz-isle" id="skyIsle" style="transform:translate3d(-70px,110px,-430px) scale(1.05)"></div>
       </div>
-      <div class="pz-isle" id="skyIsle" style="transform:translate3d(-60px,-150px,-380px) scale(.9)"></div>
       <div class="pz-cloud" style="left:6%;top:18%"></div>
       <div class="pz-cloud" style="right:8%;top:64%;width:110px"></div>
       <div class="pz-cloud" style="left:30%;top:6%;width:80px;opacity:.6"></div>
@@ -1240,11 +1240,11 @@ function pzIsle(root, s, steveScale){
   h.push(pzCube(-d*1.9,d*1.2,st*.7,'dirt')); h.push(pzCube(d*2.1,d*.4,st*.6,'dirt'));
   var u=steveScale;
   var legs=18*u, body=18*u, head=16*u;
-  h.push('<div class="steve" style="position:absolute;transform-style:preserve-3d;transform:translate3d(-'+(g/2)+'px,-'+(legs+body+head)+'px,'+(g/2)+'px)">');
-  h.push(pzCube(0,legs+body,0,head,'c-head'));
-  h.push(pzCube(0,legs,0,body,'c-body'));
-  h.push(pzCube(-(body/2+3*u),legs,0,6*u,'c-arm'));
-  h.push(pzCube(body/2+3*u,legs,0,6*u,'c-arm'));
+  h.push('<div class="steve" style="position:absolute;transform-style:preserve-3d;transform:translate3d(-'+(g/2)+'px,'+(4*u)+'px,'+(g/2)+'px)">');
+  h.push(pzCube(0,-(4*u+9*u),0,body,'c-body'));
+  h.push(pzCube(0,-(4*u+18*u+8*u),0,head,'c-head'));
+  h.push(pzCube(-(body/2+3*u),-(4*u+9*u),0,6*u,'c-arm'));
+  h.push(pzCube(body/2+3*u,-(4*u+9*u),0,6*u,'c-arm'));
   h.push(pzCube(-(body/4),0,0,8*u,'c-leg'));
   h.push(pzCube(body/4,0,0,8*u,'c-leg'));
   h.push('</div>');
@@ -1254,7 +1254,7 @@ function pzIsle(root, s, steveScale){
 (function(){
   var wrap=document.getElementById('sky3d'); if(!wrap) return;
   var box=document.getElementById('skyBox');
-  pzIsle(document.getElementById('skyIsle'),10,1.5);
+  pzIsle(document.getElementById('skyIsle'),12,2.3);
   var yaw=-24, pitch=8, spin=true, drag=null, idle=0;
   function render(){ box.style.transform='rotateX('+pitch+'deg) rotateY('+yaw+'deg)'; }
   wrap.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,y:yaw,p:pitch};spin=false;idle=Date.now();wrap.setPointerCapture(e.pointerId);});
