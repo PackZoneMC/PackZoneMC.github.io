@@ -345,14 +345,14 @@ body {
         <h2>PACKZONE MC</h2>
         <p>Join the ultimate Minecraft resource pack hub</p>
         <div class="brand-chips">
-            <span>⚡ 60+ Packs</span>
-            <span>🎨 ۴K</span>
-            <span>🔥 PvP</span>
+            <span><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bolt"></use></svg> 60+ Packs</span>
+            <span><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-palette"></use></svg> ۴K</span>
+            <span><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-fire"></use></svg> PvP</span>
         </div>
     </aside>
 
     <section class="form-side">
-        <h1>📝 Create Account</h1>
+        <h1><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-edit"></use></svg> Create Account</h1>
         <p class="form-sub">Join the PackZone family in seconds</p>
 
         <form id="signupForm" novalidate>
@@ -452,16 +452,16 @@ body {
         var email = document.getElementById('email').value.trim();
         var pass = document.getElementById('password').value;
         var confirm = document.getElementById('confirmPassword').value;
-        if (name.length < 2) { toast('⚠️ Please enter your full name', 'error'); setField('f-name', false); return; }
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('⚠️ Invalid email', 'error'); setField('f-email', false); return; }
-        if (pass.length < 6) { toast('⚠️ Password must be at least 6 characters', 'error'); setField('f-pass', false); return; }
-        if (pass !== confirm) { toast('⚠️ Passwords do not match', 'error'); setField('f-confirm', false); return; }
+        if (name.length < 2) { toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> Please enter your full name', 'error'); setField('f-name', false); return; }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> Invalid email', 'error'); setField('f-email', false); return; }
+        if (pass.length < 6) { toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> Password must be at least 6 characters', 'error'); setField('f-pass', false); return; }
+        if (pass !== confirm) { toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> Passwords do not match', 'error'); setField('f-confirm', false); return; }
         var btn = document.getElementById('signupBtn');
         btn.disabled = true; btn.textContent = '⏳ Creating account...';
         PZDB.signup(name, email, pass).then(function (res) {
             if (!res.ok) {
                 btn.disabled = false; btn.textContent = 'Create account';
-                toast('❌ This email is already registered!', 'error');
+                toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> This email is already registered!', 'error');
                 return;
             }
             localStorage.setItem('pzmc_current_user', JSON.stringify({ name: name, email: email }));
@@ -469,7 +469,7 @@ body {
             try { users = JSON.parse(localStorage.getItem('pzmc_users')) || []; } catch (err) {}
             if (!users.some(function (u) { return u.email === email; })) users.push({ name: name, email: email, pass: pass, favorites: [] });
             localStorage.setItem('pzmc_users', JSON.stringify(users));
-            toast('🎉 Welcome ' + name + '!', 'success');
+            toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-party"></use></svg> Welcome ' + name + '!', 'success');
             setTimeout(function () { window.location.href = 'dashboard.html'; }, 1200);
         }).catch(function () {
             localStorage.setItem('pzmc_current_user', JSON.stringify({ name: name, email: email }));
@@ -478,7 +478,7 @@ body {
             if (!users.some(function (u) { return u.email === email; })) users.push({ name: name, email: email, pass: pass, favorites: [] });
             localStorage.setItem('pzmc_users', JSON.stringify(users));
             PZDB.pushEvent('signup', name, '', '');
-            toast('🎉 Account created!', 'success');
+            toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-party"></use></svg> Account created!', 'success');
             setTimeout(function () { window.location.href = 'dashboard.html'; }, 1200);
         });
     });
