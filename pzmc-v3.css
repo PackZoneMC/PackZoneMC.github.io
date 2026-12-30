@@ -8,6 +8,9 @@
      3. Site-wide components (hero, auth, stats, forms, footer)
    ============================================================ */
 
+/* v4 "Aurora" overhaul — mega footer, mega menus, new pages */
+@import url("/pzmc-v4.css?v=4");
+
 /* ---------- 1. Universal polish ---------- */
 :root {
   --pz-sky: #38bdf8;
@@ -475,9 +478,3 @@ input:focus, textarea:focus {
   outline: none;
   border-color: rgba(56, 189, 248, .55);
 }
-
-/* balanced text wrapping for headings/descriptions */
-.pzx-desc, .pzx-sub, .hero p, .section-head p, .pzx-meta, .hero-kicker {
-  text-wrap: balance;
-}
-.pzx-desc { text-wrap: pretty; }
