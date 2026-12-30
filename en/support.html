@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support | PackZone MC</title>
+<meta name="description" content="PackZone MC support — online tickets, Rubika bot, problem reports and FAQ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&family=Orbitron:wght@500..900&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../pzmc-global.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { font-family: 'Vazirmatn', sans-serif; min-height: 100vh; padding: 0 16px 20px; line-height: 1.75; overflow-x: hidden; }
+.container { max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
+@keyframes pzUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.sec-title { font-family: 'Lalezar', 'Vazirmatn', sans-serif; font-weight: 400; color: #fff; font-size: 1.65rem; margin: 0 0 18px; display: flex; align-items: center; gap: 12px; }
+.sec-title .s-ico { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; font-size: 1.25rem; background: linear-gradient(135deg, rgba(56,189,248,.15), rgba(56,189,248,.04)); border: 1px solid rgba(56,189,248,.26); flex-shrink: 0; }
+</style>
+<link rel="stylesheet" href="/pzmc-v3.css?v=3">
+</head>
+<body>
+<div id="pzNavbar"></div>
+
+<div class="pz-loader" id="pzLoader">
+    <div class="pz-loader-inner">
+        <div class="pz-loader-ring"><span class="pz-loader-core"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.6"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12M3.3 7.2 12 12l8.7-4.8"/></svg></span></div>
+        <div class="pz-loader-brand">PACKZONE MC</div>
+        <div class="pz-loader-bar"><span></span></div>
+    </div>
+</div>
+
+<div class="pz-progress"><span id="pzProgress"></span></div>
+
+<div class="pz-bg">
+    <div class="pz-bg-grid"></div>
+    <div class="pz-bg-glow pz-bg-glow--a"></div>
+    <div class="pz-bg-glow pz-bg-glow--b"></div>
+</div>
+
+<div class="container">
+
+    <section class="pz-hero-v4">
+        <div class="pz-crumb">🛟 Support</div>
+        <h1>We are <em>always</em> here for you</h1>
+        <p class="pz-lead">A bug, a question, a suggestion or just a simple hello — send it through whichever way you like: an online ticket, the Rubika bot, or a direct message. We usually reply fast.</p>
+    </section>
+
+    <section class="pz-channel-grid">
+        <a class="pz-channel" style="--ac:#10b981;" href="https://rubika.ir/amirPZMC_Bot" target="_blank" rel="noopener">
+            <div class="ch-ico">🤖</div>
+            <h3>Official Rubika bot</h3>
+            <p>The fastest route; automation, new-pack announcements and answers to the most common questions.</p>
+            <span class="ch-url">rubika.ir/amirPZMC_Bot</span>
+            <span class="ch-go">Start chatting ➤</span>
+        </a>
+        <a class="pz-channel" style="--ac:#fbbf24;" href="https://rubika.ir/Amirmohammadpanahi14" target="_blank" rel="noopener">
+            <div class="ch-ico">🚩</div>
+            <h3>Report a problem</h3>
+            <p>Report bugs, broken links, unauthorized use of your work or rule-breaking users right here.</p>
+            <span class="ch-url">rubika.ir/Amirmohammadpanahi14</span>
+            <span class="ch-go">Send a report ➤</span>
+        </a>
+        <a class="pz-channel" style="--ac:#ff7043;" href="https://www.aparat.com/PackZoneMC" target="_blank" rel="noopener">
+            <div class="ch-ico">▶️</div>
+            <h3>Tutorials on Aparat</h3>
+            <p>Step-by-step videos on installing packs, using the tools and Bedrock tricks; watch first — your answer may already be there.</p>
+            <span class="ch-url">aparat.com/PackZoneMC</span>
+            <span class="ch-go">Visit channel ➤</span>
+        </a>
+        <a class="pz-channel" style="--ac:#38bdf8;" href="https://rubika.ir/PackZoneMC" target="_blank" rel="noopener">
+            <div class="ch-ico">📢</div>
+            <h3>Official Rubika channel</h3>
+            <p>First news about fresh packs, site updates and events; join so you never miss a drop.</p>
+            <span class="ch-url">rubika.ir/PackZoneMC</span>
+            <span class="ch-go">Join ➤</span>
+        </a>
+    </section>
+
+    <h2 class="sec-title"><span class="s-ico">🎫</span>Open a support ticket</h2>
+
+    <section class="pz-ticket" style="margin-bottom: 40px;">
+        <p class="t-sub">Fill in the form below; your ticket goes straight to our admin panel and enters the review queue. If you want an answer, double-check your contact info (Rubika ID or email).</p>
+        <form id="ticketForm" autocomplete="off">
+            <div class="pz-t-grid">
+                <div class="pz-field">
+                    <label for="tName">Name or username *</label>
+                    <input type="text" id="tName" maxlength="60" placeholder="e.g. Steve_MC" required>
+                </div>
+                <div class="pz-field">
+                    <label for="tContact">Contact (Rubika ID or email) *</label>
+                    <input type="text" id="tContact" maxlength="120" placeholder="Rubika ID or email" required>
+                </div>
+                <div class="pz-field">
+                    <label for="tCat">Category *</label>
+                    <select id="tCat" required>
+                        <option value="">Choose a category…</option>
+                        <option value="bug">🐛 Bug / broken link</option>
+                        <option value="download">⬇️ Pack download issue</option>
+                        <option value="account">🔐 Account problem</option>
+                        <option value="suggest">💡 Suggestion or idea</option>
+                        <option value="copyright">⚖️ Copyright matter</option>
+                        <option value="other">💬 Something else</option>
+                    </select>
+                </div>
+                <div class="pz-field">
+                    <label for="tSubj">Subject *</label>
+                    <input type="text" id="tSubj" maxlength="90" placeholder="One-line summary of the issue" required>
+                </div>
+                <div class="pz-field pz-t-full">
+                    <label for="tText">Description *</label>
+                    <textarea id="tText" maxlength="2000" placeholder="The more detail, the faster the fix; e.g. game version, phone or PC, pack name and…"></textarea>
+                </div>
+            </div>
+            <button type="submit" class="pz-t-submit" id="tSubmit">📨 Send ticket to the PackZone team</button>
+            <p class="pz-t-alt">By submitting, you also accept the <a href="rules.html">site rules</a>. If it is urgent, the Rubika bot answers faster: <a href="https://rubika.ir/amirPZMC_Bot" target="_blank" rel="noopener">rubika.ir/amirPZMC_Bot</a></p>
+        </form>
+    </section>
+
+    <h2 class="sec-title"><span class="s-ico">❓</span>Frequently asked questions</h2>
+
+    <section class="pz-faq">
+        <details open>
+            <summary><span class="q-ico">📥</span>How do I download and install a pack?<span class="q-caret">▼</span></summary>
+            <div class="a-body">Hit the <b>Download</b> button on the pack card; the file is saved as <b>.mcpack</b> or <b>.zip</b>. On Android/iOS just open the <b>.mcpack</b> file and Minecraft imports it automatically. On Windows, open the file with Minecraft Bedrock. If it is a <b>.zip</b>, extract it first and move the pack folder into the <b>behavior_packs</b> or <b>resource_packs</b> folder.</div>
+        </details>
+        <details>
+            <summary><span class="q-ico">🧩</span>What is the difference between .mcpack and .zip?<span class="q-caret">▼</span></summary>
+            <div class="a-body">The contents are identical; the difference is how they open. <b>.mcpack</b> imports into Minecraft with one click — best for mobile. <b>.zip</b> must be extracted and moved manually, mostly used on Windows or for split archives.</div>
+        </details>
+        <details>
+            <summary><span class="q-ico">🔄</span>How does the pack converter work?<span class="q-caret">▼</span></summary>
+            <div class="a-body">Upload your Java pack (<b>.zip</b>) on the <b>Pack Converter</b> page, the tool converts the structure and paths to the Bedrock format, and you get a ready-to-download <b>.mcpack</b>. Everything runs inside your own browser; your file is never stored anywhere.</div>
+        </details>
+        <details>
+            <summary><span class="q-ico">🔍</span>What do 16x, 32x and 512x resolutions mean?<span class="q-caret">▼</span></summary>
+            <div class="a-body">The number shows texture quality: higher = more detail = more RAM and GPU usage. On average phones, <b>16x</b> and <b>32x</b> are the sweet spot; high resolutions like 512x are meant for powerful devices.</div>
+        </details>
+        <details>
+            <summary><span class="q-ico">👤</span>What is the point of an account?<span class="q-caret">▼</span></summary>
+            <div class="a-body">After signing up you can <b>comment</b> on packs, <b>save</b> your favorite packs and see everything in one place in your <b>dashboard</b>. Sign-up is free and takes seconds.</div>
+        </details>
+        <details>
+            <summary><span class="q-ico">📦</span>Will you publish my pack?<span class="q-caret">▼</span></summary>
+            <div class="a-body">If you have an original Java or Bedrock pack, send it to us via the <b>Report link</b> or the Rubika bot; after a quality review and the creator's permission, we may publish it on the site under your name. Copies of other people's work are never published.</div>
+        </details>
+        <details>
+            <summary><span class="q-ico">⏱️</span>How long does a ticket take?<span class="q-caret">▼</span></summary>
+            <div class="a-body">Tickets are usually reviewed within <b>24 hours</b>; bug and copyright reports have priority. If it is urgent, ping us on the Rubika bot after submitting so we can pick it up faster.</div>
+        </details>
+    </section>
+
+</div>
+
+<script src="../global.js"></script>
+<script src="../pz-api.js"></script>
+<script>
+(function () {
+    var fa = PZLang() === 'fa';
+    var form = document.getElementById('ticketForm');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = (document.getElementById('tName').value || '').trim();
+        var contact = (document.getElementById('tContact').value || '').trim();
+        var cat = document.getElementById('tCat').value;
+        var subj = (document.getElementById('tSubj').value || '').trim();
+        var text = (document.getElementById('tText').value || '').trim();
+        var btn = document.getElementById('tSubmit');
+
+        if (!name || !contact || !cat || !subj || !text) {
+            showToast(fa ? '⚠️ لطفاً همه‌ی فیلدهای ستاره‌دار را کامل کن' : '⚠️ Please fill all required fields', 'error');
+            return;
+        }
+        if (typeof PZDB === 'undefined' || !PZDB.addTicket) {
+            showToast(fa ? '❌ سرویس تیکت موقتاً در دسترس نیست؛ از ربات روبیکا استفاده کن' : '❌ Ticket service unavailable, try the Rubika bot', 'error');
+            return;
+        }
+
+        btn.disabled = true;
+        var catLabel = fa ? {
+            bug: 'گزارش باگ', download: 'دانلود پک', account: 'حساب کاربری',
+            suggest: 'پیشنهاد', copyright: 'کپی‌رایت', other: 'سایر'
+        }[cat] || cat : {
+            bug: 'Bug report', download: 'Download', account: 'Account',
+            suggest: 'Suggestion', copyright: 'Copyright', other: 'Other'
+        }[cat] || cat;
+        var fullSubject = '[' + catLabel + '] ' + subj;
+
+        PZDB.addTicket(name, contact, fullSubject, text).then(function () {
+            showToast(fa ? '✅ تیکتت ثبت شد! تا ۲۴ ساعت جواب می‌گیری 💙' : '✅ Ticket submitted! We reply within 24h 💙', 'success');
+            form.reset();
+            btn.disabled = false;
+        }).catch(function () {
+            showToast(fa ? '❌ خطا در ارسال؛ لطفاً دوباره تلاش کن یا از ربات روبیکا استفاده کن' : '❌ Submission failed, please retry or use the Rubika bot', 'error');
+            btn.disabled = false;
+        });
+    });
+})();
+</script>
+</body>
+</html>
