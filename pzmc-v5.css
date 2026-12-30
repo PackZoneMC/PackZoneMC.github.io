@@ -147,3 +147,11 @@
 .pz-notif-item .pzico{width:16px;height:16px;color:#22d3ee}
 .empty-notifications .pzico{width:26px;height:26px;opacity:.5}
 .pz-mega-foot .pzico{width:1em;height:1em;color:#22d3ee}
+
+/* language gate flags (css, no emoji) */
+.flag{display:inline-block;width:20px;height:14px;border-radius:3px;overflow:hidden;vertical-align:-2px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.flag.pz-flag-ir{background:linear-gradient(to bottom,#3daa4f 33%,#f2f2f2 33% 66%,#e0393f 66%)}
+.flag.pz-flag-us{background:repeating-linear-gradient(to bottom,#c83540 0 2.4px,#f2f2f2 2.4px 4.8px);
+  position:relative}
+.flag.pz-flag-us::after{content:"";position:absolute;inset:0 55% 50% 0;background:#31456e}
