@@ -343,16 +343,16 @@ body {
     <aside class="brand-side">
         <svg class="brand-cube" viewBox="0 0 24 24" fill="none"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5z" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1"/><path d="M12 22V12M3.3 7.2 12 12l8.7-4.8" stroke="#22d3ee" stroke-width="1"/></svg>
         <h2>PACKZONE MC</h2>
-        <p>به بزرگترین مرجع پک‌های ماینکرفت بپیوندید</p>
+        <p>به بزرگترین مرجع پکهای ماینکرفت بپیوندید</p>
         <div class="brand-chips">
-            <span>⚡ ۶۰+ پک</span>
-            <span>🎨 ۴K</span>
-            <span>🔥 PvP</span>
+            <span><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bolt"></use></svg> ۶۰+ پک</span>
+            <span><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-palette"></use></svg> ۴K</span>
+            <span><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-fire"></use></svg> PvP</span>
         </div>
     </aside>
 
     <section class="form-side">
-        <h1>📝 ساخت حساب کاربری</h1>
+        <h1><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-edit"></use></svg> ساخت حساب کاربری</h1>
         <p class="form-sub">در چند ثانیه عضو خانواده PackZone شوید</p>
 
         <form id="signupForm" novalidate>
@@ -452,16 +452,16 @@ body {
         var email = document.getElementById('email').value.trim();
         var pass = document.getElementById('password').value;
         var confirm = document.getElementById('confirmPassword').value;
-        if (name.length < 2) { toast('⚠️ لطفاً نام کامل وارد کنید', 'error'); setField('f-name', false); return; }
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('⚠️ ایمیل معتبر نیست', 'error'); setField('f-email', false); return; }
-        if (pass.length < 6) { toast('⚠️ رمز عبور حداقل ۶ کاراکتر باشد', 'error'); setField('f-pass', false); return; }
-        if (pass !== confirm) { toast('⚠️ تکرار رمز مطابقت ندارد', 'error'); setField('f-confirm', false); return; }
+        if (name.length < 2) { toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> لطفاً نام کامل وارد کنید', 'error'); setField('f-name', false); return; }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> ایمیل معتبر نیست', 'error'); setField('f-email', false); return; }
+        if (pass.length < 6) { toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> رمز عبور حداقل ۶ کاراکتر باشد', 'error'); setField('f-pass', false); return; }
+        if (pass !== confirm) { toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> تکرار رمز مطابقت ندارد', 'error'); setField('f-confirm', false); return; }
         var btn = document.getElementById('signupBtn');
         btn.disabled = true; btn.textContent = '⏳ در حال ساخت حساب...';
         PZDB.signup(name, email, pass).then(function (res) {
             if (!res.ok) {
                 btn.disabled = false; btn.textContent = 'ساخت حساب';
-                toast('❌ این ایمیل قبلاً ثبت شده!', 'error');
+                toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> این ایمیل قبلاً ثبت شده!', 'error');
                 return;
             }
             localStorage.setItem('pzmc_current_user', JSON.stringify({ name: name, email: email }));
@@ -469,7 +469,7 @@ body {
             try { users = JSON.parse(localStorage.getItem('pzmc_users')) || []; } catch (err) {}
             if (!users.some(function (u) { return u.email === email; })) users.push({ name: name, email: email, pass: pass, favorites: [] });
             localStorage.setItem('pzmc_users', JSON.stringify(users));
-            toast('🎉 خوش آمدید ' + name + '!', 'success');
+            toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-party"></use></svg> خوش آمدید ' + name + '!', 'success');
             setTimeout(function () { window.location.href = 'dashboard.html'; }, 1200);
         }).catch(function () {
             /* offline fallback: register locally, queue event later */
@@ -479,7 +479,7 @@ body {
             if (!users.some(function (u) { return u.email === email; })) users.push({ name: name, email: email, pass: pass, favorites: [] });
             localStorage.setItem('pzmc_users', JSON.stringify(users));
             PZDB.pushEvent('signup', name, '', '');
-            toast('🎉 حساب ساخته شد!', 'success');
+            toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-party"></use></svg> حساب ساخته شد!', 'success');
             setTimeout(function () { window.location.href = 'dashboard.html'; }, 1200);
         });
     });
