@@ -103,6 +103,7 @@ body {
 }
 </style>
 <link rel="stylesheet" href="/pzmc-v3.css?v=31">
+    <link rel="stylesheet" href="/pzmc-v5.css?v=6">
 </head>
 <body>
 <div class="bg-grid"></div>
@@ -129,7 +130,7 @@ body {
         <a href="/fa/rules.html" style="display:inline-flex;padding:7px 15px;border-radius:999px;font-size:.78rem;font-weight:700;text-decoration:none;color:#8b98b4;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);transition:.25s;"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-scale"></use></svg> قوانین</a>
         <a href="/fa/support.html" style="display:inline-flex;padding:7px 15px;border-radius:999px;font-size:.78rem;font-weight:700;text-decoration:none;color:#8b98b4;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);transition:.25s;"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-buoy"></use></svg> ساپورت</a>
         <a href="https://rubika.ir/PackZoneMC" target="_blank" rel="noopener" style="display:inline-flex;padding:7px 15px;border-radius:999px;font-size:.78rem;font-weight:700;text-decoration:none;color:#8b98b4;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);transition:.25s;"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-send"></use></svg> روبیکا</a>
-        <a href="https://www.aparat.com/PackZoneMC" target="_blank" rel="noopener" style="display:inline-flex;padding:7px 15px;border-radius:999px;font-size:.78rem;font-weight:700;text-decoration:none;color:#8b98b4;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);transition:.25s;">▶ آپارات</a>
+        <a href="https://www.aparat.com/PackZoneMC" target="_blank" rel="noopener" style="display:inline-flex;padding:7px 15px;border-radius:999px;font-size:.78rem;font-weight:700;text-decoration:none;color:#8b98b4;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);transition:.25s;"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-aparat"></use></svg> آپارات</a>
     </div>
 
     <div class="error-codes">
@@ -151,9 +152,9 @@ body {
         document.title = '404 — Page Not Found | PackZone MC';
         document.getElementById('errTitle').textContent = 'The page you were looking for was not found! <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-search"></use></svg>';
         document.getElementById('errDesc').textContent = 'Looks like this page died and went to another world... but don\'t worry, all our awesome packs and tools are right where they should be!';
-        document.getElementById('btnFa').textContent = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-home"></use></svg> Persian Home';
-        document.getElementById('btnEn').textContent = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-home"></use></svg> English Home';
-        if (document.querySelector('.footer')) document.querySelector('.footer').textContent = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg> PackZone MC';
+        document.getElementById('btnFa').innerHTML = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-home"></use></svg> Persian Home';
+        document.getElementById('btnEn').innerHTML = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-home"></use></svg> English Home';
+        if (document.querySelector('.footer')) document.querySelector('.footer').innerHTML = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg> PackZone MC';
     }
 })();
 </script>

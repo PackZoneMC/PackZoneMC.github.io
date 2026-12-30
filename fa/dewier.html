@@ -156,6 +156,7 @@ html{overflow-x:clip}
 }
 </style>
 <link rel="stylesheet" href="/pzmc-v3.css?v=31">
+    <link rel="stylesheet" href="/pzmc-v5.css?v=6">
 </head>
 <body>
 <div id="pzNavbar"></div>
@@ -575,7 +576,7 @@ html{overflow-x:clip}
 
         function openCommentModal(packName) {
             currentCommentPack = packName;
-            document.getElementById('commentModalTitle').textContent = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> نظرات (' + packName + ')';
+            document.getElementById('commentModalTitle').innerHTML = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> نظرات (' + packName + ')';
             renderComments(packName);
             document.getElementById('commentModal').classList.add('open');
             document.getElementById('commentInput').value = '';
@@ -687,7 +688,7 @@ html{overflow-x:clip}
             const card = document.querySelector('.card[data-pack="' + packName + '"]');
             if (card) {
                 const btn = card.querySelector('.save-btn');
-                if (btn) { btn.textContent = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> ذخیره شد';
+                if (btn) { btn.innerHTML = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> ذخیره شد';
                     btn.disabled = true; }
             }
         }
@@ -737,7 +738,7 @@ html{overflow-x:clip}
                         const packName = card.getAttribute('data-pack');
                         if (favorites.includes(packName)) {
                             const btn = card.querySelector('.save-btn');
-                            if (btn) { btn.textContent = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> ذخیره شد';
+                            if (btn) { btn.innerHTML = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> ذخیره شد';
                                 btn.disabled = true; }
                         }
                     });

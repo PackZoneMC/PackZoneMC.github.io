@@ -326,6 +326,7 @@ body {
 }
 </style>
 <link rel="stylesheet" href="/pzmc-v3.css?v=31">
+    <link rel="stylesheet" href="/pzmc-v5.css?v=6">
 </head>
 <body>
 <div id="pzNavbar" style="position:absolute;top:0;left:0;right:0;z-index:900"></div>
@@ -454,7 +455,7 @@ body {
         if (!pass) { toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> Please enter your password', 'error'); return; }
         if (cap !== captchaCode) { toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Wrong security code!', 'error'); drawCaptcha(); document.getElementById('captchaInput').value = ''; return; }
         var btn = document.getElementById('loginBtn');
-        btn.disabled = true; btn.textContent = '⏳ Logging in...';
+        btn.disabled = true; btn.textContent = 'Logging in...';
         PZDB.login(email, pass).then(function (res) {
             if (!res.ok) {
                 btn.disabled = false; btn.textContent = 'Login';

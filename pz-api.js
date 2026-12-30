@@ -328,7 +328,7 @@
         document.getElementById('commentModalTitle').textContent = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> ' + (fa ? 'نظرات (' : 'Comments (') + packName + ')';
         document.getElementById('commentInput').value = '';
         document.getElementById('commentModal').classList.add('open');
-        document.getElementById('commentsList').innerHTML = '<div class="no-comments">⏳ ' + (fa ? 'در حال بارگذاری نظرات...' : 'Loading comments...') + '</div>';
+        document.getElementById('commentsList').innerHTML = '<div class="no-comments"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-hourglass"></use></svg> ' + (fa ? 'در حال بارگذاری نظرات...' : 'Loading comments...') + '</div>';
         dbRead().then(function (db) {
             if (currentCommentPack !== packName) return;
             renderCommentsList(packName, db.comments.filter(function (c) { return c.pack === packName; }));

@@ -314,6 +314,7 @@ body {
 }
 </style>
 <link rel="stylesheet" href="/pzmc-v3.css?v=31">
+    <link rel="stylesheet" href="/pzmc-v5.css?v=6">
 </head>
 <body>
 <div id="pzNavbar" style="position:absolute;top:0;left:0;right:0;z-index:900"></div>
@@ -457,7 +458,7 @@ body {
         if (pass.length < 6) { toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> Password must be at least 6 characters', 'error'); setField('f-pass', false); return; }
         if (pass !== confirm) { toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> Passwords do not match', 'error'); setField('f-confirm', false); return; }
         var btn = document.getElementById('signupBtn');
-        btn.disabled = true; btn.textContent = '⏳ Creating account...';
+        btn.disabled = true; btn.textContent = 'Creating account...';
         PZDB.signup(name, email, pass).then(function (res) {
             if (!res.ok) {
                 btn.disabled = false; btn.textContent = 'Create account';

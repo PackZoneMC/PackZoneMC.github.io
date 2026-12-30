@@ -300,7 +300,7 @@ function renderPZNav() {
     const mSocial =
         '<div class="pz-m-social">' +
         '<a href="' + L.rubika + '" target="_blank" rel="noopener"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-send"></use></svg> ' + (fa ? 'روبیکا' : 'Rubika') + '</a>' +
-        '<a href="' + L.aparat + '" target="_blank" rel="noopener">▶ ' + (fa ? 'آپارات' : 'Aparat') + '</a>' +
+        '<a href="' + L.aparat + '" target="_blank" rel="noopener"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-aparat"></use></svg> ' + (fa ? 'آپارات' : 'Aparat') + '</a>' +
         '<a href="' + L.bot + '" target="_blank" rel="noopener"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bot"></use></svg> ' + (fa ? 'ربات' : 'Bot') + '</a>' +
         '<a href="' + L.report + '" target="_blank" rel="noopener"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-flag"></use></svg> ' + (fa ? 'گزارش' : 'Report') + '</a>' +
         '</div>' +
@@ -445,11 +445,11 @@ function renderPZFooter() {
         '</div>' +
         '<div class="pz-f-bottom">' +
         '<div class="pz-f-copy">' + (fa
-            ? '© ' + year + ' <b>PackZone MC</b> <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg> — ساختهشده با عشق توسط <b>AmirPZ</b>'
-            : '© ' + year + ' <b>PackZone MC</b> <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg> — crafted with love by <b>AmirPZ</b>') + '</div>' +
+            ? '© ' + year + ' <b>PackZone MC</b> <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg> — تمامی حقوق محفوظ است — ساختهشده با عشق توسط <b>AmirPZ</b>'
+            : '© ' + year + ' <b>PackZone MC</b> <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg> — All rights reserved — crafted with love by <b>AmirPZ</b>') + '</div>' +
         '<div class="pz-f-mini">' +
         '<a href="' + L.rubika + '" target="_blank" rel="noopener" title="Rubika"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-send"></use></svg></a>' +
-        '<a href="' + L.aparat + '" target="_blank" rel="noopener" title="Aparat">▶</a>' +
+        '<a href="' + L.aparat + '" target="_blank" rel="noopener" title="Aparat"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-aparat"></use></svg></a>' +
         '<a href="' + L.bot + '" target="_blank" rel="noopener" title="Rubika Bot"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bot"></use></svg></a>' +
         '<a href="' + L.report + '" target="_blank" rel="noopener" title="Report"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-flag"></use></svg></a>' +
         '<a href="' + c.rules.href + '" title="' + (fa ? 'قوانین' : 'Rules') + '"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-scale"></use></svg></a>' +
@@ -481,7 +481,7 @@ function renderPZGoTop() {
     btn.type = 'button';
     btn.className = 'pz-gotop';
     btn.setAttribute('aria-label', 'Back to top');
-    btn.innerHTML = '▲';
+    btn.innerHTML = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chev-u"></use></svg>';
     btn.addEventListener('click', function() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });

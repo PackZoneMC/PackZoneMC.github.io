@@ -527,6 +527,7 @@ input[type="file"] { display: none; }
 <link rel="stylesheet" href="/pzmc-global.css">
 <link rel="stylesheet" href="../pzmc-theme.css">
 <link rel="stylesheet" href="/pzmc-v3.css?v=31">
+    <link rel="stylesheet" href="/pzmc-v5.css?v=6">
 </head>
 <body>
 <div id="pzNavbar"></div>
@@ -714,7 +715,7 @@ input[type="file"] { display: none; }
 
         <div class="progress-wrap" id="progressContainer">
             <div class="progress-text">
-                <span id="progressLabel">⏳ آماده‌سازی…</span>
+                <span id="progressLabel"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-hourglass"></use></svg> آماده‌سازی…</span>
                 <span class="percent" id="progressPercent">0%</span>
             </div>
             <div class="progress-bar-bg"><div class="progress-bar" id="progressBar"></div></div>
@@ -727,7 +728,7 @@ input[type="file"] { display: none; }
                 <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
             </div>
             <div class="msg">تبدیل با موفقیت انجام شد!</div>
-            <div class="detail" id="resultDetail">⏱ 0.0s</div>
+            <div class="detail" id="resultDetail"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-clock"></use></svg> 0.0s</div>
             <div class="stat-grid" id="statGrid"></div>
             <button class="btn btn-gold btn-block" id="downloadBtn">
                 <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
@@ -3353,7 +3354,7 @@ class PackConverter {
         this.logEl.classList.add('show');
         this.startTime = Date.now();
         this.stats = { textures: 0, sounds: 0, armor: 0, armorRenamed: 0, fonts: 0, gui: 0, guiMirrored: 0, uiEffects: 0, uidxFiles: 0, uidxChest: 0, recipeBook: 0, skies: 0, fixes: 0, destroy: 0, alphaFixed: 0, xpBar: 0 };
-        this.setProgress(0, '⏳ Preparing…');
+        this.setProgress(0, 'Preparing…');
 
         try {
             const fileData = await this.file.arrayBuffer();
@@ -3491,7 +3492,7 @@ class PackConverter {
             this.addLog('Size: ' + sizeMB + ' MB', 'info');
 
             // result UI
-            this.resultDetail.textContent = '⏱ ' + elapsedTime + 's • <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-save"></use></svg> ' + sizeMB + ' MB';
+            this.resultDetail.innerHTML = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-clock"></use></svg> ' + elapsedTime + 's • <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-save"></use></svg> ' + sizeMB + ' MB';
             const statsDef = [
                 ['Textures', this.stats.textures],
                 ['Alpha Fixed', this.stats.alphaFixed || 0],

@@ -164,3 +164,15 @@
 .flag.pz-flag-us{background:repeating-linear-gradient(to bottom,#c83540 0 2.4px,#f2f2f2 2.4px 4.8px);
   position:relative}
 .flag.pz-flag-us::after{content:"";position:absolute;inset:0 55% 50% 0;background:#31456e}
+
+
+/* v6 inline-icon sizing */
+a .pzico, .btn .pzico, .pz-cta .pzico, h4 .pzico, .q-ico .pzico, .ch-ico .pzico,
+.no-comments .pzico, .progress-text .pzico, #resultDetail .pzico, .pz-gotop .pzico,
+.pz-toast .pzico, .q-ico svg, .ch-ico svg, .q-caret svg, .pz-gotop svg {
+  display: inline-block; width: 1em; height: 1em; vertical-align: -0.14em;
+}
+.q-ico .pzico, .q-ico svg { width: 16px; height: 16px; }
+.ch-ico .pzico, .ch-ico svg { width: 22px; height: 22px; vertical-align: middle; }
+.q-caret .pzico, .q-caret svg { width: 12px; height: 12px; opacity: .65; }
+.pz-gotop .pzico, .pz-gotop svg { width: 20px; height: 20px; vertical-align: middle; }
