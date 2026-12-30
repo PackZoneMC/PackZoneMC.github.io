@@ -356,7 +356,7 @@ body {
         <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5z" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1"/><path d="M12 22V12M3.3 7.2 12 12l8.7-4.8" stroke="#22d3ee" stroke-width="1"/></svg>
         <span>PACKZONE MC</span>
     </div>
-    <h1>🔐 ورود به حساب</h1>
+    <h1><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-lock"></use></svg> ورود به حساب</h1>
 
     <form id="loginForm" novalidate>
         <div class="field">
@@ -381,7 +381,7 @@ body {
         <div class="captcha-container">
             <div class="captcha-box">
                 <canvas id="captchaCanvas" width="160" height="60"></canvas>
-                <button type="button" onclick="generateCaptcha()" class="captcha-refresh" title="تغییر کد امنیتی">🔄</button>
+                <button type="button" onclick="generateCaptcha()" class="captcha-refresh" title="تغییر کد امنیتی"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-refresh"></use></svg></button>
             </div>
             <div class="captcha-input">
                 <label for="captchaInput">کد امنیتی را وارد کنید</label>
@@ -451,20 +451,20 @@ body {
         var email = document.getElementById('loginEmail').value.trim();
         var pass = document.getElementById('loginPass').value;
         var cap = document.getElementById('captchaInput').value.trim().toUpperCase();
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('⚠️ ایمیل معتبر نیست', 'error'); return; }
-        if (!pass) { toast('⚠️ رمز عبور را وارد کنید', 'error'); return; }
-        if (cap !== captchaCode) { toast('❌ کد امنیتی اشتباه است!', 'error'); drawCaptcha(); document.getElementById('captchaInput').value = ''; return; }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> ایمیل معتبر نیست', 'error'); return; }
+        if (!pass) { toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> رمز عبور را وارد کنید', 'error'); return; }
+        if (cap !== captchaCode) { toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> کد امنیتی اشتباه است!', 'error'); drawCaptcha(); document.getElementById('captchaInput').value = ''; return; }
         var btn = document.getElementById('loginBtn');
         btn.disabled = true; btn.textContent = '⏳ در حال ورود...';
         PZDB.login(email, pass).then(function (res) {
             if (!res.ok) {
                 btn.disabled = false; btn.textContent = 'ورود';
                 drawCaptcha(); document.getElementById('captchaInput').value = '';
-                toast(res.reason === 'notfound' ? '❌ چنین حسابی وجود نداره — اول ثبتنام کن!' : '❌ رمز عبور اشتباهه!', 'error');
+                toast(res.reason === 'notfound' ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> چنین حسابی وجود نداره — اول ثبتنام کن!' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> رمز عبور اشتباهه!', 'error');
                 return;
             }
             localStorage.setItem('pzmc_current_user', JSON.stringify(res.user));
-            toast('👋 خوش برگشتی ' + res.user.name + '!', 'success');
+            toast(' خوش برگشتی ' + res.user.name + '!', 'success');
             setTimeout(function () { window.location.href = 'dashboard.html'; }, 1100);
         }).catch(function () {
             /* offline fallback to local users */
@@ -473,12 +473,12 @@ body {
             var u = users.filter(function (x) { return x.email === email; })[0];
             if (u && String(u.pass) === String(pass)) {
                 localStorage.setItem('pzmc_current_user', JSON.stringify({ name: u.name, email: u.email }));
-                toast('👋 خوش برگشتی ' + u.name + '!', 'success');
+                toast(' خوش برگشتی ' + u.name + '!', 'success');
                 setTimeout(function () { window.location.href = 'dashboard.html'; }, 1100);
             } else {
                 btn.disabled = false; btn.textContent = 'ورود';
                 drawCaptcha();
-                toast('❌ ورود ناموفق بود', 'error');
+                toast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> ورود ناموفق بود', 'error');
             }
         });
     });
