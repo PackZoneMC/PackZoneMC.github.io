@@ -232,7 +232,7 @@ body {
     .btn-hero { width: 100%; justify-content: center; }
 }
 </style>
-<link rel="stylesheet" href="/pzmc-v3.css?v=3">
+<link rel="stylesheet" href="/pzmc-v3.css?v=31">
 </head>
 <body>
 <div id="pzNavbar"></div>
@@ -256,7 +256,7 @@ body {
 
 <div class="container">
 
-    <section class="hero"><div class="pzx-isle3d" aria-hidden="true"><div class="stage"><div class="pz-isle" id="heroIsle" style="transform:translate3d(-30px,-70px,-160px) scale(.8)"></div></div><div class="pz-cloud" style="left:-40px;top:40px"></div><div class="pz-cloud" style="right:-30px;bottom:60px;width:110px"></div></div>
+    <section class="hero"><div class="pzx-isle3d" aria-hidden="true"><div class="stage"><div class="pz-isle" id="heroIsle" style="transform:translate3d(-46px,-110px,-140px) scale(1.35)"></div></div><div class="pz-cloud" style="left:-40px;top:40px"></div><div class="pz-cloud" style="right:-30px;bottom:60px;width:110px"></div></div>
         <div class="hero-kicker"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg> مرجع حرفه‌ای پک‌های ماینکرفت</div>
         <h1>دنیای پک‌های <em>PackZone</em> رو کشف کن</h1>
         <p>پک‌های منبع اختصاصی برای جاوا و بدراک، ابزار‌های تبدیل و ساخت — همه در یک جا</p>
@@ -370,18 +370,18 @@ function pzIsle(root, s, steveScale){
   h.push(pzCube(-d*1.9,d*1.2,st*.7,'dirt')); h.push(pzCube(d*2.1,d*.4,st*.6,'dirt'));
   var u=steveScale;
   var legs=18*u, body=18*u, head=16*u;
-  h.push('<div class="steve" style="position:absolute;transform-style:preserve-3d;transform:translate3d(-'+(g/2)+'px,-'+(legs+body+head)+'px,'+(g/2)+'px)">');
-  h.push(pzCube(0,legs+body,0,head,'c-head'));
-  h.push(pzCube(0,legs,0,body,'c-body'));
-  h.push(pzCube(-(body/2+3*u),legs,0,6*u,'c-arm'));
-  h.push(pzCube(body/2+3*u,legs,0,6*u,'c-arm'));
+  h.push('<div class="steve" style="position:absolute;transform-style:preserve-3d;transform:translate3d(-'+(g/2)+'px,'+(4*u)+'px,'+(g/2)+'px)">');
+  h.push(pzCube(0,-(4*u+9*u),0,body,'c-body'));
+  h.push(pzCube(0,-(4*u+18*u+8*u),0,head,'c-head'));
+  h.push(pzCube(-(body/2+3*u),-(4*u+9*u),0,6*u,'c-arm'));
+  h.push(pzCube(body/2+3*u,-(4*u+9*u),0,6*u,'c-arm'));
   h.push(pzCube(-(body/4),0,0,8*u,'c-leg'));
   h.push(pzCube(body/4,0,0,8*u,'c-leg'));
   h.push('</div>');
   root.innerHTML=h.join('');
 }
 
-(function(){ pzIsle(document.getElementById('heroIsle'),14,1.1); })();
+(function(){ pzIsle(document.getElementById('heroIsle'),17,1.35); })();
 </script>
 </body>
 </html>
