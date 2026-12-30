@@ -184,3 +184,7 @@ a .pzico, .btn .pzico, .pz-cta .pzico, h4 .pzico, .q-ico .pzico, .ch-ico .pzico,
 .pzx-isle3d .stage{filter:drop-shadow(0 26px 26px rgba(2,6,18,.4))}
 
 /* v8 angle */
+
+/* v8 overflow clip */
+html,body{overflow-x:clip}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
