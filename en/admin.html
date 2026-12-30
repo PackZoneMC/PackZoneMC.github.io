@@ -286,47 +286,47 @@
 
     <div class="container">
         <div class="header">
-            <h1>🔐 PackZone Admin Panel</h1>
+            <h1><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-lock"></use></svg> PackZone Admin Panel</h1>
             <p>Notifications, comments, users & saved packs — from the whole site</p>
         </div>
 
         <div class="login-box" id="loginBox">
-            <div class="lock-ico">🔒</div>
+            <div class="lock-ico"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-lock"></use></svg></div>
             <h2>Admin Login</h2>
             <input type="password" id="adminPassword" placeholder="Password..." autocomplete="off">
             <button class="btn-login" onclick="loginAdmin()">Login</button>
-            <div class="error-msg" id="loginError">❌ Wrong password!</div>
+            <div class="error-msg" id="loginError"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Wrong password!</div>
         </div>
 
         <div class="admin-panel" id="adminPanel">
             <div class="stats">
-                <div class="stat-card"><div class="number" id="statEvents">0</div><div class="label">🔔 Events</div></div>
-                <div class="stat-card"><div class="number hot" id="statUnread">0</div><div class="label">🆕 Unread</div></div>
-                <div class="stat-card"><div class="number" id="statComments">0</div><div class="label">💬 Comments</div></div>
-                <div class="stat-card"><div class="number" id="statUsers">0</div><div class="label">👤 Users</div></div>
+                <div class="stat-card"><div class="number" id="statEvents">0</div><div class="label"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bell"></use></svg> Events</div></div>
+                <div class="stat-card"><div class="number hot" id="statUnread">0</div><div class="label"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> Unread</div></div>
+                <div class="stat-card"><div class="number" id="statComments">0</div><div class="label"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> Comments</div></div>
+                <div class="stat-card"><div class="number" id="statUsers">0</div><div class="label"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg> Users</div></div>
             </div>
 
             <div class="tabs">
-                <button class="tab-btn active" data-tab="events" onclick="switchTab('events')">🔔 Events <span class="cnt" id="cntUnread" style="display:none">0</span></button>
-                <button class="tab-btn" data-tab="comments" onclick="switchTab('comments')">💬 Comments</button>
-                <button class="tab-btn" data-tab="users" onclick="switchTab('users')">👤 Users</button>
-                <button class="tab-btn" data-tab="favorites" onclick="switchTab('favorites')">⭐ Saved</button>
+                <button class="tab-btn active" data-tab="events" onclick="switchTab('events')"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bell"></use></svg> Events <span class="cnt" id="cntUnread" style="display:none">0</span></button>
+                <button class="tab-btn" data-tab="comments" onclick="switchTab('comments')"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> Comments</button>
+                <button class="tab-btn" data-tab="users" onclick="switchTab('users')"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg> Users</button>
+                <button class="tab-btn" data-tab="favorites" onclick="switchTab('favorites')"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> Saved</button>
             </div>
 
             <div class="panel-header">
-                <h2 id="tabTitle">🔔 Live notifications</h2>
+                <h2 id="tabTitle"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bell"></use></svg> Live notifications</h2>
                 <div class="actions">
-                    <button onclick="refresh()">🔄 Refresh</button>
-                    <button onclick="markAllRead()">✅ Mark all read</button>
-                    <button onclick="exportBackup()">💾 Backup</button>
-                    <button onclick="importBackup()">📂 Restore</button>
-                    <button class="btn-danger" onclick="clearTab()">🗑️ Clear</button>
-                    <button class="btn-danger" onclick="logoutAdmin()">🚪 Logout</button>
+                    <button onclick="refresh()"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-refresh"></use></svg> Refresh</button>
+                    <button onclick="markAllRead()"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> Mark all read</button>
+                    <button onclick="exportBackup()"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-save"></use></svg> Backup</button>
+                    <button onclick="importBackup()"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> Restore</button>
+                    <button class="btn-danger" onclick="clearTab()"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg> Clear</button>
+                    <button class="btn-danger" onclick="logoutAdmin()"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-exit"></use></svg> Logout</button>
                 </div>
             </div>
 
             <div class="list" id="tabList"></div>
-            <div class="auto-note">📡 Auto-refreshes every 30 seconds</div>
+            <div class="auto-note"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-refresh"></use></svg> Auto-refreshes every 30 seconds</div>
         </div>
     </div>
 
@@ -366,7 +366,7 @@
                     err.style.display = 'none';
                     refresh();
                     _timer = setInterval(refresh, 30000);
-                    showToast('✅ Welcome back, boss! 👑', 'success');
+                    showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> Welcome back, boss! <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-crown"></use></svg>', 'success');
                 } else {
                     err.style.display = 'block';
                     setTimeout(function () { err.style.display = 'none'; }, 3000);
@@ -391,7 +391,7 @@
                 _db = db;
                 renderStats();
                 renderTab();
-            }).catch(function () { showToast('❌ Failed to fetch data', 'error'); });
+            }).catch(function () { showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Failed to fetch data', 'error'); });
         }
 
         function renderStats() {
@@ -410,7 +410,7 @@
         function switchTab(tab) {
             _tab = tab;
             document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === tab); });
-            var titles = { events: '🔔 Live notifications', comments: '💬 All comments', users: '👤 Registered users', favorites: '⭐ Saved packs' };
+            var titles = { events: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bell"></use></svg> Live notifications', comments: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> All comments', users: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg> Registered users', favorites: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> Saved packs' };
             document.getElementById('tabTitle').textContent = titles[tab];
             renderTab();
         }
@@ -422,16 +422,16 @@
         }
 
         function evtIco(t) {
-            return t === 'signup' ? '🆕' : t === 'comment' ? '💬' : t === 'save' ? '⭐' : t === 'login' ? '👤' : t === 'ticket' ? '🆘' : '🔔';
+            return t === 'signup' ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg>' : t === 'comment' ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg>' : t === 'save' ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg>' : t === 'login' ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg>' : t === 'ticket' ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-buoy"></use></svg>' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bell"></use></svg>';
         }
 
         function evtText(e) {
             switch (e.type) {
-                case 'signup': return 'User "' + esc(e.user) + '" signed up 🎉';
+                case 'signup': return 'User "' + esc(e.user) + '" signed up <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-party"></use></svg>';
                 case 'comment': return 'User "' + esc(e.user) + '" commented on "' + esc(e.pack) + '": ' + esc((e.text || '').slice(0, 80));
-                case 'save': return 'User "' + esc(e.user) + '" saved pack "' + esc(e.pack) + '" ⭐';
-                case 'login': return 'User "' + esc(e.user) + '" logged in 👤';
-                case 'ticket': return 'User "' + esc(e.user) + '" opened a support ticket: "' + esc(e.pack || '') + '" — ' + esc((e.text || '').slice(0, 80)) + ' 🆘';
+                case 'save': return 'User "' + esc(e.user) + '" saved pack "' + esc(e.pack) + '" <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg>';
+                case 'login': return 'User "' + esc(e.user) + '" logged in <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg>';
+                case 'ticket': return 'User "' + esc(e.user) + '" opened a support ticket: "' + esc(e.pack || '') + '" — ' + esc((e.text || '').slice(0, 80)) + ' <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-buoy"></use></svg>';
                 default: return esc(e.text || '');
             }
         }
@@ -442,34 +442,34 @@
             var i;
 
             if (_tab === 'events') {
-                if (!_db.events.length) { box.innerHTML = '<div class="empty-state"><span class="icon">📭</span><p>No activity yet</p></div>'; return; }
+                if (!_db.events.length) { box.innerHTML = '<div class="empty-state"><span class="icon"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg></span><p>No activity yet</p></div>'; return; }
                 _db.events.forEach(function (e, idx) {
                     html += '<div class="item ' + (e.read ? '' : 'unread') + '">' +
                         '<div class="evt-ico">' + evtIco(e.type) + '</div>' +
                         '<div class="info"><div class="text">' + evtText(e) + '</div><div class="time">' + fmtDate(e.date) + '</div></div>' +
-                        '<div class="actions"><button class="del-btn" onclick="delEvent(' + idx + ')" title="Delete">🗑️</button></div></div>';
+                        '<div class="actions"><button class="del-btn" onclick="delEvent(' + idx + ')" title="Delete"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg></button></div></div>';
                 });
             } else if (_tab === 'comments') {
-                if (!_db.comments.length) { box.innerHTML = '<div class="empty-state"><span class="icon">💬</span><p>No comments yet</p></div>'; return; }
+                if (!_db.comments.length) { box.innerHTML = '<div class="empty-state"><span class="icon"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg></span><p>No comments yet</p></div>'; return; }
                 _db.comments.slice().reverse().forEach(function (c) {
                     html += '<div class="item">' +
-                        '<div class="info"><div><span class="user">' + esc(c.user) + '</span><span class="pack-name">📦 ' + esc(c.pack) + '</span></div>' +
+                        '<div class="info"><div><span class="user">' + esc(c.user) + '</span><span class="pack-name"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg> ' + esc(c.pack) + '</span></div>' +
                         '<div class="text">' + esc(c.text) + '</div><div class="time">' + fmtDate(c.date) + '</div></div>' +
-                        '<div class="actions"><button class="del-btn" onclick="delComment(\'' + c.id + '\')" title="Delete">🗑️</button></div></div>';
+                        '<div class="actions"><button class="del-btn" onclick="delComment(\'' + c.id + '\')" title="Delete"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg></button></div></div>';
                 });
             } else if (_tab === 'users') {
-                if (!_db.users.length) { box.innerHTML = '<div class="empty-state"><span class="icon">👤</span><p>No registered users yet</p></div>'; return; }
+                if (!_db.users.length) { box.innerHTML = '<div class="empty-state"><span class="icon"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg></span><p>No registered users yet</p></div>'; return; }
                 _db.users.slice().reverse().forEach(function (u, idx) {
                     html += '<div class="item">' +
                         '<div class="info"><div class="user">' + esc(u.name) + '</div><div class="text" dir="ltr">' + esc(u.email) + '</div><div class="time">' + fmtDate(u.date) + '</div></div>' +
-                        '<div class="actions"><button class="del-btn" onclick="delUser(' + idx + ')" title="Delete">🗑️</button></div></div>';
+                        '<div class="actions"><button class="del-btn" onclick="delUser(' + idx + ')" title="Delete"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg></button></div></div>';
                 });
             } else if (_tab === 'favorites') {
-                if (!_db.favorites.length) { box.innerHTML = '<div class="empty-state"><span class="icon">⭐</span><p>No saved packs yet</p></div>'; return; }
+                if (!_db.favorites.length) { box.innerHTML = '<div class="empty-state"><span class="icon"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg></span><p>No saved packs yet</p></div>'; return; }
                 _db.favorites.slice().reverse().forEach(function (f, idx) {
                     html += '<div class="item">' +
-                        '<div class="info"><div class="user">' + esc(f.user) + '</div><div class="text">📦 ' + esc(f.pack) + '</div><div class="time">' + fmtDate(f.date) + '</div></div>' +
-                        '<div class="actions"><button class="del-btn" onclick="delFav(' + idx + ')" title="Delete">🗑️</button></div></div>';
+                        '<div class="info"><div class="user">' + esc(f.user) + '</div><div class="text"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg> ' + esc(f.pack) + '</div><div class="time">' + fmtDate(f.date) + '</div></div>' +
+                        '<div class="actions"><button class="del-btn" onclick="delFav(' + idx + ')" title="Delete"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg></button></div></div>';
                 });
             }
             box.innerHTML = html;
@@ -484,25 +484,25 @@
                 else if (_tab === 'comments') db.comments = [];
                 else if (_tab === 'users') db.users = [];
                 else db.favorites = [];
-            }).then(function () { refresh(); showToast('🗑️ Cleared', 'success'); });
+            }).then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg> Cleared', 'success'); });
         }
 
         function delEvent(idx) {
-            PZDB.mutate(function (db) { db.events.splice(idx, 1); }).then(function () { refresh(); showToast('🗑️ Deleted', 'success'); });
+            PZDB.mutate(function (db) { db.events.splice(idx, 1); }).then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg> Deleted', 'success'); });
         }
         function delComment(id) {
             if (!confirm('Delete this comment?')) return;
-            PZDB.mutate(function (db) { db.comments = db.comments.filter(function (c) { return c.id !== id; }); }).then(function () { refresh(); showToast('🗑️ Deleted', 'success'); });
+            PZDB.mutate(function (db) { db.comments = db.comments.filter(function (c) { return c.id !== id; }); }).then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg> Deleted', 'success'); });
         }
         function delUser(idx) {
             if (!confirm('Delete this user?')) return;
-            PZDB.mutate(function (db) { db.users.splice(idx, 1); }).then(function () { refresh(); showToast('🗑️ Deleted', 'success'); });
+            PZDB.mutate(function (db) { db.users.splice(idx, 1); }).then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg> Deleted', 'success'); });
         }
         function delFav(idx) {
-            PZDB.mutate(function (db) { db.favorites.splice(idx, 1); }).then(function () { refresh(); showToast('🗑️ Deleted', 'success'); });
+            PZDB.mutate(function (db) { db.favorites.splice(idx, 1); }).then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg> Deleted', 'success'); });
         }
         function markAllRead() {
-            PZDB.mutate(function (db) { db.events.forEach(function (e) { e.read = true; }); }).then(function () { refresh(); showToast('✅ All marked as read', 'success'); });
+            PZDB.mutate(function (db) { db.events.forEach(function (e) { e.read = true; }); }).then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> All marked as read', 'success'); });
         }
 
         function exportBackup() {
@@ -511,7 +511,7 @@
             a.href = URL.createObjectURL(blob);
             a.download = 'packzone-backup-' + new Date().toISOString().slice(0, 10) + '.json';
             a.click();
-            showToast('💾 Backup downloaded', 'success');
+            showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-save"></use></svg> Backup downloaded', 'success');
         }
 
         function importBackup() {
@@ -527,8 +527,8 @@
                         var db = JSON.parse(r.result);
                         if (!confirm('Restore this backup? Current data will be replaced!')) return;
                         fetch('https://textdb.dev/api/data/pzmc-db-7f3k9x2v8q', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(db) })
-                            .then(function () { refresh(); showToast('📂 Restored', 'success'); });
-                    } catch (e) { showToast('❌ Invalid file', 'error'); }
+                            .then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> Restored', 'success'); });
+                    } catch (e) { showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Invalid file', 'error'); }
                 };
                 r.readAsText(f);
             };
