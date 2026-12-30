@@ -422,7 +422,7 @@
         }
 
         function evtIco(t) {
-            return t === 'signup' ? '🆕' : t === 'comment' ? '💬' : t === 'save' ? '⭐' : t === 'login' ? '👤' : '🔔';
+            return t === 'signup' ? '🆕' : t === 'comment' ? '💬' : t === 'save' ? '⭐' : t === 'login' ? '👤' : t === 'ticket' ? '🆘' : '🔔';
         }
 
         function evtText(e) {
@@ -431,6 +431,7 @@
                 case 'comment': return 'کاربر «' + esc(e.user) + '» زیر پک «' + esc(e.pack) + '» نظر گذاشت: ' + esc((e.text || '').slice(0, 80));
                 case 'save': return 'کاربر «' + esc(e.user) + '» پک «' + esc(e.pack) + '» رو ذخیره کرد ⭐';
                 case 'login': return 'کاربر «' + esc(e.user) + '» وارد حسابش شد 👤';
+                case 'ticket': return 'کاربر «' + esc(e.user) + '» تیکت پشتیبانی ثبت کرد: «' + esc(e.pack || '') + '» — ' + esc((e.text || '').slice(0, 80)) + ' 🆘';
                 default: return esc(e.text || '');
             }
         }
@@ -524,7 +525,7 @@
                 r.onload = function () {
                     try {
                         var db = JSON.parse(r.result);
-                        if (!confirm('بازیابی این بکاپ؟ دیتای فعلی جایگزین می‌شه!')) return;
+                        if (!confirm('بازیابی این بکاپ؟ دیتای فعلی جایگزین میشه!')) return;
                         fetch('https://textdb.dev/api/data/pzmc-db-7f3k9x2v8q', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(db) })
                             .then(function () { refresh(); showToast('📂 بازیابی شد', 'success'); });
                     } catch (e) { showToast('❌ فایل نامعتبره', 'error'); }
