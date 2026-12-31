@@ -649,7 +649,7 @@ html{overflow-x:clip}
             if (old) old.remove();
             const toast = document.createElement('div');
             toast.className = 'toast-message';
-            toast.textContent = message;
+            toast.innerHTML = message;
             if (type === 'error') toast.style.borderColor = '#e74c3c';
             else if (type === 'success') toast.style.borderColor = '#00c853';
             document.body.appendChild(toast);
@@ -715,7 +715,7 @@ html{overflow-x:clip}
         function showFeedback(btn, success) {
             const feedback = btn.querySelector('.copy-feedback');
             if (feedback) {
-                feedback.textContent = success ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> کپی شد!' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> خطا';
+                feedback.innerHTML = success ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> کپی شد!' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> خطا';
                 feedback.classList.add('show');
                 setTimeout(() => { feedback.classList.remove('show'); }, 2000);
             }

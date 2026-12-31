@@ -1260,17 +1260,39 @@ function pzIsle(root, s, steveScale){
   wrap.addEventListener('pointermove',function(e){ if(!drag) return;
     yaw=drag.y+(e.clientX-drag.x)*.28; pitch=Math.max(-42,Math.min(58,drag.p+(e.clientY-drag.y)*.22)); render();});
   ['pointerup','pointercancel'].forEach(function(ev){wrap.addEventListener(ev,function(){drag=null;idle=Date.now();});});
-  (function loop(){ if(!drag&&Date.now()-idle>5000) spin=true;
-    if(spin&&!drag) yaw+=.06; render(); requestAnimationFrame(loop); })();
-  var pv=document.getElementById('previewImg'), applied=false;
-  function useImg(){ if(pv&&pv.src&&pv.getAttribute('src')){
-      ['sb-f0','sb-f1','sb-f2','sb-f3'].forEach(function(c){
-        var f=box.querySelector('.'+c); f.style.backgroundImage='url('+pv.src+')';
-        f.style.backgroundSize='cover'; f.style.backgroundPosition='center';});
-      applied=true; } }
-  function reset(){ applied=false; ['sb-f0','sb-f1','sb-f2','sb-f3'].forEach(function(c){
-        var f=box.querySelector('.'+c); f.style.backgroundImage='';}); }
-  if(pv){ new MutationObserver(function(){ if(pv.getAttribute('src')) useImg(); }).observe(pv,{attributes:true,attributeFilter:['src']}); }
+  (function loop(){ if(!drag&&Date.now()-idle>1500) spin=true;
+    if(spin&&!drag) yaw+=.28; render(); requestAnimationFrame(loop); })();
+  var pv=document.getElementById('previewImg');
+  var FACES=['sb-f0','sb-f1','sb-f2','sb-f3','sb-f4','sb-f5'];
+  function faceEl(c){ return box.querySelector('.'+c); }
+  function clearFaces(){ FACES.forEach(function(c){ var f=faceEl(c); if(f) f.style.backgroundImage=''; }); }
+  function sliceCells(img){
+    var w=Math.floor(img.width/3), h=Math.floor(img.height/2);
+    if(!w||!h) return null;
+    var cells=[{sx:2*w,sy:0,rot:false},{sx:0,sy:h,rot:false},{sx:w,sy:h,rot:false},
+               {sx:2*w,sy:h,rot:false},{sx:w,sy:0,rot:true},{sx:0,sy:0,rot:true}];
+    return cells.map(function(p){
+      var c=document.createElement('canvas'); c.width=w; c.height=h;
+      var x=c.getContext('2d');
+      if(p.rot){ x.translate(w,h); x.rotate(Math.PI); }
+      x.drawImage(img, p.sx, p.sy, w, h, 0, 0, w, h);
+      return c.toDataURL('image/jpeg', .9);
+    });
+  }
+  function useImg(img){
+    var urls=sliceCells(img); if(!urls) return;
+    FACES.forEach(function(c,i){ var f=faceEl(c); if(!f) return;
+      f.style.backgroundImage='url('+urls[i]+')'; f.style.backgroundSize='cover'; f.style.backgroundPosition='center';});
+  }
+  function pvChanged(){
+    if(!pv) return;
+    if(!pv.getAttribute('src')) { clearFaces(); return; }
+    if(pv.complete&&pv.naturalWidth) useImg(pv);
+  }
+  if(pv){
+    pv.addEventListener('load', pvChanged);
+    new MutationObserver(pvChanged).observe(pv,{attributes:true,attributeFilter:['src']});
+  }
   var rb=document.getElementById('skyReset');
   if(rb) rb.addEventListener('click',function(){ reset(); yaw=-24; pitch=8; render(); });
   var sb=document.getElementById('skySpin');

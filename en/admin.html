@@ -345,7 +345,7 @@
 
         function showToast(message, type) {
             var t = document.getElementById('toast');
-            t.textContent = message;
+            t.innerHTML = message;
             t.className = 'toast';
             if (type) t.classList.add(type);
             t.classList.add('show');
@@ -428,7 +428,7 @@
             _tab = tab;
             document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === tab); });
             var titles = { events: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bell"></use></svg> Live notifications', comments: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> All comments', users: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg> Registered users', favorites: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> Saved packs' , tickets: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-buoy"></use></svg> Support tickets' };
-            document.getElementById('tabTitle').textContent = titles[tab];
+            document.getElementById('tabTitle').innerHTML = titles[tab];
             renderTab();
         }
 
@@ -567,7 +567,7 @@
                     try {
                         var db = JSON.parse(r.result);
                         if (!confirm('Restore this backup? Current data will be replaced!')) return;
-                        fetch('https://textdb.dev/api/data/pzmc-db-7f3k9x2v8q', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(db) })
+                        fetch('https://textdb.dev/api/data/pzmc-db-7f3k9x2v8q', { method: 'POST', body: new Blob([JSON.stringify(db)], { type: 'text/plain' }) })
                             .then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> Restored', 'success'); });
                     } catch (e) { showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Invalid file', 'error'); }
                 };
@@ -578,12 +578,13 @@
 
         document.getElementById('adminPassword').addEventListener('keydown', function (e) { if (e.key === 'Enter') loginAdmin(); });
 
-        if (sessionStorage.getItem('pz_admin_ok') === '1') {
+        window.addEventListener('load', function () {
+            if (sessionStorage.getItem('pz_admin_ok') !== '1') return;
             document.getElementById('loginBox').style.display = 'none';
             document.getElementById('adminPanel').style.display = 'block';
             refresh();
             _timer = setInterval(refresh, 30000);
-        }
+        });
     </script>
 
     <script src="../global.js"></script>

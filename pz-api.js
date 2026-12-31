@@ -54,14 +54,19 @@
 
     function dbWrite(db) {
         db.meta = db.meta || {}; db.meta.updated = new Date().toISOString();
-        var body = JSON.stringify(db);
         cacheSet(db);
         _memDb = db;
-        return fetch(DB_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: body })
-            .then(function (r) {
-                if (!r.ok) throw new Error('write failed ' + r.status);
-                return true;
-            });
+        /* textdb.dev rejects text/plain;charset=UTF-8 with 500 — send a Blob typed text/plain */
+        var post = function () {
+            return fetch(DB_URL, { method: 'POST', body: new Blob([JSON.stringify(db)], { type: 'text/plain' }) })
+                .then(function (r) {
+                    if (!r.ok) throw new Error('write failed ' + r.status);
+                    return true;
+                });
+        };
+        return post().catch(function () {
+            return new Promise(function (ok, bad) { setTimeout(function () { ok(); }, 1800); }).then(post);
+        });
     }
 
     /* serialized read-modify-write to avoid races inside one page.
@@ -251,7 +256,7 @@
         if (old) old.remove();
         var t = document.createElement('div');
         t.className = 'toast-message';
-        t.textContent = message;
+        t.innerHTML = message;
         if (type === 'error') t.style.borderColor = '#f43f5e';
         else if (type === 'success') t.style.borderColor = '#10b981';
         document.body.appendChild(t);
@@ -332,7 +337,7 @@
         ensureModal();
         currentCommentPack = packName;
         var fa = PZLang() === 'fa';
-        document.getElementById('commentModalTitle').textContent = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> ' + (fa ? 'نظرات (' : 'Comments (') + packName + ')';
+        document.getElementById('commentModalTitle').innerHTML = '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> ' + (fa ? 'نظرات (' : 'Comments (') + esc(packName) + ')';
         document.getElementById('commentInput').value = '';
         document.getElementById('commentModal').classList.add('open');
         document.getElementById('commentsList').innerHTML = '<div class="no-comments"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-hourglass"></use></svg> ' + (fa ? 'در حال بارگذاری نظرات...' : 'Loading comments...') + '</div>';
@@ -410,7 +415,7 @@
         showToast(fa ? 'پک "' + packName + '" ذخیره شد! ' : '"' + packName + '" saved! ', 'success');
         var card = document.querySelector('.card[data-pack="' + packName.replace(/"/g, '\\"') + '"]');
         var b = btn || (card ? card.querySelector('.save-btn') : null);
-        if (b) { b.textContent = fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> ذخیره شد' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> Saved'; b.disabled = true; }
+        if (b) { b.innerHTML = fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> ذخیره شد' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> Saved'; b.disabled = true; }
     }
 
     /* restore saved-state on load */
@@ -427,7 +432,7 @@
             var packName = card.getAttribute('data-pack');
             if (u.favorites.indexOf(packName) > -1) {
                 var btn = card.querySelector('.save-btn');
-                if (btn) { btn.textContent = PZLang() === 'fa' ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> ذخیره شد' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> Saved'; btn.disabled = true; }
+                if (btn) { btn.innerHTML = PZLang() === 'fa' ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> ذخیره شد' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> Saved'; btn.disabled = true; }
             }
         });
     }
@@ -436,7 +441,7 @@
     function showFeedback(btn, success) {
         var feedback = btn && btn.querySelector ? btn.querySelector('.copy-feedback') : null;
         if (feedback) {
-            feedback.textContent = success ? (PZLang() === 'fa' ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> کپی شد!' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> Copied!') : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg>';
+            feedback.innerHTML = success ? (PZLang() === 'fa' ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> کپی شد!' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> Copied!') : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg>';
             feedback.classList.add('show');
             setTimeout(function () { feedback.classList.remove('show'); }, 2000);
         }

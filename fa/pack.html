@@ -378,7 +378,7 @@ function skyTab() {
     $('pdSkySpin').classList.toggle('is-on', spin);
   });
   (function loop() {
-    if (!drag && spin && Date.now() - idle > 4000) yaw += .0016;
+    if (!drag && spin && Date.now() - idle > 1500) yaw += .004;
     render();
     requestAnimationFrame(loop);
   })();

@@ -133,7 +133,7 @@ function pzToast(msg) {
     if (old) old.remove();
     const t = document.createElement('div');
     t.className = 'pz-toast';
-    t.textContent = msg;
+    t.innerHTML = msg;
     document.body.appendChild(t);
     setTimeout(function() {
         t.style.opacity = '0';
