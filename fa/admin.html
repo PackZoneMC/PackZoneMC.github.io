@@ -497,7 +497,8 @@
                     html += '<div class="item' + (open ? '' : ' done') + '">' +
                         '<div class="evt-ico"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-buoy"></use></svg></div>' +
                         '<div class="info"><div><span class="user">' + esc(t.name) + '</span>' +
-                        (t.contact ? '<span class="pack-name" dir="ltr">' + esc(t.contact) + '</span>' : '') +
+                        (t.email ? '<span class="pack-name" dir="ltr">' + esc(t.email) + '</span>' : '') +
+                        (t.contact && t.contact !== t.email ? '<span class="pack-name" dir="ltr">' + esc(t.contact) + '</span>' : '') +
                         '<span class="t-st ' + (open ? 'open' : 'done') + '">' + (open ? 'باز' : 'پاسخ داده شد') + '</span></div>' +
                         '<div class="text">' + (t.subject ? '<b>' + esc(t.subject) + '</b> &mdash; ' : '') + esc(t.text) + '</div>' +
                         '<div class="time">' + fmtDate(t.date) + '</div></div>' +
@@ -569,8 +570,13 @@
                     try {
                         var db = JSON.parse(r.result);
                         if (!confirm('بازیابی این بکاپ؟ دیتای فعلی جایگزین می‌شه!')) return;
-                        fetch('https://textdb.dev/api/data/pzmc-db-7f3k9x2v8q', { method: 'POST', body: new Blob([JSON.stringify(db)], { type: 'text/plain' }) })
-                            .then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> بازیابی شد', 'success'); });
+                        var U = PZDB.urls;
+                        var j = function (o) { return new Blob([JSON.stringify(o)], { type: 'text/plain' }); };
+                        Promise.all([
+                            fetch(U.users, { method: 'POST', body: j({ users: db.users || [] }) }),
+                            fetch(U.tickets, { method: 'POST', body: j({ tickets: db.tickets || [] }) }),
+                            fetch(U.soc, { method: 'POST', body: j({ comments: db.comments || [], favorites: db.favorites || [], events: db.events || [] }) })
+                        ]).then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> بازیابی شد', 'success'); });
                     } catch (e) { showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> فایل نامعتبره', 'error'); }
                 };
                 r.readAsText(f);

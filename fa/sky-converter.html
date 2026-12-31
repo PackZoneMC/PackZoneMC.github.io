@@ -873,21 +873,10 @@
 <section class="sky3d-sec" id="sky3dSec">
   <h3><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-sky"></use></svg> پیش‌نمایش سه‌بعدی اسکای</h3>
   <p>وسط اسکای وایسادیم — بچرخون و ببین از داخل چه شکلیه. اگه عکس اسکای خودت رو بالای صفحه انتخاب کرده باشی، همین‌جا زنده اعمال می‌شه.</p>
-  <div class="sky3d" id="sky3d">
-    <div class="sky3d-stage">
-      <div class="skybox" id="skyBox">
-        <div class="sb-f sb-f0"></div><div class="sb-f sb-f1"></div><div class="sb-f sb-f2"></div>
-        <div class="sb-f sb-f3"></div><div class="sb-f sb-f4"></div><div class="sb-f sb-f5"></div>
-      <div class="pz-isle" id="skyIsle" style="transform:translate3d(-70px,110px,-430px) scale(1.05)"></div>
-      </div>
-      <div class="pz-cloud" style="left:6%;top:18%"></div>
-      <div class="pz-cloud" style="right:8%;top:64%;width:110px"></div>
-      <div class="pz-cloud" style="left:30%;top:6%;width:80px;opacity:.6"></div>
-    </div>
-  </div>
+  <div class="sky3d" id="sky3d"></div>
   <div class="sky3d-ui">
-    <button class="pzx-chip is-on" id="skyReset" type="button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> اسکای پیش‌فرض</button>
-    <button class="pzx-chip" id="skySpin" type="button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-refresh"></use></svg> چرخش خودکار</button>
+    <button class="pzx-chip" id="skyReset" type="button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> وسط اسکای</button>
+    <button class="pzx-chip is-on" id="skySpin" type="button"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-refresh"></use></svg> چرخش خودکار</button>
     <span class="sky3d-hint"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-pad"></use></svg> بکش و بچرخون</span>
   </div>
 </section>
@@ -1225,47 +1214,12 @@
     </script>
 <script src="../global.js"></script>
 <script src="../pz-api.js"></script>
+<script src="../pz-sky360.js"></script>
 <script>
-function pzCube(x,y,z,s,cls){return '<div class="cube '+cls+'" style="--s:'+s+'px;transform:translate3d('+x+'px,'+y+'px,'+z+'px)">'
- +'<i class="f-t"></i><i class="f-b"></i><i class="f-n"></i><i class="f-e"></i><i class="f-s"></i><i class="f-w"></i></div>';}
-function pzIsle(root, s, steveScale){
-  if(!root||root.dataset.built) return; root.dataset.built='1';
-  var h=[];
-  var g=8*s, d=7*s, st=6*s;
-  var tiles=[[-1,-1,'grass'],[0,-1,'grass'],[1,-1,'grass'],[-1,0,'grass'],[0,0,'grass'],[1,0,'grass'],[-1,1,'grass'],[0,1,'grass'],[1,1,'grass']];
-  tiles.forEach(function(t){h.push(pzCube(t[0]*g,0,t[1]*g,g,t[2]));});
-  [[-1,0],[0,0],[0,1],[1,1],[0,-1]].forEach(function(t){h.push(pzCube(t[0]*d,d,t[1]*d,d,'dirt'));});
-  h.push(pzCube(0,d+st,st,'stone'));
-  h.push(pzCube(-d*1.9,d*1.2,st*.7,'dirt')); h.push(pzCube(d*2.1,d*.4,st*.6,'dirt'));
-  var u=steveScale;
-  var legs=18*u, body=18*u, head=16*u;
-  h.push('<div class="steve" style="position:absolute;transform-style:preserve-3d;transform:translate3d(-'+(g/2)+'px,'+(4*u)+'px,'+(g/2)+'px)">');
-  h.push(pzCube(0,-(4*u+9*u),0,body,'c-body'));
-  h.push(pzCube(0,-(4*u+18*u+8*u),0,head,'c-head'));
-  h.push(pzCube(-(body/2+3*u),-(4*u+9*u),0,6*u,'c-arm'));
-  h.push(pzCube(body/2+3*u,-(4*u+9*u),0,6*u,'c-arm'));
-  h.push(pzCube(-(body/4),0,0,8*u,'c-leg'));
-  h.push(pzCube(body/4,0,0,8*u,'c-leg'));
-  h.push('</div>');
-  root.innerHTML=h.join('');
-}
-
 (function(){
-  var wrap=document.getElementById('sky3d'); if(!wrap) return;
-  var box=document.getElementById('skyBox');
-  pzIsle(document.getElementById('skyIsle'),12,2.3);
-  var yaw=-24, pitch=8, spin=true, drag=null, idle=0;
-  function render(){ box.style.transform='rotateX('+pitch+'deg) rotateY('+yaw+'deg)'; }
-  wrap.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,y:yaw,p:pitch};spin=false;idle=Date.now();wrap.setPointerCapture(e.pointerId);});
-  wrap.addEventListener('pointermove',function(e){ if(!drag) return;
-    yaw=drag.y+(e.clientX-drag.x)*.28; pitch=Math.max(-42,Math.min(58,drag.p+(e.clientY-drag.y)*.22)); render();});
-  ['pointerup','pointercancel'].forEach(function(ev){wrap.addEventListener(ev,function(){drag=null;idle=Date.now();});});
-  (function loop(){ if(!drag&&Date.now()-idle>1500) spin=true;
-    if(spin&&!drag) yaw+=.28; render(); requestAnimationFrame(loop); })();
+  var wrap=document.getElementById('sky3d'); if(!wrap||typeof pzSky360!=='function') return;
+  var view=pzSky360({container:wrap,spin:true,spinSpeed:.005});
   var pv=document.getElementById('previewImg');
-  var FACES=['sb-f0','sb-f1','sb-f2','sb-f3','sb-f4','sb-f5'];
-  function faceEl(c){ return box.querySelector('.'+c); }
-  function clearFaces(){ FACES.forEach(function(c){ var f=faceEl(c); if(f) f.style.backgroundImage=''; }); }
   function sliceCells(img){
     var w=Math.floor(img.width/3), h=Math.floor(img.height/2);
     if(!w||!h) return null;
@@ -1279,24 +1233,17 @@ function pzIsle(root, s, steveScale){
       return c.toDataURL('image/jpeg', .9);
     });
   }
-  function useImg(img){
-    var urls=sliceCells(img); if(!urls) return;
-    FACES.forEach(function(c,i){ var f=faceEl(c); if(!f) return;
-      f.style.backgroundImage='url('+urls[i]+')'; f.style.backgroundSize='cover'; f.style.backgroundPosition='center';});
-  }
+  function useImg(img){ var cells=sliceCells(img); if(cells) view.open(cells); }
   function pvChanged(){
     if(!pv) return;
-    if(!pv.getAttribute('src')) { clearFaces(); return; }
+    if(!pv.getAttribute('src')) return;
     if(pv.complete&&pv.naturalWidth) useImg(pv);
   }
-  if(pv){
-    pv.addEventListener('load', pvChanged);
-    new MutationObserver(pvChanged).observe(pv,{attributes:true,attributeFilter:['src']});
-  }
+  if(pv){ pv.addEventListener('load', pvChanged); }
   var rb=document.getElementById('skyReset');
-  if(rb) rb.addEventListener('click',function(){ reset(); yaw=-24; pitch=8; render(); });
+  if(rb) rb.addEventListener('click',function(){ view.reset(); });
   var sb=document.getElementById('skySpin');
-  if(sb) sb.addEventListener('click',function(){ spin=!spin; sb.classList.toggle('is-on',spin); });
+  if(sb) sb.addEventListener('click',function(){ var on=view.toggleSpin(); sb.classList.toggle('is-on',on); });
 })();
 </script>
 </body>

@@ -1,15 +1,18 @@
-/* PackZone MC — Cloud API + Comments + Favorites (v1.0)
- * Backend: textdb.dev (free, no server needed)
- * All user actions (signup / comment / save) are synced to the cloud DB
- * and pushed as events for the admin panel notifications.
+/* PackZone MC — Cloud API + Comments + Tickets (v5)
+ * Backend: textdb.dev, three small buckets (users / tickets / social)
+ * so every read or write stays fast and nothing blocks the page.
  */
 (function () {
     'use strict';
 
     /* CONFIG */
-    var DB_URL = 'https://textdb.dev/api/data/pzmc-db-7f3k9x2v8q';
-    var CACHE_KEY = 'pzmc_cloud_cache';
-    var EMPTY_DB = { users: [], comments: [], favorites: [], tickets: [], events: [], meta: { v: 1 } };
+    var USERS_URL = 'https://textdb.dev/api/data/pzmc-users-a1k4';
+    var TICKETS_URL = 'https://textdb.dev/api/data/pzmc-tickets-b2m7';
+    var SOC_URL = 'https://textdb.dev/api/data/pzmc-soc-c3p9';
+    var EMPTY_USERS = { users: [] };
+    var EMPTY_TICKETS = { tickets: [] };
+    var EMPTY_SOC = { comments: [], favorites: [], events: [], meta: { v: 1 } };
+    var QUEUE_KEY = 'pzmc_sync_queue';
 
     /* HELPERS */
     function PZLang() {
@@ -22,142 +25,128 @@
     }
     function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
-    /* CLOUD DB */
-    var _lock = Promise.resolve();
-    var _memDb = null;
-
-    function cacheGet() {
-        try { return JSON.parse(localStorage.getItem(CACHE_KEY)) || null; } catch (e) { return null; }
+    function cacheKey(url) {
+        return 'pzmc_c_' + url.slice(url.lastIndexOf('/') + 1);
     }
-    function cacheSet(db) {
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify(db)); } catch (e) { }
+    function cacheGet(url) {
+        try { return JSON.parse(localStorage.getItem(cacheKey(url))) || null; } catch (e) { return null; }
+    }
+    function cacheSet(url, doc) {
+        try { localStorage.setItem(cacheKey(url), JSON.stringify(doc)); } catch (e) { }
+    }
+    function blobBody(obj) {
+        /* textdb.dev rejects the fetch default text/plain;charset=UTF-8 header with 500 */
+        return new Blob([JSON.stringify(obj)], { type: 'text/plain' });
     }
 
-    function dbRead() {
-        return fetch(DB_URL + '?t=' + Date.now(), { method: 'GET', cache: 'no-store' })
+    function bucketRead(url, empty, listKey) {
+        return fetch(url + '?t=' + Date.now(), { method: 'GET', cache: 'no-store' })
             .then(function (r) { return r.text(); })
             .then(function (t) {
                 var clean = String(t || '').replace(/=+\s*$/, '').trim();
                 if (!clean) throw new Error('empty');
-                var db = JSON.parse(clean);
-                if (!db || typeof db !== 'object') throw new Error('bad');
-                ['users', 'comments', 'favorites', 'tickets', 'events'].forEach(function (k) { if (!Array.isArray(db[k])) db[k] = []; });
-                _memDb = db;
-                cacheSet(db);
-                return db;
+                var doc = JSON.parse(clean);
+                if (!doc || typeof doc !== 'object') throw new Error('bad');
+                if (!Array.isArray(doc[listKey])) doc[listKey] = [];
+                cacheSet(url, doc);
+                return doc;
             })
             .catch(function () {
-                var c = cacheGet() || _memDb || JSON.parse(JSON.stringify(EMPTY_DB));
-                return c;
+                var c = cacheGet(url);
+                if (c && Array.isArray(c[listKey])) return c;
+                var e = empty();
+                return e;
             });
     }
 
-    function dbWrite(db) {
-        db.meta = db.meta || {}; db.meta.updated = new Date().toISOString();
-        cacheSet(db);
-        _memDb = db;
-        /* textdb.dev rejects text/plain;charset=UTF-8 with 500 — send a Blob typed text/plain */
+    function bucketWrite(url, doc) {
+        cacheSet(url, doc);
         var post = function () {
-            return fetch(DB_URL, { method: 'POST', body: new Blob([JSON.stringify(db)], { type: 'text/plain' }) })
+            return fetch(url, { method: 'POST', body: blobBody(doc) })
                 .then(function (r) {
                     if (!r.ok) throw new Error('write failed ' + r.status);
                     return true;
                 });
         };
         return post().catch(function () {
-            return new Promise(function (ok, bad) { setTimeout(function () { ok(); }, 1800); }).then(post);
+            return new Promise(function (ok) { setTimeout(ok, 900); }).then(post);
         });
     }
 
-    /* serialized read-modify-write to avoid races inside one page.
-       v4: write failures (cloud outage) no longer lose user actions —
-       the op is queued locally and auto-syncs when the cloud recovers.
-       Legacy closure form mutate(fn) is still supported (admin panel). */
-    function mutate(op) {
-        if (typeof op === 'function') {
-            var legacy = _lock.then(function () {
-                return dbRead().then(function (db) {
-                    var out = op(db) || null;
-                    return dbWrite(db).then(function () { return out; });
-                });
-            });
-            _lock = legacy.catch(function () { });
-            return legacy;
-        }
-        var run = _lock.then(function () {
-            return dbRead().then(function (db) {
-                applyOp(db, op);
-                return dbWrite(db).then(function () {
-                    return op.payload;
-                }).catch(function () {
-                    queuePush(op);
-                    scheduleFlush();
-                    return op.payload;
-                });
+    /* Per-bucket serialized mutation (read-modify-write) */
+    var locks = {};
+    function lockFor(url) {
+        if (!locks[url]) locks[url] = Promise.resolve();
+        return locks[url];
+    }
+    function mutateBucket(url, empty, listKey, fn) {
+        var run = lockFor(url).then(function () {
+            return bucketRead(url, empty, listKey).then(function (doc) {
+                var out = fn(doc) || null;
+                return bucketWrite(url, doc).then(function () { return out; });
             });
         });
-        _lock = run.catch(function () { });
+        locks[url] = run.catch(function () { });
         return run;
     }
 
-    /* OP TABLE (serializable mutations) */
-    function applyOp(db, op) {
+    /* Apply a queued op to the right bucket document */
+    function applyOpTo(doc, op) {
         var p = op.payload || {};
         switch (op.type) {
             case 'signup':
-                var exists = db.users.some(function (u) { return (u.email || '').toLowerCase() === String(p.email || '').toLowerCase(); });
-                if (!exists) {
-                    db.users.push({ name: p.name, email: p.email, pass: p.pass, date: p.date || new Date().toISOString() });
-                    pushEvent(db, 'signup', p.name, '', '');
+                if (doc.users && !doc.users.some(function (u) { return (u.email || '').toLowerCase() === String(p.email || '').toLowerCase(); })) {
+                    doc.users.push({ name: p.name, email: p.email, pass: p.pass, date: p.date || new Date().toISOString() });
+                    pushEvent(doc, 'signup', p.name, '', '');
                 }
                 break;
-            case 'loginEvent':
-                if (!db.events.some(function (e) { return e.id === p.eid; })) pushEvent(db, 'login', p.name, '', '');
-                break;
             case 'comment':
-                if (!db.comments.some(function (c) { return c.id === p.id; })) {
-                    db.comments.push({ id: p.id, pack: p.pack, user: p.user, text: p.text, date: p.date || new Date().toISOString() });
-                    if (db.comments.length > 800) db.comments = db.comments.slice(-800);
-                    pushEvent(db, 'comment', p.user, p.pack, p.text);
+                if (doc.comments && !doc.comments.some(function (c) { return c.id === p.id; })) {
+                    doc.comments.push({ id: p.id, pack: p.pack, user: p.user, text: p.text, date: p.date || new Date().toISOString() });
+                    if (doc.comments.length > 800) doc.comments = doc.comments.slice(-800);
+                    pushEvent(doc, 'comment', p.user, p.pack, p.text);
                 }
                 break;
             case 'favorite':
-                var dup = db.favorites.some(function (f) { return f.pack === p.pack && f.user === p.user; });
-                if (!dup) {
-                    db.favorites.push({ user: p.user, pack: p.pack, date: p.date || new Date().toISOString() });
-                    pushEvent(db, 'save', p.user, p.pack, '');
+                if (doc.favorites && !doc.favorites.some(function (f) { return f.pack === p.pack && f.user === p.user; })) {
+                    doc.favorites.push({ user: p.user, pack: p.pack, date: p.date || new Date().toISOString() });
+                    pushEvent(doc, 'save', p.user, p.pack, '');
                 }
                 break;
             case 'deleteComment':
-                db.comments = db.comments.filter(function (c) { return c.id !== p.id; });
+                doc.comments = (doc.comments || []).filter(function (c) { return c.id !== p.id; });
                 break;
             case 'ticket':
-                if (!db.tickets.some(function (t) { return t.id === p.id; })) {
-                    db.tickets.push({ id: p.id, name: p.name, contact: p.contact, subject: p.subject, text: p.text, status: 'open', date: p.date || new Date().toISOString() });
-                    if (db.tickets.length > 500) db.tickets = db.tickets.slice(-500);
-                    pushEvent(db, 'ticket', p.name, p.subject, String(p.text || '').slice(0, 80));
+                if (doc.tickets && !doc.tickets.some(function (t) { return t.id === p.id; })) {
+                    doc.tickets.push({ id: p.id, name: p.name, email: p.email || '', contact: p.contact || '', subject: p.subject, text: p.text, status: 'open', date: p.date || new Date().toISOString() });
+                    if (doc.tickets.length > 500) doc.tickets = doc.tickets.slice(-500);
+                    pushEvent(doc, 'ticket', p.name, p.subject, String(p.text || '').slice(0, 80));
                 }
                 break;
             case 'ticketStatus':
-                var stk = db.tickets.find(function (t) { return t.id === p.id; });
+                var stk = (doc.tickets || []).find(function (t) { return t.id === p.id; });
                 if (stk) stk.status = p.status;
                 break;
             case 'deleteTicket':
-                db.tickets = db.tickets.filter(function (t) { return t.id !== p.id; });
+                doc.tickets = (doc.tickets || []).filter(function (t) { return t.id !== p.id; });
                 break;
             case 'event':
-                if (!db.events.some(function (e) { return e.id === p.eid; })) pushEvent(db, p.kind, p.user, p.pack, p.text);
+                if (!doc.events || !doc.events.some(function (e) { return e.id === p.eid; })) pushEvent(doc, p.kind, p.user, p.pack, p.text);
                 break;
             default:
                 break;
         }
     }
 
+    function pushEvent(doc, type, user, pack, text) {
+        if (!doc.events) doc.events = [];
+        doc.events.unshift({ id: uid(), type: type, user: user, pack: pack || '', text: text || '', date: new Date().toISOString(), read: false });
+        if (doc.events.length > 400) doc.events.length = 400;
+    }
+
     /* OFFLINE SYNC QUEUE */
-    var QUEUE_KEY = 'pzmc_sync_queue';
     var _flushing = false;
     var _flushTimer = null;
-
     function queueAll() {
         try { return JSON.parse(localStorage.getItem(QUEUE_KEY)) || []; } catch (e) { return []; }
     }
@@ -168,19 +157,26 @@
     }
     function scheduleFlush() {
         if (_flushTimer) return;
-        _flushTimer = setTimeout(function () { _flushTimer = null; flushQueue(); }, 25000);
+        _flushTimer = setTimeout(function () { _flushTimer = null; flushQueue(); }, 15000);
     }
     function flushQueue() {
         var q = queueAll();
         if (!q.length || _flushing) return Promise.resolve(false);
         _flushing = true;
-        return dbRead().then(function (db) {
-            q.forEach(function (op) { try { applyOp(db, op); } catch (e) { } });
-            return dbWrite(db).then(function () {
-                try { localStorage.setItem(QUEUE_KEY, '[]'); } catch (e) { }
-                _flushing = false;
-                return true;
-            });
+        var byBucket = {};
+        q.forEach(function (op) {
+            var t = op.type;
+            var b = (t === 'signup' || t === 'loginEvent') ? 'users' : (t === 'ticket' || t === 'ticketStatus' || t === 'deleteTicket') ? 'tickets' : 'soc';
+            (byBucket[b] = byBucket[b] || []).push(op);
+        });
+        var jobs = [];
+        if (byBucket.users) jobs.push(mutateBucket(USERS_URL, function () { return { users: [] }; }, 'users', function (doc) { byBucket.users.forEach(function (op) { applyOpTo(doc, op); }); }));
+        if (byBucket.tickets) jobs.push(mutateBucket(TICKETS_URL, function () { return { tickets: [] }; }, 'tickets', function (doc) { byBucket.tickets.forEach(function (op) { applyOpTo(doc, op); }); }));
+        if (byBucket.soc) jobs.push(mutateBucket(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments', function (doc) { byBucket.soc.forEach(function (op) { applyOpTo(doc, op); }); }));
+        return Promise.all(jobs).then(function () {
+            try { localStorage.setItem(QUEUE_KEY, '[]'); } catch (e) { }
+            _flushing = false;
+            return true;
         }).catch(function () {
             _flushing = false;
             scheduleFlush();
@@ -188,57 +184,112 @@
         });
     }
 
-    function pushEvent(db, type, user, pack, text) {
-        db.events.unshift({ id: uid(), type: type, user: user, pack: pack || '', text: text || '', date: new Date().toISOString(), read: false });
-        if (db.events.length > 400) db.events.length = 400;
-    }
-
     /* PUBLIC API */
     function PZDBSignup(name, email, pass) {
-        return dbRead().then(function (db) {
-            var exists = db.users.some(function (u) { return (u.email || '').toLowerCase() === email.toLowerCase(); });
-            if (exists) return { ok: false, reason: 'exists' };
-            var payload = { name: name, email: email, pass: pass, date: new Date().toISOString() };
-            return mutate({ type: 'signup', payload: payload }).then(function () { return { ok: true }; });
+        return mutateBucket(USERS_URL, function () { return { users: [] }; }, 'users', function (doc) {
+            var exists = doc.users.some(function (u) { return (u.email || '').toLowerCase() === email.toLowerCase(); });
+            if (exists) return { exists: true };
+            applyOpTo(doc, { type: 'signup', payload: { name: name, email: email, pass: pass, date: new Date().toISOString() } });
+            return { exists: false };
+        }).then(function (out) {
+            return out && out.exists ? { ok: false, reason: 'exists' } : { ok: true };
         });
     }
 
     function PZDBLogin(email, pass) {
-        return dbRead().then(function (db) {
-            var u = db.users.filter(function (x) { return (x.email || '').toLowerCase() === email.toLowerCase(); })[0];
+        return bucketRead(USERS_URL, function () { return { users: [] }; }, 'users').then(function (doc) {
+            var u = doc.users.filter(function (x) { return (x.email || '').toLowerCase() === email.toLowerCase(); })[0];
             if (!u) return { ok: false, reason: 'notfound' };
             if (String(u.pass) !== String(pass)) return { ok: false, reason: 'wrongpass' };
-            mutate({ type: 'loginEvent', payload: { eid: uid(), name: u.name } });
+            mutateBucket(USERS_URL, function () { return { users: [] }; }, 'users', function (d) {
+                applyOpTo(d, { type: 'event', payload: { eid: uid(), kind: 'login', user: u.name, pack: '', text: '' } });
+            });
             return { ok: true, user: { name: u.name, email: u.email } };
         });
     }
 
     function PZDBAddComment(pack, userName, text) {
         var payload = { id: uid(), pack: pack, user: userName, text: text, date: new Date().toISOString() };
-        return mutate({ type: 'comment', payload: payload }).then(function () { return payload; });
+        return mutateBucket(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments', function (doc) {
+            applyOpTo(doc, { type: 'comment', payload: payload });
+        }).then(function () { return payload; });
     }
 
     function PZDBAddFavorite(pack, userName) {
         var payload = { pack: pack, user: userName, date: new Date().toISOString() };
-        return mutate({ type: 'favorite', payload: payload }).then(function () { return true; });
+        return mutateBucket(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments', function (doc) {
+            applyOpTo(doc, { type: 'favorite', payload: payload });
+        }).then(function () { return true; });
     }
 
     function PZDBDeleteComment(id) {
-        return mutate({ type: 'deleteComment', payload: { id: id } }).then(function () { return true; });
+        return mutateBucket(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments', function (doc) {
+            applyOpTo(doc, { type: 'deleteComment', payload: { id: id } });
+        }).then(function () { return true; });
     }
 
-    /* SUPPORT TICKETS (v4) */
+    /* SUPPORT TICKETS — fresh read + merge + one write (two small round-trips) */
     function PZDBAddTicket(name, contact, subject, text) {
         var payload = {
             id: uid(),
             name: name,
+            email: '',
             contact: contact,
             subject: subject,
             text: text,
             status: 'open',
             date: new Date().toISOString()
         };
-        return mutate({ type: 'ticket', payload: payload }).then(function () { return payload; });
+        try {
+            var u = JSON.parse(localStorage.getItem('pzmc_current_user'));
+            if (u && u.email) payload.email = u.email;
+        } catch (e) { }
+        return mutateBucket(TICKETS_URL, function () { return { tickets: [] }; }, 'tickets', function (doc) {
+            applyOpTo(doc, { type: 'ticket', payload: payload });
+        }).then(function () { return payload; });
+    }
+
+    /* LEGACY-COMPAT: admin panel reads/writes through these */
+    function dbRead() {
+        return Promise.all([
+            bucketRead(USERS_URL, function () { return { users: [] }; }, 'users'),
+            bucketRead(TICKETS_URL, function () { return { tickets: [] }; }, 'tickets'),
+            bucketRead(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments')
+        ]).then(function (r) {
+            return {
+                users: r[0].users,
+                tickets: r[1].tickets,
+                comments: r[2].comments,
+                favorites: r[2].favorites || [],
+                events: r[2].events || [],
+                meta: r[2].meta || { v: 5 }
+            };
+        });
+    }
+
+    function mutate(op) {
+        if (typeof op === 'function') {
+            /* legacy closure form — used by the admin panel; operates on the social bucket */
+            return mutateBucket(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments', function (doc) {
+                if (!Array.isArray(doc.favorites)) doc.favorites = [];
+                if (!Array.isArray(doc.events)) doc.events = [];
+                var pseudo = { users: [], tickets: [], comments: doc.comments, favorites: doc.favorites, events: doc.events, meta: doc.meta };
+                var out = op(pseudo);
+                if (out === pseudo) return null;
+                return out;
+            });
+        }
+        if (op && op.type) {
+            var t = op.type;
+            if (t === 'signup' || t === 'loginEvent') {
+                return mutateBucket(USERS_URL, function () { return { users: [] }; }, 'users', function (doc) { applyOpTo(doc, op); });
+            }
+            if (t === 'ticket' || t === 'ticketStatus' || t === 'deleteTicket') {
+                return mutateBucket(TICKETS_URL, function () { return { tickets: [] }; }, 'tickets', function (doc) { applyOpTo(doc, op); });
+            }
+            return mutateBucket(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments', function (doc) { applyOpTo(doc, op); });
+        }
+        return dbRead();
     }
 
     /* UI: TOAST */
@@ -341,9 +392,9 @@
         document.getElementById('commentInput').value = '';
         document.getElementById('commentModal').classList.add('open');
         document.getElementById('commentsList').innerHTML = '<div class="no-comments"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-hourglass"></use></svg> ' + (fa ? 'در حال بارگذاری نظرات...' : 'Loading comments...') + '</div>';
-        dbRead().then(function (db) {
+        bucketRead(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments').then(function (doc) {
             if (currentCommentPack !== packName) return;
-            renderCommentsList(packName, db.comments.filter(function (c) { return c.pack === packName; }));
+            renderCommentsList(packName, doc.comments.filter(function (c) { return c.pack === packName; }));
         });
         if (document.getElementById('commentInput')) document.getElementById('commentInput').focus();
     }
@@ -363,7 +414,7 @@
         var user = null;
         try { user = JSON.parse(localStorage.getItem('pzmc_current_user')); } catch (e) { }
         if (!user) {
-            showToast(fa ? 'لطفاً ابتدا وارد حساب خود شوید!' : 'Please login first!', 'error');
+            showToast(fa ? 'برای ثبت نظر اول وارد حسابت شو یا ثبت‌نام کن!' : 'Please login first!', 'error');
             setTimeout(function () { window.location.href = 'login.html'; }, 1400);
             return;
         }
@@ -373,8 +424,8 @@
         PZDBAddComment(currentCommentPack, userName, text).then(function () {
             if (btn) btn.disabled = false;
             input.value = '';
-            dbRead().then(function (db) {
-                renderCommentsList(currentCommentPack, db.comments.filter(function (c) { return c.pack === currentCommentPack; }));
+            bucketRead(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments').then(function (doc) {
+                renderCommentsList(currentCommentPack, doc.comments.filter(function (c) { return c.pack === currentCommentPack; }));
             });
             showToast(fa ? 'نظر شما ثبت شد!' : 'Your comment was added!', 'success');
         }).catch(function () {
@@ -391,7 +442,7 @@
     function savePack(packName, btn) {
         var fa = PZLang() === 'fa';
         if (!checkUser()) {
-            showToast(fa ? 'لطفاً ابتدا وارد حساب خود شوید!' : 'Please login first!', 'error');
+            showToast(fa ? 'برای ذخیره پک اول وارد حسابت شو یا ثبت‌نام کن!' : 'Please login first!', 'error');
             setTimeout(function () { window.location.href = 'login.html'; }, 1400);
             return;
         }
@@ -418,7 +469,6 @@
         if (b) { b.innerHTML = fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> ذخیره شد' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> Saved'; b.disabled = true; }
     }
 
-    /* restore saved-state on load */
     function restoreSavedButtons() {
         var user = null;
         try { user = JSON.parse(localStorage.getItem('pzmc_current_user')); } catch (e) { }
@@ -494,6 +544,7 @@
     window.PZDB = {
         read: dbRead,
         mutate: mutate,
+        urls: { users: USERS_URL, tickets: TICKETS_URL, soc: SOC_URL },
         signup: PZDBSignup,
         login: PZDBLogin,
         addComment: PZDBAddComment,
@@ -511,30 +562,25 @@
     window.savePack = savePack;
     window.checkUser = checkUser;
     window.escapeHtml = esc;
-    /* legacy helpers kept compatible */
     window.getComments = function (packName) {
         var all = {};
         try { all = JSON.parse(localStorage.getItem('pzmc_comments')) || {}; } catch (e) { }
         return all[packName] || [];
     };
-    window.saveComments = function () { /* cloud handles storage now */ };
+    window.saveComments = function () { };
 
     function boot() {
         ensureButtonsCss();
         ensureModal();
         restoreSavedButtons();
-        /* v4: sync any actions queued while the cloud was unreachable */
-        flushQueue();
-        setInterval(flushQueue, 120000);
-        dbRead().then(function (db) {
-            /* mirror cloud comments into legacy localStorage so old UI bits still show counts */
-            var grouped = {};
-            db.comments.forEach(function (c) {
-                if (!grouped[c.pack]) grouped[c.pack] = [];
-                grouped[c.pack].push(c);
-            });
-            try { localStorage.setItem('pzmc_comments', JSON.stringify(grouped)); } catch (e) { }
-        });
+        /* some legacy pages redeclare these globals inline — win back the cloud versions */
+        window.openCommentModal = openCommentModal;
+        window.closeCommentModal = closeCommentModal;
+        window.sendComment = sendComment;
+        window.getComments = function () { return []; };
+        window.saveComments = function () { };
+        /* only hit the network when ops are waiting in the queue */
+        if (queueAll().length) flushQueue();
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Support | PackZone MC</title>
-<meta name="description" content="PackZone MC support — online tickets, Rubika bot, problem reports and FAQ">
+<meta name="description" content="PackZone MC support — online tickets, problem reports and FAQ">
 
 
 <link rel="stylesheet" href="../pzmc-global.css?v=9">
@@ -15,6 +15,18 @@ body { font-family: 'Vazirmatn', sans-serif; min-height: 100vh; padding: 0 16px 
 @keyframes pzUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
 .sec-title { font-family: 'Lalezar', 'Vazirmatn', sans-serif; font-weight: 400; color: #fff; font-size: 1.65rem; margin: 0 0 18px; display: flex; align-items: center; gap: 12px; }
 .sec-title .s-ico { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; font-size: 1.25rem; background: linear-gradient(135deg, rgba(56,189,248,.15), rgba(56,189,248,.04)); border: 1px solid rgba(56,189,248,.26); flex-shrink: 0; }
+.pz-t-locked { text-align: center; padding: 34px 20px 30px; border-radius: 18px; border: 1px dashed rgba(56,189,248,.35); background: rgba(56,189,248,.05); }
+.pz-t-locked .lk-ico { width: 54px; height: 54px; margin: 0 auto 12px; border-radius: 16px; display: grid; place-items: center; background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.3); }
+.pz-t-locked .lk-ico .pzico { width: 26px; height: 26px; color: #7dd3fc; }
+.pz-t-locked h3 { color: #fff; font-size: 1.1rem; margin: 0 0 6px; }
+.pz-t-locked p { color: #8b98b4; font-size: .9rem; margin: 0 0 16px; }
+.pz-t-locked .lk-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.pz-t-locked .lk-btn { display: inline-flex; align-items: center; gap: 7px; padding: 10px 22px; border-radius: 14px; font-weight: 800; font-size: .9rem; text-decoration: none; transition: .25s; }
+.pz-t-locked .lk-btn .pzico { width: 16px; height: 16px; }
+.pz-t-locked .lk-login { background: rgba(56,189,248,.14); border: 1px solid rgba(56,189,248,.4); color: #7dd3fc; }
+.pz-t-locked .lk-login:hover { background: rgba(56,189,248,.24); }
+.pz-t-locked .lk-signup { background: linear-gradient(135deg, #38bdf8, #0ea5e9); border: none; color: #fff; }
+.pz-t-locked .lk-signup:hover { filter: brightness(1.12); }
 </style>
 <link rel="stylesheet" href="/pzmc-v3.css?v=31">
     <link rel="stylesheet" href="/pzmc-v5.css?v=7">
@@ -44,17 +56,10 @@ body { font-family: 'Vazirmatn', sans-serif; min-height: 100vh; padding: 0 16px 
     <section class="pz-hero-v4">
         <div class="pz-crumb"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-buoy"></use></svg> Support</div>
         <h1>We are <em>always</em> here for you</h1>
-        <p class="pz-lead">A bug, a question, a suggestion or just a simple hello — send it through whichever way you like: an online ticket, the Rubika bot, or a direct message. We usually reply fast.</p>
+        <p class="pz-lead">A bug, a question, a suggestion or just a simple hello — send an online ticket or use the links below. We usually reply fast.</p>
     </section>
 
     <section class="pz-channel-grid">
-        <a class="pz-channel" style="--ac:#10b981;" href="https://rubika.ir/amirPZMC_Bot" target="_blank" rel="noopener">
-            <div class="ch-ico"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bot"></use></svg></div>
-            <h3>Official Rubika bot</h3>
-            <p>The fastest route; automation, new-pack announcements and answers to the most common questions.</p>
-            <span class="ch-url">rubika.ir/amirPZMC_Bot</span>
-            <span class="ch-go">Start chatting <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-arrow"></use></svg></span>
-        </a>
         <a class="pz-channel" style="--ac:#fbbf24;" href="https://rubika.ir/Amirmohammadpanahi14" target="_blank" rel="noopener">
             <div class="ch-ico"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-flag"></use></svg></div>
             <h3>Report a problem</h3>
@@ -64,8 +69,8 @@ body { font-family: 'Vazirmatn', sans-serif; min-height: 100vh; padding: 0 16px 
         </a>
         <a class="pz-channel" style="--ac:#ff7043;" href="https://www.aparat.com/PackZoneMC" target="_blank" rel="noopener">
             <div class="ch-ico"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-aparat"></use></svg></div>
-            <h3>Tutorials on Aparat</h3>
-            <p>Step-by-step videos on installing packs, using the tools and Bedrock tricks; watch first — your answer may already be there.</p>
+            <h3>Pack tests on Aparat</h3>
+            <p>Resource-pack test videos; see what each pack looks like in-game and how it runs on your device before downloading.</p>
             <span class="ch-url">aparat.com/PackZoneMC</span>
             <span class="ch-go">Visit channel <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-arrow"></use></svg></span>
         </a>
@@ -81,28 +86,21 @@ body { font-family: 'Vazirmatn', sans-serif; min-height: 100vh; padding: 0 16px 
     <h2 class="sec-title"><span class="s-ico"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-ticket"></use></svg></span>Open a support ticket</h2>
 
     <section class="pz-ticket" style="margin-bottom: 40px;">
-        <p class="t-sub">Fill in the form below; your ticket goes straight to our admin panel and enters the review queue. If you want an answer, double-check your contact info (Rubika ID or email).</p>
-        <form id="ticketForm" autocomplete="off">
+        <p class="t-sub">Tickets are for registered users only; write your name and subject and send — it goes straight to our admin panel and enters the review queue.</p>
+        <div id="ticketLocked" class="pz-t-locked" hidden>
+            <div class="lk-ico"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-lock"></use></svg></div>
+            <h3>Members only</h3>
+            <p>Log in to your account or sign up for free first — it takes less than a minute.</p>
+            <div class="lk-btns">
+                <a class="lk-btn lk-login" href="login.html"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-lock"></use></svg> Log in</a>
+                <a class="lk-btn lk-signup" href="signup.html"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user-plus"></use></svg> Sign up free</a>
+            </div>
+        </div>
+        <form id="ticketForm" autocomplete="off" hidden>
             <div class="pz-t-grid">
                 <div class="pz-field">
-                    <label for="tName">Name or username *</label>
+                    <label for="tName">Your name *</label>
                     <input type="text" id="tName" maxlength="60" placeholder="e.g. Steve_MC" required>
-                </div>
-                <div class="pz-field">
-                    <label for="tContact">Contact (Rubika ID or email) *</label>
-                    <input type="text" id="tContact" maxlength="120" placeholder="Rubika ID or email" required>
-                </div>
-                <div class="pz-field">
-                    <label for="tCat">Category *</label>
-                    <select id="tCat" required>
-                        <option value="">Choose a category…</option>
-                        <option value="bug"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> Bug / broken link</option>
-                        <option value="download"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-dl"></use></svg> Pack download issue</option>
-                        <option value="account"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-lock"></use></svg> Account problem</option>
-                        <option value="suggest"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> Suggestion or idea</option>
-                        <option value="copyright"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-scale"></use></svg> Copyright matter</option>
-                        <option value="other"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> Something else</option>
-                    </select>
                 </div>
                 <div class="pz-field">
                     <label for="tSubj">Subject *</label>
@@ -110,11 +108,15 @@ body { font-family: 'Vazirmatn', sans-serif; min-height: 100vh; padding: 0 16px 
                 </div>
                 <div class="pz-field pz-t-full">
                     <label for="tText">Description *</label>
-                    <textarea id="tText" maxlength="2000" placeholder="The more detail, the faster the fix; e.g. game version, phone or PC, pack name and…"></textarea>
+                    <textarea id="tText" maxlength="2000" placeholder="The more detail, the faster the fix; e.g. game version, phone or PC, pack name and…" required></textarea>
+                </div>
+                <div class="pz-field pz-t-full">
+                    <label for="tContact">Contact for the reply (email or ID — optional)</label>
+                    <input type="text" id="tContact" maxlength="120" placeholder="Rubika ID or email">
                 </div>
             </div>
             <button type="submit" class="pz-t-submit" id="tSubmit"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-send"></use></svg> Send ticket to the PackZone team</button>
-            <p class="pz-t-alt">By submitting, you also accept the <a href="rules.html">site rules</a>. If it is urgent, the Rubika bot answers faster: <a href="https://rubika.ir/amirPZMC_Bot" target="_blank" rel="noopener">rubika.ir/amirPZMC_Bot</a></p>
+            <p class="pz-t-alt">By submitting, you also accept the <a href="rules.html">site rules</a>.</p>
         </form>
     </section>
 
@@ -143,11 +145,11 @@ body { font-family: 'Vazirmatn', sans-serif; min-height: 100vh; padding: 0 16px 
         </details>
         <details>
             <summary><span class="q-ico"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg></span>Will you publish my pack?<span class="q-caret"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chev-d"></use></svg></span></summary>
-            <div class="a-body">If you have an original Java or Bedrock pack, send it to us via the <b>Report link</b> or the Rubika bot; after a quality review and the creator's permission, we may publish it on the site under your name. Copies of other people's work are never published.</div>
+            <div class="a-body">If you have an original Java or Bedrock pack, send it to us via the <b>Report link</b> in the footer or the support page; after a quality review and the creator's permission, we may publish it on the site under your name. Copies of other people's work are never published.</div>
         </details>
         <details>
             <summary><span class="q-ico"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-clock"></use></svg></span>How long does a ticket take?<span class="q-caret"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chev-d"></use></svg></span></summary>
-            <div class="a-body">Tickets are usually reviewed within <b>24 hours</b>; bug and copyright reports have priority. If it is urgent, ping us on the Rubika bot after submitting so we can pick it up faster.</div>
+            <div class="a-body">Tickets are usually reviewed within <b>24 hours</b>; bug and copyright reports have priority. If your ticket is urgent, just say so in the subject and we will pick it up first.</div>
         </details>
     </section>
 
@@ -159,42 +161,48 @@ body { font-family: 'Vazirmatn', sans-serif; min-height: 100vh; padding: 0 16px 
 (function () {
     var fa = PZLang() === 'fa';
     var form = document.getElementById('ticketForm');
-    if (!form) return;
+    var locked = document.getElementById('ticketLocked');
+    if (!form || !locked) return;
+
+    var user = null;
+    try { user = JSON.parse(localStorage.getItem('pzmc_current_user')); } catch (e) { }
+    if (user && (user.name || user.email)) {
+        form.hidden = false;
+        var n = document.getElementById('tName');
+        if (n && user.name) n.value = user.name;
+        var c = document.getElementById('tContact');
+        if (c && user.email) c.value = user.email;
+    } else {
+        locked.hidden = false;
+        return;
+    }
 
     form.addEventListener('submit', function (e) {
         e.preventDefault();
         var name = (document.getElementById('tName').value || '').trim();
         var contact = (document.getElementById('tContact').value || '').trim();
-        var cat = document.getElementById('tCat').value;
         var subj = (document.getElementById('tSubj').value || '').trim();
         var text = (document.getElementById('tText').value || '').trim();
         var btn = document.getElementById('tSubmit');
 
-        if (!name || !contact || !cat || !subj || !text) {
-            showToast(fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> لطفاً همه‌ی فیلدهای ستاره‌دار را کامل کن' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> Please fill all required fields', 'error');
+        if (!name || !subj || !text) {
+            showToast(fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> لطفاً اسم، موضوع و توضیحات را کامل کن' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg> Please fill name, subject and message', 'error');
             return;
         }
         if (typeof PZDB === 'undefined' || !PZDB.addTicket) {
-            showToast(fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> سرویس تیکت موقتاً در دسترس نیست؛ از ربات روبیکا استفاده کن' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Ticket service unavailable, try the Rubika bot', 'error');
+            showToast(fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> سرویس تیکت موقتاً در دسترس نیست؛ بعداً دوباره امتحان کن' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Ticket service unavailable, try again later', 'error');
             return;
         }
 
         btn.disabled = true;
-        var catLabel = fa ? {
-            bug: 'گزارش باگ', download: 'دانلود پک', account: 'حساب کاربری',
-            suggest: 'پیشنهاد', copyright: 'کپی‌رایت', other: 'سایر'
-        }[cat] || cat : {
-            bug: 'Bug report', download: 'Download', account: 'Account',
-            suggest: 'Suggestion', copyright: 'Copyright', other: 'Other'
-        }[cat] || cat;
-        var fullSubject = '[' + catLabel + '] ' + subj;
-
-        PZDB.addTicket(name, contact, fullSubject, text).then(function () {
+        PZDB.addTicket(name, contact, subj, text).then(function () {
             showToast(fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> تیکتت ثبت شد! تا ۲۴ ساعت جواب می‌گیری <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg>' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> Ticket submitted! We reply within 24h <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg>', 'success');
             form.reset();
+            if (user.name) document.getElementById('tName').value = user.name;
+            if (user.email) document.getElementById('tContact').value = user.email;
             btn.disabled = false;
         }).catch(function () {
-            showToast(fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> خطا در ارسال؛ لطفاً دوباره تلاش کن یا از ربات روبیکا استفاده کن' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Submission failed, please retry or use the Rubika bot', 'error');
+            showToast(fa ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> خطا در ارسال؛ لطفاً دوباره تلاش کن' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Submission failed, please retry', 'error');
             btn.disabled = false;
         });
     });

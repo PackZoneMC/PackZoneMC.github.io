@@ -162,7 +162,6 @@ function PZLinks() {
     return {
         rubika: 'https://rubika.ir/PackZoneMC',
         aparat: 'https://www.aparat.com/PackZoneMC',
-        bot: 'https://rubika.ir/amirPZMC_Bot',
         report: 'https://rubika.ir/Amirmohammadpanahi14'
     };
 }
@@ -301,7 +300,6 @@ function renderPZNav() {
         '<div class="pz-m-social">' +
         '<a href="' + L.rubika + '" target="_blank" rel="noopener"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-send"></use></svg> ' + (fa ? 'روبیکا' : 'Rubika') + '</a>' +
         '<a href="' + L.aparat + '" target="_blank" rel="noopener"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-aparat"></use></svg> ' + (fa ? 'آپارات' : 'Aparat') + '</a>' +
-        '<a href="' + L.bot + '" target="_blank" rel="noopener"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bot"></use></svg> ' + (fa ? 'ربات' : 'Bot') + '</a>' +
         '<a href="' + L.report + '" target="_blank" rel="noopener"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-flag"></use></svg> ' + (fa ? 'گزارش' : 'Report') + '</a>' +
         '</div>' +
         '<div class="pz-m-note">© PackZone MC <svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg></div>';
@@ -396,7 +394,6 @@ function renderPZFooter() {
     const socIcon = {
         rubika: '<svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="1.7"/><path d="M9 17V7h4.2a2.9 2.9 0 0 1 0 5.8H9m4.6 0L16.5 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         aparat: '<svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="1.7"/><path d="M10 8.6v6.8l5.6-3.4L10 8.6z" fill="currentColor"/></svg>',
-        bot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="13.5" r="1" fill="currentColor" stroke="none"/></svg>',
         report: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg>'
     };
 
@@ -419,7 +416,6 @@ function renderPZFooter() {
         '<div class="pz-f-social">' +
         '<a class="pz-f-soc" href="' + L.rubika + '" target="_blank" rel="noopener">' + socIcon.rubika + '<span>' + (fa ? 'روبیکا' : 'Rubika') + '</span></a>' +
         '<a class="pz-f-soc pz-f-soc--aparat" href="' + L.aparat + '" target="_blank" rel="noopener">' + socIcon.aparat + '<span>' + (fa ? 'آپارات' : 'Aparat') + '</span></a>' +
-        '<a class="pz-f-soc pz-f-soc--bot" href="' + L.bot + '" target="_blank" rel="noopener">' + socIcon.bot + '<span>' + (fa ? 'ربات روبیکا' : 'Rubika Bot') + '</span></a>' +
         '<a class="pz-f-soc pz-f-soc--report" href="' + L.report + '" target="_blank" rel="noopener">' + socIcon.report + '<span>' + (fa ? 'گزارش مشکل' : 'Report') + '</span></a>' +
         '</div>' +
         '</div>' +
@@ -450,7 +446,6 @@ function renderPZFooter() {
         '<div class="pz-f-mini">' +
         '<a href="' + L.rubika + '" target="_blank" rel="noopener" title="Rubika"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-send"></use></svg></a>' +
         '<a href="' + L.aparat + '" target="_blank" rel="noopener" title="Aparat"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-aparat"></use></svg></a>' +
-        '<a href="' + L.bot + '" target="_blank" rel="noopener" title="Rubika Bot"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bot"></use></svg></a>' +
         '<a href="' + L.report + '" target="_blank" rel="noopener" title="Report"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-flag"></use></svg></a>' +
         '<a href="' + c.rules.href + '" title="' + (fa ? 'قوانین' : 'Rules') + '"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-scale"></use></svg></a>' +
         '</div>' +

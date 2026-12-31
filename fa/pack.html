@@ -88,6 +88,15 @@ html{overflow-x:clip}
   letter-spacing:.4px;background:rgba(3,7,16,.55);pointer-events:none}
 .pd-skyui{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .pd-skysets{display:flex;gap:8px;flex-wrap:wrap}
+
+.pd-mcbox{position:relative;z-index:1;margin:0 0 16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(4,10,24,.55);padding:14px 16px 12px;overflow:hidden}
+.pd-mcbox .mc-row{direction:ltr;text-align:left;font-size:1.02rem;line-height:1.55;letter-spacing:.2px;
+  text-shadow:2px 2px 0 rgba(0,0,0,.6);word-break:break-word;white-space:pre-wrap}
+.pd-mcbox .mc-row+.mc-row{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.09)}
+.pd-mcbox .mc-cap{display:flex;align-items:center;gap:6px;margin-top:10px;color:rgba(255,255,255,.45);font-size:.72rem}
+.pd-mcbox .mc-cap .pzico{width:13px;height:13px}
+.pd-mcbox .mc-lab{display:inline-block;margin-inline-end:8px;color:rgba(255,255,255,.4);font-size:.72rem;text-shadow:none;vertical-align:middle}
 </style>
 <link rel="stylesheet" href="/pzmc-v9.css?v=1">
 </head>
@@ -100,6 +109,7 @@ html{overflow-x:clip}
       <span class="pd-badge"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> صفحه‌ی اختصاصی پک</span>
       <h1 class="pd-name" id="pdName">…</h1>
       <p class="pd-desc" id="pdDesc"></p>
+      <div class="pd-mcbox" id="pdMcBox" hidden></div>
       <ul class="pd-meta" id="pdMeta"></ul>
       <div class="pd-actions">
         <a class="pzx-dl pd-dl" id="pdDl" href="#"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-dl"></use></svg> دانلود مستقیم</a>
@@ -138,7 +148,7 @@ html{overflow-x:clip}
 <button class="pzx-top" id="pzxTop" aria-label="بازگشت به بالا"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-top"></use></svg></button>
 <script src="../global.js"></script>
 <script src="../pz-api.js"></script>
-<script src="/packs-data.js?v=3"></script>
+<script src="/packs-data.js?v=4"></script>
 <script>(function(){
   var L = {
   lang: 'fa',
@@ -164,6 +174,54 @@ html{overflow-x:clip}
   $('pdSec').href = L.seclink[p.sec] || 'index.html';
   $('pdName').textContent = p.name;
   $('pdDesc').textContent = p.dfa || '';
+(function mcBox(){
+  var box=document.getElementById('pdMcBox'); if(!box) return;
+  var mcname=String(p.mcname||''), mcdesc=String(p.mcdesc||'');
+  var generic=/ported\s*(with|by)|texturepack\.?be/i;
+  var hasName=mcname.trim().length>0 && (mcname.indexOf('\u00a7')>-1 || hasDesc);
+  var hasDesc=mcdesc.trim().length>0 && !generic.test(mcdesc) && mcdesc.trim().length>2;
+  if(!hasName && !hasDesc) return;
+  var C={'0':'#000001','1':'#0000bf','2':'#00bf00','3':'#00bfbf','4':'#bf0000','5':'#bf00bf','6':'#bfbf00','7':'#bfbfbf','8':'#3f3f3f','9':'#4040ff','a':'#40ff40','b':'#40ffff','c':'#ff4040','d':'#ff40ff','e':'#ffff40','f':'#ffffff'};
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+  function render(raw){
+    var out='',st={c:'#ffffff',b:false,i:false,u:false,s:false},run='';
+    function flush(){
+      if(!run) return;
+      var css='color:'+st.c;
+      if(st.b)css+=';font-weight:800';
+      if(st.i)css+=';font-style:italic';
+      if(st.u)css+=';text-decoration:underline';
+      if(st.s)css+=';text-decoration:line-through';
+      if(st.u&&st.s)css='color:'+st.c+';text-decoration:underline line-through';
+      out+='<span style="'+css+'">'+esc(run)+'</span>';
+      run='';
+    }
+    for(var i=0;i<raw.length;i++){
+      var ch=raw[i];
+      if(ch==='\u00a7' && i+1<raw.length){
+        var code=raw[++i].toLowerCase();
+        flush();
+        if(C[code]) st={c:C[code],b:false,i:false,u:false,s:false};
+        else if(code==='l') st.b=true;
+        else if(code==='o') st.i=true;
+        else if(code==='n') st.u=true;
+        else if(code==='m') st.s=true;
+        else if(code==='r') st={c:'#ffffff',b:false,i:false,u:false,s:false};
+        continue;
+      }
+      run+=ch;
+    }
+    flush();
+    return out;
+  }
+  var html='';
+  if(hasName) html+='<div class="mc-row"><span class="mc-lab">اسم اصلی پک در مانیفست:</span>'+render(mcname)+'</div>';
+  if(hasDesc) html+='<div class="mc-row"><span class="mc-lab">توضیحات اصلی پک در مانیفست:</span>'+render(mcdesc)+'</div>';
+  html+='<span class="mc-cap"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-palette"></use></svg> همین رنگ‌ها را دقیقاً خودِ پک توی مانیفست نوشته</span>';
+  box.innerHTML=html;
+  box.hidden=false;
+})();
+
   $('pdRes').textContent = p.res || '';
   $('pdCover').src = p.cover || '';
   $('pdCover').alt = p.name;
