@@ -189,7 +189,7 @@ function PZNavConfig() {
                 { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg>', label: fa ? 'پک‌های من' : 'My Packs', desc: fa ? 'پک‌های اختصاصی خود PackZone' : 'Original PackZone builds', href: 'my-packs.html', key: 'my-packs' },
                 { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-pad"></use></svg>', label: fa ? 'کالکشن میستی' : 'MysMce Collection', desc: fa ? 'پک‌های معروف پورت‌شده برای بدراک' : 'Famous packs ported to Bedrock', href: 'mysmce.html', key: 'mysmce' },
                 { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-fire"></use></svg>', label: fa ? 'کالکشن دیویر' : 'Dewier Collection', desc: fa ? 'پک‌های حرفه‌ای dewier برای بدراک' : 'Pro dewier packs for Bedrock', href: 'dewier.html', key: 'dewier' },
-                { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-cube"></use></svg>', label: fa ? 'پک‌های بدراک' : 'MCBE Packs', desc: fa ? 'دانلود پک‌های منبع بدراک' : 'Bedrock resource pack library', href: 'bedrock.html', key: 'bedrock' },
+                { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-cube"></use></svg>', label: fa ? 'پک‌های بدراک' : 'MCBE Packs', desc: fa ? 'دانلود پک‌های بدراک' : 'Bedrock resource pack library', href: 'bedrock.html', key: 'bedrock' },
                 { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-java"></use></svg>', label: fa ? 'پک‌های جاوا' : 'Java Packs', desc: fa ? 'مرور و دانلود پک‌های جاوا' : 'Browse & download Java packs', href: 'java.html', key: 'java' }
             ]
         },

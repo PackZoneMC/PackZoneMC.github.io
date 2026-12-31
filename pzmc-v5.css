@@ -42,23 +42,6 @@
 .pzx-cchip.is-on{border-color:#22d3ee;background:rgba(34,211,238,.14);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
 .pzx-cchip.is-on i{outline:2px solid rgba(255,255,255,.85);outline-offset:1px}
 
-/* 4) item preview strips */
-.pzx-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:7px;
-  margin:2px 0 12px;padding:9px;border-radius:14px;
-  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.pzx-items img{width:100%;aspect-ratio:1/1;object-fit:contain;padding:6px;border-radius:9px;
-  background:
-    linear-gradient(45deg,rgba(255,255,255,.045) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.045) 75%) 0 0/14px 14px,
-    linear-gradient(45deg,rgba(255,255,255,.045) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.045) 75%) 7px 7px/14px 14px,
-    rgba(10,16,32,.55);
-  image-rendering:pixelated;transition:.22s}
-.pzx-items img:hover{transform:scale(1.12);filter:drop-shadow(0 4px 10px rgba(34,211,238,.35))}
-.pzx-card--new .pzx-items{border-color:rgba(245,193,74,.28);background:rgba(245,193,74,.05)}
-.pzx-items-label{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;
-  color:#8b98b4;margin-bottom:4px;grid-column:1/-1}
-.pzx-items-label .pzico{width:13px;height:13px;color:#22d3ee}
-
 /* 5) 3D sky viewer (sky converter) */
 .sky3d-sec{margin:34px 0 10px;padding:26px 24px 30px;border-radius:24px;position:relative;overflow:hidden;
   background:linear-gradient(160deg,rgba(13,22,44,.85),rgba(8,13,28,.9));
