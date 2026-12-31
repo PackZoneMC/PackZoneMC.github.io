@@ -5,11 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PackZone MC | صفحه‌ی پک</title>
     <meta name="description" content="صفحه‌ی اختصاصی هر پک در PackZone MC: آیتم‌های مهم، بلاک‌های مهم و پیش‌نمایش سه‌بعدی اسکای.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+
     <link rel="stylesheet" href="../pzmc-theme.css">
-    <link rel="stylesheet" href="/pzmc-global.css">
+    <link rel="stylesheet" href="/pzmc-global.css?v=9">
     <link rel="stylesheet" href="/pzmc-v3.css?v=31">
     <link rel="stylesheet" href="/pzmc-v5.css?v=9">
     <style>
@@ -54,8 +53,19 @@ html{overflow-x:clip}
 .pd-cell{border-radius:16px;border:1px solid rgba(255,255,255,.09);background:rgba(9,15,32,.5);overflow:hidden;
   transition:.22s;text-align:center}
 .pd-cell:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.45);box-shadow:0 14px 30px rgba(2,6,18,.5)}
-.pd-cell img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.pd-cell img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;
+  background:conic-gradient(#c9d0de 25%,#eaeef6 0 50%,#c9d0de 0 75%,#eaeef6 0) 0 0/13px 13px}
 .pd-cell b{display:block;padding:9px 8px;color:#dbe7fb;font-size:.8rem;font-weight:700}
+.pd-cell.is-3d{cursor:grab}
+.pd-cell.is-3d:active{cursor:grabbing}
+.pd-cell.is-3d .pd-stereo{display:block;aspect-ratio:1/1;perspective:560px;perspective-origin:50% 46%;
+  background:conic-gradient(#c9d0de 25%,#eaeef6 0 50%,#c9d0de 0 75%,#eaeef6 0) 0 0/13px 13px}
+.pd-cell.is-3d .pd-cube{position:relative;display:block;width:56%;aspect-ratio:1/1;margin:16% auto 6%;transform-style:preserve-3d;
+  transform:rotateX(12deg) rotateY(-30deg);animation:pdSwing 8s ease-in-out infinite;will-change:transform}
+.pd-cell.is-3d.dragging .pd-cube{animation:none}
+.pd-cell.is-3d .pd-cube img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  transform:translateZ(calc(var(--i) * 1.6px));background:none;image-rendering:pixelated}
+@keyframes pdSwing{0%,100%{transform:rotateX(12deg) rotateY(-30deg)}50%{transform:rotateX(8deg) rotateY(30deg)}}
 .pd-empty{color:var(--pz-muted,#8b98b4);padding:26px;text-align:center;font-size:.92rem}
 .pd-note{color:var(--pz-muted,#8b98b4);font-size:.8rem;margin-top:12px;text-align:center}
 .pd-error{text-align:center;padding:70px 20px;color:var(--pz-muted,#8b98b4)}
@@ -79,6 +89,7 @@ html{overflow-x:clip}
 .pd-skyui{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .pd-skysets{display:flex;gap:8px;flex-wrap:wrap}
 </style>
+<link rel="stylesheet" href="/pzmc-v9.css?v=1">
 </head>
 <body>
 <div class="pzx-wrap" id="pdWrap">
@@ -127,7 +138,7 @@ html{overflow-x:clip}
 <button class="pzx-top" id="pzxTop" aria-label="بازگشت به بالا"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-top"></use></svg></button>
 <script src="../global.js"></script>
 <script src="../pz-api.js"></script>
-<script src="/packs-data.js?v=2"></script>
+<script src="/packs-data.js?v=3"></script>
 <script>(function(){
   var L = {
   lang: 'fa',
@@ -187,12 +198,34 @@ html{overflow-x:clip}
   if (cp) cp.onclick = function(){ copyLink(p.name, cp); };
 
   function cell(t) {
-    return '<div class="pd-cell"><img loading="lazy" decoding="async" src="' + t.file + '" alt="' + t.en + '"><b>' +
-      (L.lang === 'fa' ? t.fa : t.en) + '</b></div>';
+    var label = '<b>' + (L.lang === 'fa' ? t.fa : t.en) + '</b>';
+    if (t.id === 'shield' || t.id === 'elytra') {
+      var layers = '';
+      for (var i = 0; i < 10; i++) layers += '<img loading="lazy" decoding="async" src="' + t.file + '" alt="" style="--i:' + i + '">';
+      return '<div class="pd-cell is-3d" data-3d><span class="pd-stereo"><span class="pd-cube">' + layers + '</span></span>' + label + '</div>';
+    }
+    return '<div class="pd-cell"><img loading="lazy" decoding="async" src="' + t.file + '" alt="' + t.en + '">' + label + '</div>';
   }
   var it = $('pdItems');
   if (p.items && p.items.length) {
     it.innerHTML = p.items.map(cell).join('');
+    it.addEventListener('pointerdown', function(e) {
+      var c = e.target.closest('.pd-cell.is-3d');
+      if (!c) return;
+      var cube = c.querySelector('.pd-cube');
+      var sx = e.clientX, sy = e.clientY, ry = -30, rx = 12;
+      c.classList.add('dragging');
+      c.setPointerCapture(e.pointerId);
+      function mv(ev) {
+        ry += (ev.clientX - sx) * .6; rx = Math.max(-60, Math.min(60, rx - (ev.clientY - sy) * .4));
+        sx = ev.clientX; sy = ev.clientY;
+        cube.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+      }
+      function up() { c.classList.remove('dragging'); c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up); }
+      c.addEventListener('pointermove', mv);
+      c.addEventListener('pointerup', up);
+      c.addEventListener('pointercancel', up);
+    });
   } else {
     it.innerHTML = '<div class="pd-empty">' + L.noitems + '</div>';
     var t1 = document.querySelector('.pd-tabs [data-tab="items"]');
@@ -219,10 +252,8 @@ html{overflow-x:clip}
   show(def);
 
 var SKYTXT = {
-  fa: {load: 'در حال لود اسکای…', gl: 'مرورگرت WebGL رو پشتیبانی نمی‌کنه.', fail: 'اسکای این پک لود نشد.',
-       flat: 'پانوراما', cube: 'اسکای ۳۶۰°'},
-  en: {load: 'Loading sky…', gl: 'Your browser does not support WebGL.', fail: 'Could not load this pack’s sky.',
-       flat: 'panorama', cube: '360° sky'}
+  fa: {load: 'در حال لود اسکای…', gl: 'مرورگرت WebGL رو پشتیبانی نمی‌کنه.', fail: 'اسکای این پک لود نشد.', cube: 'اسکای ۳۶۰°'},
+  en: {load: 'Loading sky…', gl: 'Your browser does not support WebGL.', fail: 'Could not load this pack’s sky.', cube: '360° sky'}
 }[L.lang];
 
 function skyTab() {
@@ -259,11 +290,9 @@ function skyTab() {
     gl.compileShader(vs);
     var fs = gl.createShader(gl.FRAGMENT_SHADER);
     gl.shaderSource(fs,
-      'precision mediump float;varying vec2 q;uniform float yaw,pitch,asp,pano;uniform sampler2D t0,t1,t2,t3,t4,t5,tp;' +
+      'precision mediump float;varying vec2 q;uniform float yaw,pitch,asp;uniform sampler2D t0,t1,t2,t3,t4,t5;' +
       'void main(){vec3 d=normalize(vec3(q.x*asp,q.y,-1.));float c=cos(pitch),s=sin(pitch);' +
       'd=vec3(d.x,d.y*c-d.z*s,d.y*s+d.z*c);c=cos(yaw);s=sin(yaw);d=vec3(d.x*c-d.z*s,d.y,d.x*s+d.z*c);' +
-      'if(pano>0.5){float lon=atan(d.z,d.x);float lat=asin(clamp(d.y,-1.,1.));' +
-      'gl_FragColor=texture2D(tp,vec2(lon/6.2831853+.5,.5-lat/3.14159265));return;}' +
       'vec3 a2=abs(d);vec2 u;' +
       'if(a2.y>=a2.x&&a2.y>=a2.z){u=d.xz/a2.y;if(d.y>0.)gl_FragColor=texture2D(t4,vec2(u.x+1.,1.-u.y)*.5);' +
       'else gl_FragColor=texture2D(t5,vec2(u.x+1.,u.y+1.)*.5);}' +
@@ -282,16 +311,16 @@ function skyTab() {
     var a = gl.getAttribLocation(prog, 'a');
     gl.enableVertexAttribArray(a);
     gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    ['yaw', 'pitch', 'asp', 'pano'].forEach(function(k) { loc[k] = gl.getUniformLocation(prog, k); });
-    tex = [0, 1, 2, 3, 4, 5, 6].map(function(i) {
+    ['yaw', 'pitch', 'asp'].forEach(function(k) { loc[k] = gl.getUniformLocation(prog, k); });
+    tex = [0, 1, 2, 3, 4, 5].map(function(i) {
       var t = gl.createTexture();
       gl.activeTexture(gl.TEXTURE0 + i);
       gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, i === 6 ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.uniform1i(gl.getUniformLocation(prog, i === 6 ? 'tp' : 't' + i), i);
+      gl.uniform1i(gl.getUniformLocation(prog, 't' + i), i);
       return t;
     });
     return true;
@@ -321,14 +350,8 @@ function skyTab() {
     Promise.all(s.faces.map(img)).then(function(imgs) {
       if (!gl && !init()) return;
       load.hidden = true;
-      if (s.flat) {
-        bind(6, imgs[0]);
-        gl.uniform1f(loc.pano, 1);
-      } else {
-        for (var f = 0; f < 6; f++) bind(f, imgs[f]);
-        gl.uniform1f(loc.pano, 0);
-      }
-      name.textContent = (s.fa || s.label) + ' — ' + (s.flat ? SKYTXT.flat : SKYTXT.cube);
+      for (var f = 0; f < 6; f++) bind(f, imgs[f]);
+      name.textContent = (L.lang === 'fa' ? (s.fa || s.label) : (s.en || s.label)) + ' — ' + SKYTXT.cube;
     }).catch(function() {
       load.hidden = false;
       load.textContent = SKYTXT.fail;

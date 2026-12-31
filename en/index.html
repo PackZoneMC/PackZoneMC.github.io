@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&family=Orbitron:wght@500..900&family=Lalezar&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../pzmc-global.css">
+<link rel="stylesheet" href="../pzmc-global.css?v=9">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -233,6 +233,7 @@ body {
 </style>
 <link rel="stylesheet" href="/pzmc-v3.css?v=31">
     <link rel="stylesheet" href="/pzmc-v5.css?v=9">
+<link rel="stylesheet" href="/pzmc-v9.css?v=1">
 </head>
 <body>
 <div id="pzNavbar"></div>
@@ -256,7 +257,7 @@ body {
 
 <div class="container">
 
-    <section class="hero"><div class="pzx-isle3d" aria-hidden="true"><div class="stage"><div class="pz-isle" id="heroIsle" style="transform:translate3d(-46px,-110px,-140px) scale(1.35)"></div></div><div class="pz-cloud" style="left:-40px;top:40px"></div><div class="pz-cloud" style="right:-30px;bottom:60px;width:110px"></div></div>
+    <section class="hero"><div class="pz9-sky" aria-hidden="true"><div class="pz9-stage"><span class="pz9-shadow"></span><div class="pz9-cube pz9-grass c-main"><i class="f-t"></i><i class="f-n"></i><i class="f-e"></i><i class="f-b"></i></div><div class="pz9-cube pz9-dirt c-b1"><i class="f-t"></i><i class="f-n"></i><i class="f-e"></i></div><div class="pz9-cube pz9-dirt c-b2"><i class="f-t"></i><i class="f-n"></i><i class="f-e"></i></div><div class="pz9-cube pz9-dirt c-b3"><i class="f-t"></i><i class="f-n"></i><i class="f-e"></i></div><div class="pz9-cube pz9-grass c-f1"><i class="f-t"></i><i class="f-n"></i><i class="f-e"></i></div><div class="pz9-cube pz9-grass c-f2"><i class="f-t"></i><i class="f-n"></i><i class="f-e"></i></div><div class="pz9-cube pz9-leaf c-f3"><i class="f-t"></i><i class="f-n"></i><i class="f-e"></i></div><div class="pz9-cube pz9-log t-log"><i class="f-t"></i><i class="f-n"></i><i class="f-e"></i></div><div class="pz9-cube pz9-leaf t-leaf"><i class="f-t"></i><i class="f-n"></i><i class="f-e"></i></div><span class="pz9-cloud cl1"></span><span class="pz9-cloud cl2"></span></div></div>
         <div class="hero-kicker"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-heart-f"></use></svg> The professional Minecraft packs hub</div>
         <h1>Explore the world of <em>PackZone</em></h1>
         <p>Exclusive resource packs for Java and Bedrock, plus conversion and building tools — all in one place</p>
@@ -381,7 +382,7 @@ function pzIsle(root, s, steveScale){
   root.innerHTML=h.join('');
 }
 
-(function(){ pzIsle(document.getElementById('heroIsle'),8,0.75); })();
+
 </script>
 </body>
 </html>

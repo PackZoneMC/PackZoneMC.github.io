@@ -520,3 +520,22 @@ document.addEventListener('DOMContentLoaded', function() {
         document.body.classList.toggle('pz-paused', document.hidden);
     });
 });
+
+(function () {
+    'use strict';
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+    var sel = '.pzx-card, .card, .pzx-stat, .pd-cell, .section-head, .sec-title';
+    var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+    if (!els.length) return;
+    els.forEach(function (el) { el.classList.add('pz9-rv'); });
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+            if (en.isIntersecting) {
+                en.target.classList.add('pz9-in');
+                io.unobserve(en.target);
+            }
+        });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.03 });
+    els.forEach(function (el) { io.observe(el); });
+})();

@@ -5,10 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>پنل مدیریت | PackZone MC</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../pzmc-theme.css">
-    <link rel="stylesheet" href="/pzmc-global.css">
+    <link rel="stylesheet" href="/pzmc-global.css?v=9">
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -264,9 +262,14 @@
             .panel-header { flex-direction: column; align-items: stretch; }
             .header h1 { font-size: 1.25rem; }
         }
-    </style>
+    .t-st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:800;margin-inline-start:6px}
+.t-st.open{background:rgba(251,191,36,.14);color:#fbbf24;border:1px solid rgba(251,191,36,.4)}
+.t-st.done{background:rgba(16,185,129,.14);color:#10b981;border:1px solid rgba(16,185,129,.4)}
+.item.done{opacity:.55}
+</style>
 <link rel="stylesheet" href="/pzmc-v3.css?v=31">
     <link rel="stylesheet" href="/pzmc-v5.css?v=7">
+<link rel="stylesheet" href="/pzmc-v9.css?v=1">
 </head>
 
 <body>
@@ -288,7 +291,7 @@
     <div class="container">
         <div class="header">
             <h1><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-lock"></use></svg> پنل مدیریت PackZone</h1>
-            <p>اعلان‌ها، نظرات، کاربران و ذخیره‌شده‌ها — همه از کل سایت</p>
+            <p>تیکت‌ها، اعلان‌ها، نظرات، کاربران و ذخیره‌شده‌ها — همه از کل سایت</p>
         </div>
 
         <div class="login-box" id="loginBox">
@@ -305,6 +308,7 @@
                 <div class="stat-card"><div class="number hot" id="statUnread">0</div><div class="label"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg> خوانده‌نشده</div></div>
                 <div class="stat-card"><div class="number" id="statComments">0</div><div class="label"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> نظرات</div></div>
                 <div class="stat-card"><div class="number" id="statUsers">0</div><div class="label"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg> کاربران</div></div>
+                <div class="stat-card"><div class="number hot" id="statTickets">0</div><div class="label"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-buoy"></use></svg> تیکت‌های باز</div></div>
             </div>
 
             <div class="tabs">
@@ -312,6 +316,7 @@
                 <button class="tab-btn" data-tab="comments" onclick="switchTab('comments')"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> نظرات</button>
                 <button class="tab-btn" data-tab="users" onclick="switchTab('users')"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg> کاربران</button>
                 <button class="tab-btn" data-tab="favorites" onclick="switchTab('favorites')"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> ذخیره‌شده‌ها</button>
+                <button class="tab-btn" data-tab="tickets" onclick="switchTab('tickets')"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-buoy"></use></svg> تیکت‌ها <span class="cnt" id="cntTickets" style="display:none">0</span></button>
             </div>
 
             <div class="panel-header">
@@ -335,7 +340,7 @@
 
     <script>
         /* SHA-256 of the admin password — plaintext is NOT stored anywhere */
-        var ADMIN_HASH = '2b69ded4a80566d122ec3656f76c7bbb4a8788ad08abeec1b7309ed0f51af90a';
+        var ADMIN_HASH = '953a2b1b8cc82746c82a89f54821c0e373ac0c47c3d9fd634ffb339d93d7c4c4';
         var _db = null;
         var _tab = 'events';
         var _timer = null;
@@ -348,6 +353,12 @@
             t.classList.add('show');
             clearTimeout(t._timer);
             t._timer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+        }
+
+        function esc(text) {
+            var d = document.createElement('div');
+            d.textContent = (text == null ? '' : String(text));
+            return d.innerHTML;
         }
 
         function sha256hex(str) {
@@ -401,6 +412,13 @@
             document.getElementById('statUnread').textContent = unread;
             document.getElementById('statComments').textContent = _db.comments.length;
             document.getElementById('statUsers').textContent = _db.users.length;
+            var openT = (_db.tickets || []).filter(function (t) { return t.status !== 'done'; }).length;
+            var stT = document.getElementById('statTickets');
+            stT.textContent = openT;
+            stT.classList.toggle('hot', openT > 0);
+            var cntT = document.getElementById('cntTickets');
+            if (openT > 0) { cntT.style.display = 'inline-block'; cntT.textContent = openT; }
+            else cntT.style.display = 'none';
             var cnt = document.getElementById('cntUnread');
             if (unread > 0) { cnt.style.display = 'inline-block'; cnt.textContent = unread; }
             else cnt.style.display = 'none';
@@ -411,7 +429,7 @@
         function switchTab(tab) {
             _tab = tab;
             document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === tab); });
-            var titles = { events: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bell"></use></svg> اعلان‌های زنده', comments: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> همه نظرات', users: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg> کاربران ثبت‌نام‌شده', favorites: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> پک‌های ذخیره‌شده' };
+            var titles = { events: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-bell"></use></svg> اعلان‌های زنده', comments: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-chat"></use></svg> همه نظرات', users: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-user"></use></svg> کاربران ثبت‌نام‌شده', favorites: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-star-f"></use></svg> پک‌های ذخیره‌شده' , tickets: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-buoy"></use></svg> تیکت‌های پشتیبانی' };
             document.getElementById('tabTitle').textContent = titles[tab];
             renderTab();
         }
@@ -472,18 +490,33 @@
                         '<div class="info"><div class="user">' + esc(f.user) + '</div><div class="text"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-box"></use></svg> ' + esc(f.pack) + '</div><div class="time">' + fmtDate(f.date) + '</div></div>' +
                         '<div class="actions"><button class="del-btn" onclick="delFav(' + idx + ')" title="حذف"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg></button></div></div>';
                 });
+            } else if (_tab === 'tickets') {
+                if (!_db.tickets.length) { box.innerHTML = '<div class="empty-state"><span class="icon"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-buoy"></use></svg></span><p>هنوز تیکتی ثبت نشده</p></div>'; return; }
+                _db.tickets.slice().reverse().forEach(function (t) {
+                    var open = t.status !== 'done';
+                    html += '<div class="item' + (open ? '' : ' done') + '">' +
+                        '<div class="evt-ico"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-buoy"></use></svg></div>' +
+                        '<div class="info"><div><span class="user">' + esc(t.name) + '</span>' +
+                        (t.contact ? '<span class="pack-name" dir="ltr">' + esc(t.contact) + '</span>' : '') +
+                        '<span class="t-st ' + (open ? 'open' : 'done') + '">' + (open ? 'باز' : 'پاسخ داده شد') + '</span></div>' +
+                        '<div class="text">' + (t.subject ? '<b>' + esc(t.subject) + '</b> &mdash; ' : '') + esc(t.text) + '</div>' +
+                        '<div class="time">' + fmtDate(t.date) + '</div></div>' +
+                        '<div class="actions"><button class="del-btn" onclick="fixTicket(\'' + t.id + '\')" title="' + (open ? 'پاسخ داده شد' : 'برگرداندن به باز') + '"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg></button>' +
+                        '<button class="del-btn" onclick="delTicket(\'' + t.id + '\')" title="حذف"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg></button></div></div>';
+                });
             }
             box.innerHTML = html;
         }
 
         function clearTab() {
-            var names = { events: 'همه اعلان‌ها', comments: 'همه نظرات', users: 'همه کاربران', favorites: 'همه ذخیره‌شده‌ها' };
+            var names = { events: 'همه اعلان‌ها', comments: 'همه نظرات', users: 'همه کاربران', favorites: 'همه ذخیره‌شده‌ها' , tickets: 'همه تیکت‌ها' };
             if (!confirm('حذف ' + names[_tab] + '؟')) return;
             if (!confirm('مطمئنی؟ این کار برگشت نداره!')) return;
             PZDB.mutate(function (db) {
                 if (_tab === 'events') db.events = [];
                 else if (_tab === 'comments') db.comments = [];
                 else if (_tab === 'users') db.users = [];
+                else if (_tab === 'tickets') db.tickets = [];
                 else db.favorites = [];
             }).then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg> پاک شد', 'success'); });
         }
@@ -501,6 +534,15 @@
         }
         function delFav(idx) {
             PZDB.mutate(function (db) { db.favorites.splice(idx, 1); }).then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg> حذف شد', 'success'); });
+        }
+        function fixTicket(id) {
+            var t = (_db.tickets || []).find(function (x) { return x.id === id; });
+            var next = t && t.status === 'done' ? 'open' : 'done';
+            PZDB.mutate({ type: 'ticketStatus', payload: { id: id, status: next } }).then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> ثبت شد', 'success'); });
+        }
+        function delTicket(id) {
+            if (!confirm('حذف این تیکت؟')) return;
+            PZDB.mutate({ type: 'deleteTicket', payload: { id: id } }).then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-trash"></use></svg> حذف شد', 'success'); });
         }
         function markAllRead() {
             PZDB.mutate(function (db) { db.events.forEach(function (e) { e.read = true; }); }).then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg> همه خوانده شد', 'success'); });

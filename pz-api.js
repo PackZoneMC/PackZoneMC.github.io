@@ -133,6 +133,13 @@
                     pushEvent(db, 'ticket', p.name, p.subject, String(p.text || '').slice(0, 80));
                 }
                 break;
+            case 'ticketStatus':
+                var stk = db.tickets.find(function (t) { return t.id === p.id; });
+                if (stk) stk.status = p.status;
+                break;
+            case 'deleteTicket':
+                db.tickets = db.tickets.filter(function (t) { return t.id !== p.id; });
+                break;
             case 'event':
                 if (!db.events.some(function (e) { return e.id === p.eid; })) pushEvent(db, p.kind, p.user, p.pack, p.text);
                 break;
