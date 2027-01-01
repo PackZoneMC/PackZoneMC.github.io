@@ -169,8 +169,20 @@
                     return false;
                 });
             },
-            reset: function () { yaw = 0; pitch = 0; render(); },
-            toggleSpin: function () { spin = !spin; return spin; },
+            reset: function () {
+                yaw = 0; pitch = 0;
+                if (spin) {
+                    spin = false;
+                    try { window.dispatchEvent(new CustomEvent('pzsky-spin', { detail: false })); } catch (e) { }
+                }
+                idle = Date.now();
+                render();
+            },
+            toggleSpin: function () {
+                spin = !spin;
+                try { window.dispatchEvent(new CustomEvent('pzsky-spin', { detail: spin })); } catch (e) { }
+                return spin;
+            },
             setSpin: function (v) { spin = !!v; },
             setSpeed: function (v) { spinSpeed = v; },
             canvas: cv

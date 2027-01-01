@@ -568,13 +568,8 @@
                     try {
                         var db = JSON.parse(r.result);
                         if (!confirm('Restore this backup? Current data will be replaced!')) return;
-                        var U = PZDB.urls;
-                        var j = function (o) { return new Blob([JSON.stringify(o)], { type: 'text/plain' }); };
-                        Promise.all([
-                            fetch(U.users, { method: 'POST', body: j({ users: db.users || [] }) }),
-                            fetch(U.tickets, { method: 'POST', body: j({ tickets: db.tickets || [] }) }),
-                            fetch(U.soc, { method: 'POST', body: j({ comments: db.comments || [], favorites: db.favorites || [], events: db.events || [] }) })
-                        ]).then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> Restored', 'success'); });
+                        PZDB.restore(db).then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> Restored', 'success'); })
+                            .catch(function () { showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Restore failed', 'error'); });
                     } catch (e) { showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Invalid file', 'error'); }
                 };
                 r.readAsText(f);

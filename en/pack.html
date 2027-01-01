@@ -430,7 +430,7 @@ function skyTab() {
   ['pointerup', 'pointercancel'].forEach(function(ev) {
     cv.addEventListener(ev, function() { drag = null; idle = Date.now(); });
   });
-  $('pdSkyReset').addEventListener('click', function() { yaw = 0; pitch = 0; render(); });
+  $('pdSkyReset').addEventListener('click', function() { yaw = 0; pitch = 0; spin = false; idle = Date.now(); $('pdSkySpin').classList.remove('is-on'); render(); });
   $('pdSkySpin').addEventListener('click', function() {
     spin = !spin;
     $('pdSkySpin').classList.toggle('is-on', spin);

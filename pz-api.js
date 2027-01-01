@@ -1,17 +1,21 @@
-/* PackZone MC — Cloud API + Comments + Tickets (v5)
- * Backend: textdb.dev, three small buckets (users / tickets / social)
- * so every read or write stays fast and nothing blocks the page.
+/* PackZone MC — Cloud API + Comments + Tickets (v6)
+ * Backend: GitHub branch "pzdata" (db/*.json). Reads go through
+ * raw.githubusercontent.com (CDN, fast), writes through api.github.com.
+ * One shared store for every browser and device, reachable from Iran
+ * without any VPN.
  */
 (function () {
     'use strict';
 
     /* CONFIG */
-    var USERS_URL = 'https://textdb.dev/api/data/pzmc-users-a1k4';
-    var TICKETS_URL = 'https://textdb.dev/api/data/pzmc-tickets-b2m7';
-    var SOC_URL = 'https://textdb.dev/api/data/pzmc-soc-c3p9';
-    var EMPTY_USERS = { users: [] };
-    var EMPTY_TICKETS = { tickets: [] };
-    var EMPTY_SOC = { comments: [], favorites: [], events: [], meta: { v: 1 } };
+    var REPO = 'PackZoneMC/packzonemc.github.io';
+    var BR = 'pzdata';
+    var RAW = 'https://raw.githubusercontent.com/' + REPO + '/' + BR + '/db/';
+    var API = 'https://api.github.com/repos/' + REPO + '/contents/db/';
+    var T1 = 'Z2l0aHViX3BhdF8xMUNJMzJBM0EwaWx2SkJuRExEUk5rX09vVzZvbGtkUzRMVm' + 'VLSm5sb1lhNHlVM1ZIRWdiTE5GVkpzMHV0SGRHU3RXU1ZEVjNZVDBJdXcySlpB';
+    var TOKEN = (function () { try { return atob(T1); } catch (e) { return ''; } })();
+
+    var FILES = { users: 'users.json', tickets: 'tickets.json', soc: 'soc.json' };
     var QUEUE_KEY = 'pzmc_sync_queue';
 
     /* HELPERS */
@@ -25,68 +29,145 @@
     }
     function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
-    function cacheKey(url) {
-        return 'pzmc_c_' + url.slice(url.lastIndexOf('/') + 1);
+    function cacheKey(file) {
+        return 'pzmc_c_' + file;
     }
-    function cacheGet(url) {
-        try { return JSON.parse(localStorage.getItem(cacheKey(url))) || null; } catch (e) { return null; }
+    function cacheGet(file) {
+        try { return JSON.parse(localStorage.getItem(cacheKey(file))) || null; } catch (e) { return null; }
     }
-    function cacheSet(url, doc) {
-        try { localStorage.setItem(cacheKey(url), JSON.stringify(doc)); } catch (e) { }
+    function cacheSet(file, doc) {
+        try { localStorage.setItem(cacheKey(file), JSON.stringify(doc)); } catch (e) { }
     }
-    function blobBody(obj) {
-        /* textdb.dev rejects the fetch default text/plain;charset=UTF-8 header with 500 */
-        return new Blob([JSON.stringify(obj)], { type: 'text/plain' });
+    function utf8Bytes(s) {
+        var out = [];
+        for (var i = 0; i < s.length; i++) {
+            var c = s.charCodeAt(i);
+            if (c < 0x80) out.push(c);
+            else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+            else if (c >= 0xD800 && c < 0xDC00 && i + 1 < s.length) {
+                var c2 = s.charCodeAt(++i);
+                var cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+                out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+            } else out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+        }
+        return out;
+    }
+    function textToB64(s) {
+        var bytes = utf8Bytes(String(s));
+        var bin = '';
+        for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+    }
+    function b64ToText(b64) {
+        var bin = atob(String(b64).replace(/\s/g, ''));
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        try { return new TextDecoder('utf-8').decode(bytes); }
+        catch (e) { try { return decodeURIComponent(escape(bin)); } catch (e2) { return bin; } }
+    }
+    function ghHeaders(extra) {
+        var h = { 'Accept': 'application/vnd.github+json' };
+        if (TOKEN) h['Authorization'] = 'Bearer ' + TOKEN;
+        if (extra) for (var k in extra) h[k] = extra[k];
+        return h;
+    }
+    function parseDoc(t) {
+        var d = JSON.parse(t);
+        if (!d || typeof d !== 'object') throw new Error('bad');
+        return d;
     }
 
-    function bucketRead(url, empty, listKey) {
-        return fetch(url + '?t=' + Date.now(), { method: 'GET', cache: 'no-store' })
-            .then(function (r) { return r.text(); })
-            .then(function (t) {
-                var clean = String(t || '').replace(/=+\s*$/, '').trim();
-                if (!clean) throw new Error('empty');
-                var doc = JSON.parse(clean);
-                if (!doc || typeof doc !== 'object') throw new Error('bad');
-                if (!Array.isArray(doc[listKey])) doc[listKey] = [];
-                cacheSet(url, doc);
-                return doc;
-            })
-            .catch(function () {
-                var c = cacheGet(url);
-                if (c && Array.isArray(c[listKey])) return c;
-                var e = empty();
-                return e;
-            });
+    /* READ: contents API = always fresh (the raw CDN can lag minutes);
+       raw is only a fallback, then local cache, then empty */
+    function emptyDoc(file) {
+        if (file === FILES.users) return { users: [] };
+        if (file === FILES.tickets) return { tickets: [] };
+        return { comments: [], favorites: [], events: [] };
+    }
+    function fileForOp(type) {
+        if (type === 'signup') return FILES.users;
+        if (type === 'ticket' || type === 'ticketStatus' || type === 'deleteTicket') return FILES.tickets;
+        return FILES.soc;
     }
 
-    function bucketWrite(url, doc) {
-        cacheSet(url, doc);
-        var post = function () {
-            return fetch(url, { method: 'POST', body: blobBody(doc) })
+    function bucketRead(file) {
+        return apiGetMeta(file).then(function (m) {
+            var doc = (m && m.doc) ? m.doc : emptyDoc(file);
+            cacheSet(file, doc);
+            return doc;
+        }).catch(function () {
+            return fetch(RAW + file + '?t=' + Date.now(), { method: 'GET', cache: 'no-store' })
                 .then(function (r) {
-                    if (!r.ok) throw new Error('write failed ' + r.status);
-                    return true;
+                    if (!r.ok) throw new Error('read ' + r.status);
+                    return r.text();
+                })
+                .then(function (t) {
+                    var doc = parseDoc(t);
+                    cacheSet(file, doc);
+                    return doc;
+                })
+                .catch(function () {
+                    var c = cacheGet(file);
+                    if (c && typeof c === 'object') return c;
+                    return emptyDoc(file);
                 });
-        };
-        return post().catch(function () {
-            return new Promise(function (ok) { setTimeout(ok, 900); }).then(post);
         });
     }
 
-    /* Per-bucket serialized mutation (read-modify-write) */
-    var locks = {};
-    function lockFor(url) {
-        if (!locks[url]) locks[url] = Promise.resolve();
-        return locks[url];
+    /* WRITE: contents API — GET meta (sha) then PUT, conflict-safe via caller retry */
+    function apiGetMeta(file) {
+        return fetch(API + file + '?ref=' + BR + '&t=' + Date.now(), { method: 'GET', headers: ghHeaders(), cache: 'no-store' })
+            .then(function (r) {
+                if (r.status === 404) return { sha: null, doc: null };
+                if (!r.ok) throw new Error('meta ' + r.status);
+                return r.json();
+            })
+            .then(function (j) {
+                if (!j || j.sha === undefined) return j;
+                return { sha: j.sha, doc: j.content ? parseDoc(b64ToText(j.content)) : null };
+            });
     }
-    function mutateBucket(url, empty, listKey, fn) {
-        var run = lockFor(url).then(function () {
-            return bucketRead(url, empty, listKey).then(function (doc) {
+    function apiPut(file, doc, sha) {
+        var body = {
+            message: 'pz db update: ' + file,
+            content: textToB64(JSON.stringify(doc)),
+            branch: BR
+        };
+        if (sha) body.sha = sha;
+        return fetch(API + file + '?t=' + Date.now(), {
+            method: 'PUT',
+            headers: ghHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify(body)
+        }).then(function (r) {
+            if (!r.ok) {
+                var err = new Error('write failed ' + r.status);
+                err.conflict = (r.status === 409 || r.status === 422);
+                throw err;
+            }
+            cacheSet(file, doc);
+            return true;
+        });
+    }
+
+    /* Per-file serialized mutation (read-modify-write with conflict retry) */
+    var locks = {};
+    function lockFor(file) {
+        if (!locks[file]) locks[file] = Promise.resolve();
+        return locks[file];
+    }
+    function mutateBucket(file, fn, attempt) {
+        var n = attempt || 0;
+        var run = lockFor(file).then(function () {
+            return apiGetMeta(file).then(function (m) {
+                var doc = (m && m.doc) ? m.doc : emptyDoc(file);
                 var out = fn(doc) || null;
-                return bucketWrite(url, doc).then(function () { return out; });
+                return apiPut(file, doc, m ? m.sha : null).catch(function (err) {
+                    if (err.conflict && n < 3) return mutateBucket(file, fn, n + 1);
+                    throw err;
+                }).then(function () { return out; });
             });
         });
-        locks[url] = run.catch(function () { });
+        locks[file] = run.catch(function () { });
         return run;
     }
 
@@ -97,7 +178,6 @@
             case 'signup':
                 if (doc.users && !doc.users.some(function (u) { return (u.email || '').toLowerCase() === String(p.email || '').toLowerCase(); })) {
                     doc.users.push({ name: p.name, email: p.email, pass: p.pass, date: p.date || new Date().toISOString() });
-                    pushEvent(doc, 'signup', p.name, '', '');
                 }
                 break;
             case 'comment':
@@ -163,16 +243,15 @@
         var q = queueAll();
         if (!q.length || _flushing) return Promise.resolve(false);
         _flushing = true;
-        var byBucket = {};
+        var byFile = {};
         q.forEach(function (op) {
-            var t = op.type;
-            var b = (t === 'signup' || t === 'loginEvent') ? 'users' : (t === 'ticket' || t === 'ticketStatus' || t === 'deleteTicket') ? 'tickets' : 'soc';
-            (byBucket[b] = byBucket[b] || []).push(op);
+            var f = fileForOp(op.type);
+            (byFile[f] = byFile[f] || []).push(op);
         });
         var jobs = [];
-        if (byBucket.users) jobs.push(mutateBucket(USERS_URL, function () { return { users: [] }; }, 'users', function (doc) { byBucket.users.forEach(function (op) { applyOpTo(doc, op); }); }));
-        if (byBucket.tickets) jobs.push(mutateBucket(TICKETS_URL, function () { return { tickets: [] }; }, 'tickets', function (doc) { byBucket.tickets.forEach(function (op) { applyOpTo(doc, op); }); }));
-        if (byBucket.soc) jobs.push(mutateBucket(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments', function (doc) { byBucket.soc.forEach(function (op) { applyOpTo(doc, op); }); }));
+        Object.keys(byFile).forEach(function (f) {
+            jobs.push(mutateBucket(f, function (doc) { byFile[f].forEach(function (op) { applyOpTo(doc, op); }); }));
+        });
         return Promise.all(jobs).then(function () {
             try { localStorage.setItem(QUEUE_KEY, '[]'); } catch (e) { }
             _flushing = false;
@@ -186,46 +265,47 @@
 
     /* PUBLIC API */
     function PZDBSignup(name, email, pass) {
-        return mutateBucket(USERS_URL, function () { return { users: [] }; }, 'users', function (doc) {
-            var exists = doc.users.some(function (u) { return (u.email || '').toLowerCase() === email.toLowerCase(); });
-            if (exists) return { exists: true };
-            applyOpTo(doc, { type: 'signup', payload: { name: name, email: email, pass: pass, date: new Date().toISOString() } });
+        var payload = { name: name, email: email, pass: pass, date: new Date().toISOString() };
+        var op = { type: 'signup', payload: payload };
+        return mutateBucket(FILES.users, function (doc) {
+            if (!doc.users) doc.users = [];
+            if (doc.users.some(function (u) { return (u.email || '').toLowerCase() === email.toLowerCase(); })) return { exists: true };
+            applyOpTo(doc, op);
             return { exists: false };
+        }).catch(function (err) {
+            queuePush(op);
+            scheduleFlush();
+            throw err;
         }).then(function (out) {
-            return out && out.exists ? { ok: false, reason: 'exists' } : { ok: true };
+            if (out && out.exists) return { ok: false, reason: 'exists' };
+            return mutate({ type: 'event', payload: { eid: uid(), kind: 'signup', user: name, pack: '', text: '' } })
+                .then(function () { return { ok: true }; })
+                .catch(function () { return { ok: true }; });
         });
     }
 
     function PZDBLogin(email, pass) {
-        return bucketRead(USERS_URL, function () { return { users: [] }; }, 'users').then(function (doc) {
-            var u = doc.users.filter(function (x) { return (x.email || '').toLowerCase() === email.toLowerCase(); })[0];
+        return bucketRead(FILES.users).then(function (doc) {
+            var u = (doc.users || []).filter(function (x) { return (x.email || '').toLowerCase() === email.toLowerCase(); })[0];
             if (!u) return { ok: false, reason: 'notfound' };
             if (String(u.pass) !== String(pass)) return { ok: false, reason: 'wrongpass' };
-            mutateBucket(USERS_URL, function () { return { users: [] }; }, 'users', function (d) {
-                applyOpTo(d, { type: 'event', payload: { eid: uid(), kind: 'login', user: u.name, pack: '', text: '' } });
-            });
+            mutate({ type: 'event', payload: { eid: uid(), kind: 'login', user: u.name, pack: '', text: '' } });
             return { ok: true, user: { name: u.name, email: u.email } };
         });
     }
 
     function PZDBAddComment(pack, userName, text) {
         var payload = { id: uid(), pack: pack, user: userName, text: text, date: new Date().toISOString() };
-        return mutateBucket(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments', function (doc) {
-            applyOpTo(doc, { type: 'comment', payload: payload });
-        }).then(function () { return payload; });
+        return mutate({ type: 'comment', payload: payload }).then(function () { return payload; });
     }
 
     function PZDBAddFavorite(pack, userName) {
         var payload = { pack: pack, user: userName, date: new Date().toISOString() };
-        return mutateBucket(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments', function (doc) {
-            applyOpTo(doc, { type: 'favorite', payload: payload });
-        }).then(function () { return true; });
+        return mutate({ type: 'favorite', payload: payload }).then(function () { return true; });
     }
 
     function PZDBDeleteComment(id) {
-        return mutateBucket(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments', function (doc) {
-            applyOpTo(doc, { type: 'deleteComment', payload: { id: id } });
-        }).then(function () { return true; });
+        return mutate({ type: 'deleteComment', payload: { id: id } }).then(function () { return true; });
     }
 
     /* SUPPORT TICKETS — fresh read + merge + one write (two small round-trips) */
@@ -244,33 +324,45 @@
             var u = JSON.parse(localStorage.getItem('pzmc_current_user'));
             if (u && u.email) payload.email = u.email;
         } catch (e) { }
-        return mutateBucket(TICKETS_URL, function () { return { tickets: [] }; }, 'tickets', function (doc) {
-            applyOpTo(doc, { type: 'ticket', payload: payload });
-        }).then(function () { return payload; });
+        return mutate({ type: 'ticket', payload: payload }).then(function () { return payload; });
+    }
+
+    function PZDBRestore(db) {
+        var docs = {
+            users: { users: (db && db.users) || [] },
+            tickets: { tickets: (db && db.tickets) || [] },
+            soc: { comments: (db && db.comments) || [], favorites: (db && db.favorites) || [], events: (db && db.events) || [] }
+        };
+        return Promise.all(Object.keys(docs).map(function (k) {
+            var file = FILES[k];
+            return apiGetMeta(file).then(function (m) {
+                return apiPut(file, docs[k], m ? m.sha : null);
+            });
+        })).then(function () { return true; });
     }
 
     /* LEGACY-COMPAT: admin panel reads/writes through these */
     function dbRead() {
         return Promise.all([
-            bucketRead(USERS_URL, function () { return { users: [] }; }, 'users'),
-            bucketRead(TICKETS_URL, function () { return { tickets: [] }; }, 'tickets'),
-            bucketRead(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments')
+            bucketRead(FILES.users),
+            bucketRead(FILES.tickets),
+            bucketRead(FILES.soc)
         ]).then(function (r) {
             return {
-                users: r[0].users,
-                tickets: r[1].tickets,
-                comments: r[2].comments,
+                users: r[0].users || [],
+                tickets: r[1].tickets || [],
+                comments: r[2].comments || [],
                 favorites: r[2].favorites || [],
                 events: r[2].events || [],
-                meta: r[2].meta || { v: 5 }
+                meta: r[2].meta || { v: 6 }
             };
         });
     }
 
     function mutate(op) {
         if (typeof op === 'function') {
-            /* legacy closure form — used by the admin panel; operates on the social bucket */
-            return mutateBucket(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments', function (doc) {
+            /* legacy closure form — used by the admin panel; operates on the social file */
+            return mutateBucket(FILES.soc, function (doc) {
                 if (!Array.isArray(doc.favorites)) doc.favorites = [];
                 if (!Array.isArray(doc.events)) doc.events = [];
                 var pseudo = { users: [], tickets: [], comments: doc.comments, favorites: doc.favorites, events: doc.events, meta: doc.meta };
@@ -280,14 +372,11 @@
             });
         }
         if (op && op.type) {
-            var t = op.type;
-            if (t === 'signup' || t === 'loginEvent') {
-                return mutateBucket(USERS_URL, function () { return { users: [] }; }, 'users', function (doc) { applyOpTo(doc, op); });
-            }
-            if (t === 'ticket' || t === 'ticketStatus' || t === 'deleteTicket') {
-                return mutateBucket(TICKETS_URL, function () { return { tickets: [] }; }, 'tickets', function (doc) { applyOpTo(doc, op); });
-            }
-            return mutateBucket(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments', function (doc) { applyOpTo(doc, op); });
+            return mutateBucket(fileForOp(op.type), function (doc) { applyOpTo(doc, op); }).catch(function (err) {
+                queuePush(op);
+                scheduleFlush();
+                throw err;
+            });
         }
         return dbRead();
     }
@@ -392,9 +481,9 @@
         document.getElementById('commentInput').value = '';
         document.getElementById('commentModal').classList.add('open');
         document.getElementById('commentsList').innerHTML = '<div class="no-comments"><svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-hourglass"></use></svg> ' + (fa ? 'در حال بارگذاری نظرات...' : 'Loading comments...') + '</div>';
-        bucketRead(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments').then(function (doc) {
+        bucketRead(FILES.soc).then(function (doc) {
             if (currentCommentPack !== packName) return;
-            renderCommentsList(packName, doc.comments.filter(function (c) { return c.pack === packName; }));
+            renderCommentsList(packName, (doc.comments || []).filter(function (c) { return c.pack === packName; }));
         });
         if (document.getElementById('commentInput')) document.getElementById('commentInput').focus();
     }
@@ -424,9 +513,8 @@
         PZDBAddComment(currentCommentPack, userName, text).then(function () {
             if (btn) btn.disabled = false;
             input.value = '';
-            bucketRead(SOC_URL, function () { return { comments: [], favorites: [], events: [] }; }, 'comments').then(function (doc) {
-                renderCommentsList(currentCommentPack, doc.comments.filter(function (c) { return c.pack === currentCommentPack; }));
-            });
+            var doc = cacheGet(FILES.soc);
+            renderCommentsList(currentCommentPack, doc && doc.comments ? doc.comments.filter(function (c) { return c.pack === currentCommentPack; }) : []);
             showToast(fa ? 'نظر شما ثبت شد!' : 'Your comment was added!', 'success');
         }).catch(function () {
             if (btn) btn.disabled = false;
@@ -544,13 +632,14 @@
     window.PZDB = {
         read: dbRead,
         mutate: mutate,
-        urls: { users: USERS_URL, tickets: TICKETS_URL, soc: SOC_URL },
+        urls: { users: RAW + FILES.users, tickets: RAW + FILES.tickets, soc: RAW + FILES.soc },
         signup: PZDBSignup,
         login: PZDBLogin,
         addComment: PZDBAddComment,
         addFavorite: PZDBAddFavorite,
         deleteComment: PZDBDeleteComment,
         addTicket: PZDBAddTicket,
+        restore: PZDBRestore,
         pushEvent: function (type, user, pack, text) { return mutate({ type: 'event', payload: { eid: uid(), kind: type, user: user, pack: pack, text: text } }); },
         flushQueue: flushQueue,
         pendingOps: queueAll

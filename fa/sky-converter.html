@@ -1221,7 +1221,8 @@
   var view=pzSky360({container:wrap,spin:true,spinSpeed:.005});
   var pv=document.getElementById('previewImg');
   function sliceCells(img){
-    var w=Math.floor(img.width/3), h=Math.floor(img.height/2);
+    var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    var w=Math.floor(iw/3), h=Math.floor(ih/2);
     if(!w||!h) return null;
     var cells=[{sx:2*w,sy:0,rot:false},{sx:0,sy:h,rot:false},{sx:w,sy:h,rot:false},
                {sx:2*w,sy:h,rot:false},{sx:w,sy:0,rot:true},{sx:0,sy:0,rot:true}];
@@ -1243,7 +1244,8 @@
   var rb=document.getElementById('skyReset');
   if(rb) rb.addEventListener('click',function(){ view.reset(); });
   var sb=document.getElementById('skySpin');
-  if(sb) sb.addEventListener('click',function(){ var on=view.toggleSpin(); sb.classList.toggle('is-on',on); });
+  if(sb) sb.addEventListener('click',function(){ view.toggleSpin(); });
+  window.addEventListener('pzsky-spin',function(e){ if(sb) sb.classList.toggle('is-on', !!e.detail); });
 })();
 </script>
 </body>

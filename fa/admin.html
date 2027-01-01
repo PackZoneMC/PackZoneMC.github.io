@@ -570,13 +570,8 @@
                     try {
                         var db = JSON.parse(r.result);
                         if (!confirm('بازیابی این بکاپ؟ دیتای فعلی جایگزین می‌شه!')) return;
-                        var U = PZDB.urls;
-                        var j = function (o) { return new Blob([JSON.stringify(o)], { type: 'text/plain' }); };
-                        Promise.all([
-                            fetch(U.users, { method: 'POST', body: j({ users: db.users || [] }) }),
-                            fetch(U.tickets, { method: 'POST', body: j({ tickets: db.tickets || [] }) }),
-                            fetch(U.soc, { method: 'POST', body: j({ comments: db.comments || [], favorites: db.favorites || [], events: db.events || [] }) })
-                        ]).then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> بازیابی شد', 'success'); });
+                        PZDB.restore(db).then(function () { refresh(); showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-folder"></use></svg> بازیابی شد', 'success'); })
+                            .catch(function () { showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> بازیابی ناموفق بود', 'error'); });
                     } catch (e) { showToast('<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> فایل نامعتبره', 'error'); }
                 };
                 r.readAsText(f);
