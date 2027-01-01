@@ -200,7 +200,7 @@ function PZNavConfig() {
             items: [
                 { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-refresh"></use></svg>', label: fa ? 'کانورتر پک' : 'Pack Converter', desc: fa ? 'تبدیل پک جاوا به بدراک' : 'Java → Bedrock in clicks', href: fa ? 'fa_converter.html' : 'en_converter.html', key: 'converter' },
                 { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-file"></use></svg>', label: fa ? 'مانیفست بیلدر' : 'Manifest Builder', desc: fa ? 'ساخت manifest.json بدون کد' : 'Build manifest.json visually', href: 'manifest.html', key: 'manifest' },
-                { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-puzzle"></use></svg>', label: fa ? 'mcmeta بیلدر' : 'mcmeta Builder', desc: fa ? 'ساخت pack.mcmeta مخصوص جاوا' : 'Craft pack.mcmeta for Java', href: 'mcmeta.html', key: 'mcmeta' },
+                { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-puzzle"></use></svg>', label: fa ? 'ا‌سی‌متا بیلدر' : 'mcmeta Builder', desc: fa ? 'ساخت pack.mcmeta مخصوص جاوا' : 'Craft pack.mcmeta for Java', href: 'mcmeta.html', key: 'mcmeta' },
                 { ico: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-sky"></use></svg>', label: fa ? 'کانورتر اسکای' : 'Sky Converter', desc: fa ? 'تبدیل اسکای جاوا به بدراک' : 'Java skies → Bedrock cubemap', href: 'sky-converter.html', key: 'sky-converter' }
             ]
         },

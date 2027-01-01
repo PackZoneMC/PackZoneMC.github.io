@@ -1263,13 +1263,29 @@ class PackConverter {
         this.addLog('Manifest name: "' + this.sourceZipName + '" (from file name)', 'info');
     }
 
+    renderRich(str) {
+        const frag = document.createDocumentFragment();
+        const re = /<svg\b[\s\S]*?<\/svg>|<i\b[^>]*><\/i>/g;
+        let last = 0, m;
+        while ((m = re.exec(str))) {
+            if (m.index > last) frag.appendChild(document.createTextNode(str.slice(last, m.index)));
+            const tpl = document.createElement('template');
+            tpl.innerHTML = m[0];
+            frag.appendChild(tpl.content.firstElementChild);
+            last = m.index + m[0].length;
+        }
+        if (last < str.length) frag.appendChild(document.createTextNode(str.slice(last)));
+        return frag;
+    }
+
     addLog(msg, type) {
         type = type || 'info';
         const icons = { success: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-check"></use></svg>', error: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg>', info: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-info"></use></svg>', special: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-spark"></use></svg>', warn: '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-warn"></use></svg>' };
-        const prefix = icons[type] || '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-info"></use></svg>';
+        const hasIcon = /<(svg|i)\b/.test(msg);
+        const prefix = hasIcon ? '' : (icons[type] || '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-info"></use></svg>');
         const div = document.createElement('div');
         div.className = type;
-        div.textContent = prefix + ' ' + msg;
+        div.appendChild(this.renderRich(prefix ? prefix + ' ' + msg : msg));
         this.logEl.appendChild(div);
         this.logEl.classList.add('show');
         this.logEl.scrollTop = this.logEl.scrollHeight;
@@ -1279,7 +1295,10 @@ class PackConverter {
         this.progress = Math.min(percent, 100);
         this.progressBar.style.width = this.progress + '%';
         this.progressPercent.textContent = Math.round(this.progress) + '%';
-        if (label) this.progressLabel.textContent = label;
+        if (label) {
+            this.progressLabel.textContent = '';
+            this.progressLabel.appendChild(this.renderRich(label));
+        }
         this.progressContainer.classList.add('show');
     }
 

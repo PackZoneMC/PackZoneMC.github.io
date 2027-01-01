@@ -460,7 +460,7 @@ body {
             if (!res.ok) {
                 btn.disabled = false; btn.textContent = 'Login';
                 drawCaptcha(); document.getElementById('captchaInput').value = '';
-                toast(res.reason === 'notfound' ? "<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> No account found — please sign up first!" : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Wrong password!', 'error');
+                toast(res.reason === 'notfound' ? '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> No account found — please sign up first!' : '<svg class="pzico" aria-hidden="true"><use href="/pzmc-icons.svg#pz-x"></use></svg> Wrong password!', 'error');
                 return;
             }
             localStorage.setItem('pzmc_current_user', JSON.stringify(res.user));
